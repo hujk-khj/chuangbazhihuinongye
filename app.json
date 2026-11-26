@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "猕语智农",
+    "navigationBarBackgroundColor": "#4C9A5C",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6FAF2",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

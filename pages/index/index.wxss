@@ -1,0 +1,463 @@
+/* =========================================================
+   页面：扫码溯源首页（pages/index/index.wxss）
+   设计说明：
+   - 主色：清新绿 #4C9A5C（自然、农业）
+   - 辅色：浅米黄 #FDF8E7、点缀金黄 #E9BF57（猕猴桃果肉色）
+   - 底色：#F6FAF2，卡片纯白，整体干净柔和、克制不花哨
+   - 单位：统一使用 rpx，自动适配不同宽度手机屏幕
+   ========================================================= */
+
+/* ---------- 页面容器 ---------- */
+.page {
+  min-height: 100vh;
+  /* 底部预留安全区，避免被 iPhone 底部横条遮挡 */
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* =========================================================
+   1. 顶部品牌栏
+   ========================================================= */
+.header {
+  /* 绿色渐变头部，底边圆角作为下方卡片的“背景板” */
+  padding: 36rpx 32rpx 104rpx;
+  background: linear-gradient(160deg, #4C9A5C 0%, #6BB878 100%);
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+}
+
+/* 品牌标识：浅黄圆角方块 + “猕”字 */
+.brand-logo {
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 22rpx;
+  border-radius: 26rpx;
+  background-color: #FDF8E7;
+  color: #3F8B4E;
+  font-size: 42rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.brand-name {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+.brand-slogan {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================================
+   2. 扫码溯源核心区（卡片向上叠压头部，形成层次）
+   ========================================================= */
+.scan-section {
+  margin-top: -68rpx;
+  padding: 0 32rpx;
+}
+
+.scan-card {
+  position: relative;
+  padding: 40rpx 32rpx 36rpx;
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 30rpx rgba(76, 154, 92, 0.12);
+}
+
+/* 右上角“一果一码”小标签 */
+.scan-badge {
+  display: inline-block;
+  margin-bottom: 18rpx;
+  padding: 6rpx 22rpx;
+  border-radius: 999rpx;
+  background-color: #FDF8E7;
+  border: 1rpx solid #F0E2B4;
+  color: #B08A2E;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.scan-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #2D3A2E;
+}
+
+.scan-desc {
+  display: block;
+  margin-top: 14rpx;
+  padding: 0 20rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #7C8B7D;
+}
+
+/* 居中的圆形扫码按钮 */
+.scan-btn {
+  width: 240rpx;
+  height: 240rpx;
+  margin: 40rpx auto 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5FAE6B 0%, #3F8B4E 100%);
+  box-shadow: 0 16rpx 32rpx rgba(63, 139, 78, 0.30);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* 按压反馈：轻微缩小，不做复杂动画 */
+.scan-btn-hover {
+  transform: scale(0.96);
+  opacity: 0.92;
+}
+
+/* 纯 CSS 扫码图标：外框四角 + 中间扫描线 */
+.scan-icon {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+}
+
+.corner {
+  position: absolute;
+  width: 24rpx;
+  height: 24rpx;
+  border: 0 solid #FFFFFF;
+}
+
+.corner.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 5rpx;
+  border-left-width: 5rpx;
+  border-top-left-radius: 8rpx;
+}
+
+.corner.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 5rpx;
+  border-right-width: 5rpx;
+  border-top-right-radius: 8rpx;
+}
+
+.corner.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 5rpx;
+  border-left-width: 5rpx;
+  border-bottom-left-radius: 8rpx;
+}
+
+.corner.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 5rpx;
+  border-right-width: 5rpx;
+  border-bottom-right-radius: 8rpx;
+}
+
+.scan-line {
+  position: absolute;
+  top: 50%;
+  left: 12rpx;
+  right: 12rpx;
+  height: 4rpx;
+  margin-top: -2rpx;
+  border-radius: 2rpx;
+  background-color: #F3D27A;
+}
+
+.scan-btn-text {
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+.scan-tip {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 22rpx;
+  color: #9AA79B;
+}
+
+/* =========================================================
+   通用：内容区块与白色卡片
+   ========================================================= */
+.section {
+  margin-top: 28rpx;
+  padding: 0 32rpx;
+}
+
+.card {
+  padding: 36rpx 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(45, 58, 46, 0.05);
+}
+
+/* 卡片标题行：左侧绿色竖条 + 标题 + 右侧补充说明 */
+.card-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.card-bar {
+  width: 8rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #6BB878 0%, #4C9A5C 100%);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D3A2E;
+}
+
+.card-sub {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #9AA79B;
+}
+
+/* =========================================================
+   3. 产品介绍
+   ========================================================= */
+.intro-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx dashed #E6EFE4;
+}
+
+.intro-item:first-of-type {
+  padding-top: 4rpx;
+}
+
+.intro-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.intro-label {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #3F8B4E;
+}
+
+/* 标签前的绿色小圆点 */
+.intro-label::before {
+  content: "";
+  display: inline-block;
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background-color: #E9BF57;
+  vertical-align: 2rpx;
+}
+
+.intro-text {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #5E6B5F;
+  text-align: justify;
+}
+
+/* =========================================================
+   4. 溯源流程（纵向时间线）
+   ========================================================= */
+.flow-list {
+  padding-left: 4rpx;
+}
+
+.flow-item {
+  display: flex;
+}
+
+/* 左侧序号 + 竖向虚线 */
+.flow-node {
+  width: 56rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flow-index {
+  display: block;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: #EEF6EC;
+  border: 2rpx solid #CFE6C9;
+  color: #3F8B4E;
+  font-size: 26rpx;
+  font-weight: 700;
+  text-align: center;
+  line-height: 52rpx;
+}
+
+.flow-line {
+  flex: 1;
+  width: 0;
+  margin: 8rpx 0;
+  border-left: 2rpx dashed #CFE3CB;
+}
+
+/* 右侧文字说明 */
+.flow-content {
+  flex: 1;
+  padding: 0 0 32rpx 22rpx;
+}
+
+.flow-item:last-child .flow-content {
+  padding-bottom: 0;
+}
+
+.flow-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D3A2E;
+  line-height: 40rpx;
+}
+
+.flow-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #8A978B;
+}
+
+/* =========================================================
+   5. 底部功能入口
+   ========================================================= */
+.entry-card {
+  display: flex;
+  padding: 28rpx 8rpx;
+  background-color: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(45, 58, 46, 0.05);
+}
+
+.entry-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 0;
+  border-radius: 20rpx;
+}
+
+.entry-item-hover {
+  background-color: #F4FAF2;
+}
+
+/* 圆形图标底 */
+.entry-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background-color: #EEF6EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 人形图标需要纵向排列 */
+.entry-icon-column {
+  flex-direction: column;
+}
+
+/* 农户录入：加号 */
+.icon-plus {
+  margin-top: -4rpx;
+  font-size: 52rpx;
+  line-height: 1;
+  color: #4C9A5C;
+  font-weight: 400;
+}
+
+/* 我的：头 + 肩 */
+.person-head {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background-color: #4C9A5C;
+}
+
+.person-body {
+  width: 40rpx;
+  height: 20rpx;
+  margin-top: 6rpx;
+  border-radius: 20rpx 20rpx 8rpx 8rpx;
+  background-color: #4C9A5C;
+}
+
+/* 关于我们：圆圈 i */
+.icon-info {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid #4C9A5C;
+  border-radius: 50%;
+  color: #4C9A5C;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.entry-name {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: #3E4A3F;
+}
+
+/* =========================================================
+   6. 底部备注
+   ========================================================= */
+.footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx 20rpx;
+}
+
+.footer-line {
+  width: 60rpx;
+  height: 2rpx;
+  background-color: #D7E4D4;
+}
+
+.footer-text {
+  margin: 0 20rpx;
+  font-size: 22rpx;
+  color: #9AA79B;
+  letter-spacing: 2rpx;
+}
