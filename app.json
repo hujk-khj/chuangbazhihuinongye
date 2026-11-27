@@ -4,9 +4,9 @@
   ],
   "window": {
     "navigationBarTitleText": "猕语智农",
-    "navigationBarBackgroundColor": "#4C9A5C",
+    "navigationBarBackgroundColor": "#1B4530",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#F6FAF2",
+    "backgroundColor": "#F6F3EA",
     "backgroundTextStyle": "dark"
   },
   "style": "v2",

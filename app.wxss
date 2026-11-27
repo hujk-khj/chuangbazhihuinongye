@@ -1,12 +1,12 @@
 /* =========================================================
    全局样式
-   项目：创吧智慧农业 · 猕猴桃产品溯源小程序
+   项目：猕语智农 · 猕猴桃产品溯源小程序
    说明：统一页面底色、字体与盒模型，页面内样式见 pages/index/index.wxss
    ========================================================= */
 
 page {
-  /* 页面底色：淡青绿，清爽不刺眼 */
-  background-color: #F6FAF2;
+  /* 页面底色：暖米白，简洁有质感 */
+  background-color: #F6F3EA;
   /* 中文字体优先使用系统苹方 / 思源黑体，保证各机型显示一致 */
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 28rpx;

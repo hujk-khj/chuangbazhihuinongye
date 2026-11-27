@@ -1,6 +1,6 @@
 {
-  "description": "创吧智慧农业 - 猕猴桃产品溯源小程序",
-  "projectname": "chuangba-smart-agriculture",
+  "description": "猕语智农 - 猕猴桃产品溯源小程序",
+  "projectname": "kiwi-traceability",
   "appid": "wx9b0ec269d1927c2d",
   "compileType": "miniprogram",
   "libVersion": "3.0.0",
