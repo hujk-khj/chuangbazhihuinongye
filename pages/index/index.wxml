@@ -5,8 +5,7 @@
        2. 扫码溯源核心区：居中扫码按钮
        3. 产品介绍：数据条 + 简介 / 产地 / 种植基地
        4. 溯源流程：种植 → 施肥管护 → 采摘分拣 → 质检 → 包装 → 物流销售
-       5. 底部功能入口：农户录入 / 我的 / 关于我们
-       6. 底部备注：助农溯源，从田间到餐桌
+       5. 底部备注：助农溯源，从田间到餐桌
      ========================================================= -->
 
 <view class="page">
@@ -144,37 +143,7 @@
     </view>
   </view>
 
-  <!-- ========== 5. 底部功能入口 ========== -->
-  <view class="section">
-    <view class="entry-card">
-      <!-- 农户录入 -->
-      <view class="entry-item" hover-class="entry-item-hover" bindtap="onEntryTap" data-key="farmer">
-        <view class="entry-icon">
-          <text class="icon-plus">+</text>
-        </view>
-        <text class="entry-name">农户录入</text>
-      </view>
-
-      <!-- 我的 -->
-      <view class="entry-item" hover-class="entry-item-hover" bindtap="onEntryTap" data-key="mine">
-        <view class="entry-icon entry-icon-column">
-          <view class="person-head"></view>
-          <view class="person-body"></view>
-        </view>
-        <text class="entry-name">我的</text>
-      </view>
-
-      <!-- 关于我们 -->
-      <view class="entry-item" hover-class="entry-item-hover" bindtap="onEntryTap" data-key="about">
-        <view class="entry-icon">
-          <view class="icon-info">i</view>
-        </view>
-        <text class="entry-name">关于我们</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- ========== 6. 底部备注 ========== -->
+  <!-- ========== 5. 底部备注 ========== -->
   <view class="footer">
     <view class="footer-line"></view>
     <text class="footer-text">助农溯源 · 从田间到餐桌</text>

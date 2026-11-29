@@ -15,57 +15,51 @@ Page({
 
   /**
    * 点击“立即扫码”：调用微信扫一扫
+   * 扫码结果会通过 console.log 输出到开发者工具终端（Console 面板）
    */
   onScanTap() {
     wx.scanCode({
       // 允许从相册选择二维码
       onlyFromCamera: false,
-      // 只识别二维码 / 条形码
+      // 识别二维码 / 条形码
       scanType: ['qrCode', 'barCode'],
       success: (res) => {
-        // 开发阶段先弹窗展示扫描结果，便于调试
-        wx.showModal({
-          title: '扫码成功',
-          content: '溯源码：' + res.result,
-          showCancel: false
+        // ---------- 扫码结果输出到终端 ----------
+        console.log('========== 扫码成功 ==========')
+        console.log('扫码内容 result：', res.result)
+        console.log('码类型 scanType：', res.scanType)
+        console.log('字符集 charSet：', res.charSet)
+        console.log('原始数据 rawData：', res.rawData)
+        console.log('完整返回对象：', res)
+        console.log('==============================')
+
+        // 扫码结果为空时给出提示
+        if (!res.result) {
+          wx.showToast({
+            title: '未读取到溯源码内容',
+            icon: 'none'
+          })
+          return
+        }
+
+        // 跳转到溯源详情页，由详情页请求后端接口并展示溯源信息
+        wx.navigateTo({
+          url: '/pages/trace/trace?key=' + encodeURIComponent(res.result)
         })
-        // TODO: 接入后端后，跳转到溯源详情页
-        // wx.navigateTo({
-        //   url: '/pages/trace/trace?code=' + encodeURIComponent(res.result)
-        // })
       },
-      fail: () => {
-        // 用户取消扫码或识别失败时的轻提示
+      fail: (err) => {
+        // ---------- 失败原因输出到终端 ----------
+        console.error('========== 扫码失败 ==========')
+        console.error('错误信息 errMsg：', err.errMsg)
+        console.error('完整错误对象：', err)
+
+        // 区分“用户主动取消”和“识别失败”
+        const canceled = err.errMsg && err.errMsg.indexOf('cancel') > -1
         wx.showToast({
-          title: '未识别到溯源码',
+          title: canceled ? '已取消扫码' : '扫码失败，请重试',
           icon: 'none'
         })
       }
-    })
-  },
-
-  /**
-   * 点击底部功能入口
-   * @param {Object} e 事件对象，e.currentTarget.dataset.key 区分入口
-   */
-  onEntryTap(e) {
-    const key = e.currentTarget.dataset.key
-
-    // 各入口对应的目标页面，接入后取消注释即可
-    const routes = {
-      farmer: '/pages/farmer/farmer', // 农户录入
-      mine: '/pages/mine/mine',       // 我的
-      about: '/pages/about/about'     // 关于我们
-    }
-
-    const url = routes[key]
-    if (!url) return
-
-    // TODO: 对应页面创建后替换为真实跳转
-    // wx.navigateTo({ url })
-    wx.showToast({
-      title: '功能建设中',
-      icon: 'none'
     })
   }
 })

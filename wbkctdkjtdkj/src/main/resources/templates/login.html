@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+</head>
+<body>
+
+<div class="login-page">
+  <!-- 背景装饰细环 -->
+  <div class="login-deco deco-lg"></div>
+  <div class="login-deco deco-sm"></div>
+
+  <div class="login-shell">
+    <!-- 左侧品牌展示区：大屏可见，窄屏隐藏 -->
+    <aside class="login-visual">
+      <span class="visual-kicker">KIWI · TRACEABILITY</span>
+      <h2 class="visual-title">一果一码<br>从田间到餐桌</h2>
+      <p class="visual-desc">猕猴桃全流程溯源管理平台，记录种植、施肥、采摘、包装与销售的每一个环节。</p>
+      <ul class="visual-points">
+        <li>唯一溯源码 · 一物一码</li>
+        <li>各环节图片留档可查</li>
+        <li>扫码即览全程档案</li>
+      </ul>
+    </aside>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-seal">猕</span>
+        <div>
+          <h1>猕语智农</h1>
+          <p>猕猴桃产品溯源管理后台</p>
+        </div>
+      </div>
+
+      <div class="alert alert-error" th:if="${error}" th:text="${error}">用户名或密码错误</div>
+
+      <form class="form" th:action="@{/login}" method="post">
+        <div class="field">
+          <label for="username">用户名</label>
+          <input id="username" type="text" name="username" th:value="${username}"
+                 placeholder="请输入用户名" autocomplete="username" required autofocus>
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <input id="password" type="password" name="password"
+                 placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">登 录</button>
+      </form>
+
+      <p class="login-tip">默认管理员：admin ／ 123456</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

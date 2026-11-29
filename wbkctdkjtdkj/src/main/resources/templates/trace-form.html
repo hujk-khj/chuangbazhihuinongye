@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增溯源 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('traces')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>新增溯源</h1>
+      <p class="page-sub">填写产品各环节信息并上传现场照片，提交后自动生成唯一溯源码与二维码</p>
+    </div>
+    <a class="btn btn-ghost" th:href="@{/traces}">返回列表</a>
+  </header>
+
+  <div class="alert alert-error" th:if="${uploadError}" th:text="${uploadError}"></div>
+
+  <form class="card form form-card" th:action="@{/traces}" th:object="${traceForm}"
+        method="post" enctype="multipart/form-data">
+    <!-- 产品名称 -->
+    <div class="field">
+      <label for="productName">产品名称 <em>*</em></label>
+      <input id="productName" type="text" th:field="*{productName}" maxlength="100"
+             placeholder="如：徐香猕猴桃 5 斤装">
+      <p class="field-error" th:if="${#fields.hasErrors('productName')}"
+         th:errors="*{productName}">请输入产品名称</p>
+    </div>
+
+    <!-- 五个溯源环节（文字 + 图片） -->
+    <div class="stage-grid">
+      <div class="field">
+        <label for="planting"><span class="stage-no">01</span>种植</label>
+        <textarea id="planting" th:field="*{planting}" rows="3" maxlength="500"
+                  placeholder="种植时间、品种、果园位置、海拔等"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('planting')}"
+           th:errors="*{planting}"></p>
+        <div class="upload">
+          <input id="plantingImages" class="upload-input" type="file" name="plantingImages" multiple
+                 accept="image/*" data-preview="previewPlanting">
+          <label class="upload-box" for="plantingImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传种植照片（可多选）</span>
+          </label>
+          <p id="previewPlanting" class="upload-filename"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fertilizing"><span class="stage-no">02</span>施肥</label>
+        <textarea id="fertilizing" th:field="*{fertilizing}" rows="3" maxlength="500"
+                  placeholder="施肥种类、施肥时间、绿色管护方式等"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('fertilizing')}"
+           th:errors="*{fertilizing}"></p>
+        <div class="upload">
+          <input id="fertilizingImages" class="upload-input" type="file" name="fertilizingImages" multiple
+                 accept="image/*" data-preview="previewFertilizing">
+          <label class="upload-box" for="fertilizingImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传施肥照片（可多选）</span>
+          </label>
+          <p id="previewFertilizing" class="upload-filename"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="harvesting"><span class="stage-no">03</span>采摘</label>
+        <textarea id="harvesting" th:field="*{harvesting}" rows="3" maxlength="500"
+                  placeholder="采摘时间、采摘方式、分级标准等"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('harvesting')}"
+           th:errors="*{harvesting}"></p>
+        <div class="upload">
+          <input id="harvestingImages" class="upload-input" type="file" name="harvestingImages" multiple
+                 accept="image/*" data-preview="previewHarvesting">
+          <label class="upload-box" for="harvestingImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传采摘照片（可多选）</span>
+          </label>
+          <p id="previewHarvesting" class="upload-filename"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="packaging"><span class="stage-no">04</span>包装</label>
+        <textarea id="packaging" th:field="*{packaging}" rows="3" maxlength="500"
+                  placeholder="包装规格、包装日期、赋码方式等"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('packaging')}"
+           th:errors="*{packaging}"></p>
+        <div class="upload">
+          <input id="packagingImages" class="upload-input" type="file" name="packagingImages" multiple
+                 accept="image/*" data-preview="previewPackaging">
+          <label class="upload-box" for="packagingImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传包装照片（可多选）</span>
+          </label>
+          <p id="previewPackaging" class="upload-filename"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sales"><span class="stage-no">05</span>销售</label>
+        <textarea id="sales" th:field="*{sales}" rows="3" maxlength="500"
+                  placeholder="销售渠道、物流方式、发货区域等"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('sales')}"
+           th:errors="*{sales}"></p>
+        <div class="upload">
+          <input id="salesImages" class="upload-input" type="file" name="salesImages" multiple
+                 accept="image/*" data-preview="previewSales">
+          <label class="upload-box" for="salesImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传销售照片（可多选）</span>
+          </label>
+          <p id="previewSales" class="upload-filename"></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="upload-hint">每个环节可一次选择多张图片，数量不限；支持 jpg / png / gif / webp，单张不超过 5MB</p>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" th:href="@{/traces}">取消</a>
+      <button class="btn btn-primary" type="submit">提交并生成溯源码</button>
+    </div>
+  </form>
+</main>
+
+<!-- 选择图片后只显示文件名，不预览图片 -->
+<script>
+  document.querySelectorAll('.upload-input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var nameBox = document.getElementById(input.getAttribute('data-preview'));
+      var files = input.files;
+      if (!files || !files.length) {
+        nameBox.textContent = '';
+        nameBox.classList.remove('show');
+        return;
+      }
+      var names = [];
+      for (var i = 0; i < files.length; i++) {
+        names.push(files[i].name);
+      }
+      nameBox.textContent = '已选择 ' + names.length + ' 张：' + names.join('、');
+      nameBox.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>

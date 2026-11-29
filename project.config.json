@@ -31,7 +31,32 @@
   },
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "image"
+      },
+      {
+        "type": "suffix",
+        "value": ".png"
+      },
+      {
+        "type": "suffix",
+        "value": ".jpg"
+      },
+      {
+        "type": "suffix",
+        "value": ".jpeg"
+      },
+      {
+        "type": "suffix",
+        "value": ".gif"
+      },
+      {
+        "type": "suffix",
+        "value": ".webp"
+      }
+    ],
     "include": []
   },
   "editorSetting": {}

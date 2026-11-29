@@ -1,0 +1,426 @@
+/* =========================================================
+   页面：溯源详情（pages/trace/trace.wxss）
+   设计：与首页一致 —— 深林绿 + 香槟金 + 暖米白
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 1. 顶部溯源凭证区 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56rpx 40rpx 64rpx;
+  background: linear-gradient(150deg, #1B4530 0%, #2A6340 58%, #3E7D50 100%);
+  border-bottom-left-radius: 48rpx;
+  border-bottom-right-radius: 48rpx;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(226, 198, 138, 0.22);
+}
+
+.ring-lg {
+  top: -280rpx;
+  right: -200rpx;
+  width: 600rpx;
+  height: 600rpx;
+}
+
+.ring-sm {
+  top: -160rpx;
+  right: -100rpx;
+  width: 380rpx;
+  height: 380rpx;
+  border-color: rgba(226, 198, 138, 0.14);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* 已验真标识 */
+.verify-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background-color: rgba(200, 164, 92, 0.18);
+  border: 1rpx solid rgba(226, 198, 138, 0.45);
+  color: #F3E2BB;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.verify-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background-color: #9ED9A4;
+}
+
+.product-name {
+  display: block;
+  margin-top: 24rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 3rpx;
+  line-height: 1.35;
+}
+
+/* 溯源码胶囊：点击复制 */
+.key-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 22rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.24);
+}
+
+.key-chip-hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.key-text {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 21rpx;
+  color: #F6EFDD;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+}
+
+.key-copy {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding-left: 16rpx;
+  border-left: 1rpx solid rgba(255, 255, 255, 0.24);
+  font-size: 20rpx;
+  color: #E3C88A;
+  white-space: nowrap;
+}
+
+/* ---------- 通用区块标题 ---------- */
+.section {
+  margin-top: 40rpx;
+  padding: 0 32rpx;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  margin: 0 6rpx 20rpx;
+}
+
+.sec-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.sec-en {
+  margin-left: 14rpx;
+  font-size: 18rpx;
+  color: #B6AD94;
+  letter-spacing: 3rpx;
+}
+
+.sec-line {
+  flex: 1;
+  height: 1rpx;
+  margin-left: 20rpx;
+  background-color: #E2DCCB;
+}
+
+.card {
+  padding: 36rpx 34rpx;
+  background-color: #FFFDF8;
+  border-radius: 32rpx;
+  border: 1rpx solid rgba(228, 223, 208, 0.8);
+  box-shadow: 0 10rpx 30rpx rgba(27, 69, 48, 0.06);
+}
+
+/* ---------- 2. 溯源环节时间线 ---------- */
+.flow-item {
+  display: flex;
+}
+
+.flow-node {
+  width: 48rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flow-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background-color: #F7F2E4;
+  border: 1rpx solid #E5D6B2;
+  color: #8A6D33;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-line {
+  flex: 1;
+  width: 0;
+  margin: 10rpx 0;
+  border-left: 1rpx dashed #DCD3BE;
+}
+
+.flow-content {
+  flex: 1;
+  padding: 2rpx 0 34rpx 24rpx;
+}
+
+.flow-item:last-child .flow-content {
+  padding-bottom: 0;
+}
+
+.flow-title-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.flow-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.flow-en {
+  margin-left: 14rpx;
+  font-size: 18rpx;
+  color: #C2B99F;
+  letter-spacing: 1rpx;
+}
+
+.flow-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.8;
+  color: #5E6B5F;
+  word-break: break-all;
+}
+
+/* 暂无记录时弱化显示 */
+.is-empty {
+  color: #B3B9AC;
+  font-style: normal;
+}
+
+/* 环节现场图片：固定缩略图，多张自动换行 */
+.flow-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.flow-img {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  background-color: #F4F2EA;
+  border: 1rpx solid #EAE3D2;
+}
+
+/* ---------- 3. 记录信息 ---------- */
+.info-card {
+  padding: 8rpx 34rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx dashed #EDE7D8;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #A3A28C;
+  letter-spacing: 1rpx;
+}
+
+.info-value {
+  margin-left: 24rpx;
+  font-size: 25rpx;
+  color: #3F4B39;
+  text-align: right;
+  word-break: break-all;
+}
+
+.mono {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 23rpx;
+  color: #6B5A2E;
+}
+
+/* ---------- 4. 操作按钮 ---------- */
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.btn {
+  padding: 24rpx 0;
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10rpx 24rpx rgba(27, 69, 48, 0.22);
+}
+
+.btn-ghost {
+  background-color: #FFFDF8;
+  border: 1rpx solid #E7E1D2;
+  color: #2F6B44;
+}
+
+.btn-hover {
+  opacity: 0.88;
+}
+
+/* ---------- 5. 底部备注 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56rpx 32rpx 12rpx;
+}
+
+.footer-line {
+  width: 46rpx;
+  height: 1rpx;
+  background-color: #D9D2BF;
+}
+
+.footer-text {
+  margin: 0 18rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+  letter-spacing: 3rpx;
+}
+
+/* ---------- 加载 / 错误状态 ---------- */
+.state-box {
+  padding: 120rpx 48rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skeleton {
+  width: 100%;
+  border-radius: 16rpx;
+  background-color: #ECE7DA;
+}
+
+.skeleton-title {
+  width: 60%;
+  height: 44rpx;
+  margin-bottom: 28rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.skeleton-line.short {
+  width: 70%;
+}
+
+.skeleton-block {
+  height: 320rpx;
+  margin-top: 30rpx;
+  border-radius: 32rpx;
+}
+
+.state-text {
+  margin-top: 32rpx;
+  font-size: 24rpx;
+  color: #A3A28C;
+  letter-spacing: 2rpx;
+}
+
+.error-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background-color: #FBF6E9;
+  border: 1rpx solid #E5D6B2;
+  color: #B08A3E;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-title {
+  margin-top: 28rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.error-desc {
+  margin-top: 16rpx;
+  padding: 0 20rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #8A9378;
+  text-align: center;
+}
+
+.state-actions {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+  margin-top: 44rpx;
+}
+
+.state-actions .btn {
+  flex: 1;
+}

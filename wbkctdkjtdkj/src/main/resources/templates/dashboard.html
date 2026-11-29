@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据概览 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('dashboard')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>数据概览</h1>
+      <p class="page-sub">猕猴桃产品溯源信息与系统用户概况</p>
+    </div>
+    <a class="btn btn-primary" th:href="@{/traces/new}">+ 新增溯源</a>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <!-- 欢迎横幅 -->
+  <section class="welcome">
+    <div>
+      <span class="welcome-kicker">KIWI TRACEABILITY</span>
+      <h2 class="welcome-title">
+        欢迎回来，<span th:text="${session.loginUser.username}">admin</span>
+      </h2>
+      <p class="welcome-sub">一果一码，记录从枝头到餐桌的每一步。</p>
+    </div>
+  </section>
+
+  <!-- 统计卡片 -->
+  <section class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-label">溯源记录</span>
+      <strong class="stat-value" th:text="${traceCount}">0</strong>
+      <span class="stat-hint">条产品溯源信息</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">系统用户</span>
+      <strong class="stat-value" th:text="${userCount}">0</strong>
+      <span class="stat-hint">个可登录账号</span>
+    </div>
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">当前身份</span>
+      <strong class="stat-value stat-value-sm"
+              th:text="${session.loginUser.admin ? '管理员' : '普通用户'}">管理员</strong>
+      <span class="stat-hint"
+            th:text="${session.loginUser.admin ? '可管理用户与溯源信息' : '可录入溯源信息'}">可管理用户与溯源信息</span>
+    </div>
+  </section>
+
+  <!-- 最近溯源记录 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>最近溯源记录</h2>
+      <a class="link" th:href="@{/traces}">查看全部 →</a>
+    </div>
+
+    <div class="table-wrap" th:if="${!#lists.isEmpty(recentRecords)}">
+      <table>
+        <thead>
+        <tr>
+          <th>产品名称</th>
+          <th>溯源码</th>
+          <th>录入人</th>
+          <th>创建时间</th>
+          <th class="col-action">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="record : ${recentRecords}">
+          <td th:text="${record.productName}">猕猴桃</td>
+          <td><code class="key" th:text="${record.traceKey}">WBKC-XXXXXXXXXXXX</code></td>
+          <td th:text="${record.createdBy}">admin</td>
+          <td th:text="${record.createdAtText}">2026-01-01 10:00</td>
+          <td class="col-action">
+            <a class="link" th:href="@{/traces/{key}(key=${record.traceKey})}">查看</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty" th:if="${#lists.isEmpty(recentRecords)}">
+      还没有溯源记录，点击右上角「新增溯源」开始录入。
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('users')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>用户管理</h1>
+      <p class="page-sub">管理员可创建普通用户或管理员账号，普通用户仅可录入溯源信息</p>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <div class="grid-2">
+    <!-- 账号列表 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>账号列表</h2>
+        <span class="count" th:text="${#lists.size(users)} + ' 个账号'">1 个账号</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th>用户名</th>
+            <th>角色</th>
+            <th>创建时间</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="user : ${users}">
+            <td th:text="${user.username}">admin</td>
+            <td>
+              <span class="badge"
+                    th:classappend="${user.admin} ? 'badge-admin' : 'badge-user'"
+                    th:text="${user.role.displayName}">管理员</span>
+            </td>
+            <td th:text="${user.createdAtText}">2026-01-01 10:00</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 新增用户 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>新增用户</h2>
+      </div>
+
+      <form class="form" th:action="@{/users}" method="post">
+        <div class="field">
+          <label for="newUsername">用户名</label>
+          <input id="newUsername" type="text" name="username" maxlength="50"
+                 placeholder="请输入登录用户名" required>
+        </div>
+
+        <div class="field">
+          <label for="newPassword">密码</label>
+          <input id="newPassword" type="password" name="password" minlength="6" maxlength="50"
+                 placeholder="至少 6 位" required>
+        </div>
+
+        <div class="field">
+          <label for="newRole">角色</label>
+          <select id="newRole" name="role">
+            <option th:each="role : ${roles}"
+                    th:value="${role}"
+                    th:text="${role.displayName}"
+                    th:selected="${role.name() == 'USER'}">普通用户</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">创建用户</button>
+      </form>
+
+      <p class="form-tip">普通用户可录入溯源信息；管理员还可进入用户管理创建账号。</p>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

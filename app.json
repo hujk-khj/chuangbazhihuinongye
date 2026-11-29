@@ -1,6 +1,7 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/trace/trace"
   ],
   "window": {
     "navigationBarTitleText": "猕语智农",

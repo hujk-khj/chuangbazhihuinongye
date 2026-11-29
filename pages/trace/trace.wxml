@@ -1,0 +1,135 @@
+<!-- =========================================================
+     页面：溯源详情（pages/trace/trace.wxml）
+     区域：
+       1. 顶部溯源凭证区：产品名 + 溯源码 + 验真标识
+       2. 溯源环节时间线：种植 / 施肥 / 采摘 / 包装 / 销售
+       3. 记录信息：录入人、录入时间
+       4. 操作按钮：再次扫码、返回首页
+       5. 底部备注
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 加载中 ========== -->
+  <view class="state-box" wx:if="{{loading}}">
+    <view class="skeleton skeleton-title"></view>
+    <view class="skeleton skeleton-line"></view>
+    <view class="skeleton skeleton-line short"></view>
+    <view class="skeleton skeleton-block"></view>
+    <text class="state-text">正在查询溯源信息…</text>
+  </view>
+
+  <!-- ========== 查询失败 / 溯源码不存在 ========== -->
+  <view class="state-box" wx:elif="{{error}}">
+    <view class="error-icon">!</view>
+    <text class="error-title">查询未成功</text>
+    <text class="error-desc">{{error}}</text>
+    <view class="state-actions">
+      <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onRetry">重新查询</view>
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onScanAgain">再次扫码</view>
+    </view>
+  </view>
+
+  <!-- ========== 溯源信息 ========== -->
+  <block wx:else>
+
+    <!-- 1. 顶部溯源凭证区 -->
+    <view class="hero">
+      <view class="hero-ring ring-lg"></view>
+      <view class="hero-ring ring-sm"></view>
+
+      <view class="hero-content">
+        <view class="verify-badge">
+          <view class="verify-dot"></view>
+          <text>溯源信息已验真</text>
+        </view>
+
+        <text class="product-name">{{record.productName}}</text>
+
+        <!-- 溯源码，点击复制 -->
+        <view class="key-chip" hover-class="key-chip-hover" bindtap="onCopyKey">
+          <text class="key-text">{{record.traceKey}}</text>
+          <text class="key-copy">复制</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 溯源环节时间线 -->
+    <view class="section">
+      <view class="sec-head">
+        <text class="sec-title">全流程溯源</text>
+        <text class="sec-en">TRACEABILITY</text>
+        <view class="sec-line"></view>
+      </view>
+
+      <view class="card">
+        <view class="flow-item" wx:for="{{stages}}" wx:key="name">
+          <view class="flow-node">
+            <view class="flow-dot">{{index + 1}}</view>
+            <view class="flow-line" wx:if="{{index < stages.length - 1}}"></view>
+          </view>
+          <view class="flow-content">
+            <view class="flow-title-row">
+              <text class="flow-name">{{item.name}}</text>
+              <text class="flow-en">{{item.en}}</text>
+            </view>
+            <text class="flow-desc {{item.value === '暂无记录' ? 'is-empty' : ''}}">{{item.value}}</text>
+            <!-- 该环节的现场图片（可多张），点击可放大查看 -->
+            <view class="flow-imgs" wx:if="{{item.images.length}}">
+              <image wx:for="{{item.images}}"
+                     wx:key="*this"
+                     wx:for-item="img"
+                     class="flow-img"
+                     src="{{img}}"
+                     mode="aspectFill"
+                     data-url="{{img}}"
+                     binderror="onImageError"
+                     bindtap="onPreviewImage"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 记录信息 -->
+    <view class="section">
+      <view class="sec-head">
+        <text class="sec-title">记录信息</text>
+        <text class="sec-en">RECORD</text>
+        <view class="sec-line"></view>
+      </view>
+
+      <view class="card info-card">
+        <view class="info-row">
+          <text class="info-label">录入人</text>
+          <text class="info-value">{{record.createdBy || '—'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">录入时间</text>
+          <text class="info-value">{{record.createdAt || '—'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">溯源码</text>
+          <text class="info-value mono">{{record.traceKey}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 操作按钮 -->
+    <view class="section">
+      <view class="action-row">
+        <view class="btn btn-primary flex-1" hover-class="btn-hover" bindtap="onScanAgain">继续扫码</view>
+        <view class="btn btn-ghost flex-1" hover-class="btn-hover" bindtap="onBackHome">返回首页</view>
+      </view>
+    </view>
+
+    <!-- 5. 底部备注 -->
+    <view class="footer">
+      <view class="footer-line"></view>
+      <text class="footer-text">助农溯源 · 从田间到餐桌</text>
+      <view class="footer-line"></view>
+    </view>
+
+  </block>
+
+</view>
