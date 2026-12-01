@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上架商品 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130f)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>上架商品</h1>
+      <p class="page-sub">填写商品信息与简介，保存后即可在小程序商城展示</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn btn-ghost" th:href="@{/products}">返回列表</a>
+    </div>
+  </header>
+
+  <div class="alert alert-error" th:if="${uploadError}" th:text="${uploadError}"></div>
+
+  <form class="form form-card" method="post" th:action="@{/products}"
+        th:object="${productForm}" enctype="multipart/form-data">
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="name">商品名称 <em>*</em></label>
+        <input id="name" type="text" th:field="*{name}" placeholder="例如：徐香猕猴桃 · 5 斤礼盒" maxlength="100" required>
+        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+      </div>
+
+      <div class="field">
+        <label for="price">售价（元） <em>*</em></label>
+        <input id="price" type="number" step="0.01" min="0.01" th:field="*{price}" placeholder="例如：59.00" required>
+        <p class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="unit">计价单位</label>
+        <input id="unit" type="text" th:field="*{unit}" placeholder="箱 / 斤 / 盒" maxlength="20">
+        <p class="field-error" th:if="${#fields.hasErrors('unit')}" th:errors="*{unit}"></p>
+      </div>
+
+      <div class="field">
+        <label for="traceKey">关联溯源码（选填）</label>
+        <input id="traceKey" type="text" th:field="*{traceKey}" placeholder="例如：WBKC-XXXXXXXXXXXX" maxlength="64">
+        <p class="field-error" th:if="${#fields.hasErrors('traceKey')}" th:errors="*{traceKey}"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="summary">商品简介</label>
+      <textarea id="summary" th:field="*{summary}" maxlength="500"
+                placeholder="介绍口感、规格、产地与发货方式，例如：果肉翠绿细嫩，酸甜适口，单果 90-110g，顺丰冷链发货。"></textarea>
+      <p class="field-error" th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}"></p>
+    </div>
+
+    <div class="field">
+      <label for="coverUrl">封面图在线链接（选填）</label>
+      <input id="coverUrl" type="url" th:field="*{coverUrl}"
+             placeholder="https://example.com/kiwi-cover.jpg" maxlength="500">
+      <p class="field-error" th:if="${#fields.hasErrors('coverUrl')}" th:errors="*{coverUrl}"></p>
+      <p class="upload-hint">填写后优先使用该链接；留空则使用下方上传文件或默认封面。支持 http:// 与 https://。</p>
+    </div>
+
+    <div class="field">
+      <label for="cover">或上传商品封面图（选填）</label>
+      <div class="upload">
+        <input id="cover" class="upload-input" type="file" name="cover" accept="image/*" data-preview="previewCover">
+        <label class="upload-box" for="cover">
+          <span class="upload-plus">＋</span>
+          <span class="upload-text">选择封面图片</span>
+        </label>
+        <p id="previewCover" class="upload-filename"></p>
+        <p class="upload-hint">不上传时，商城会显示统一的猕猴桃默认封面；支持 jpg / png / gif / webp，单张不超过 5MB</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" th:href="@{/products}">取消</a>
+      <button class="btn btn-primary" type="submit">确认上架</button>
+    </div>
+  </form>
+</main>
+
+<!-- 选择封面后只显示文件名，不预览图片 -->
+<script>
+  document.querySelectorAll('.upload-input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var nameBox = document.getElementById(input.getAttribute('data-preview'));
+      var file = input.files && input.files[0];
+      if (!file) {
+        nameBox.textContent = '';
+        nameBox.classList.remove('show');
+        return;
+      }
+      nameBox.textContent = '已选择：' + file.name;
+      nameBox.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>

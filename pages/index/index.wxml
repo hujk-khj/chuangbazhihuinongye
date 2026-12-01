@@ -1,11 +1,10 @@
 <!-- =========================================================
      页面：扫码溯源首页（pages/index/index.wxml）
-     结构说明（自上而下共 6 个区域）：
-       1. 顶部品牌区：猕语智农 + 品牌主张
-       2. 扫码溯源核心区：居中扫码按钮
-       3. 产品介绍：数据条 + 简介 / 产地 / 种植基地
-       4. 溯源流程：种植 → 施肥管护 → 采摘分拣 → 质检 → 包装 → 物流销售
-       5. 底部备注：助农溯源，从田间到餐桌
+     结构说明（自上而下共 5 个区域）：
+       1. 顶部品牌区：猕语智农 + 品牌主张 + 猕猴桃视觉
+       2. 商城核心区：居中「进入商城」按钮（扫码溯源移至商城页）
+       3. 产品简介：数据卡 + 溯源流程 + 简介 / 产地 / 种植基地
+       4. 底部备注：助农溯源，从田间到餐桌
      ========================================================= -->
 
 <view class="page">
@@ -17,9 +16,25 @@
     <view class="hero-ring ring-sm"></view>
     <view class="hero-glow"></view>
 
+    <!-- 右侧猕猴桃视觉：纯 CSS 绘制，随页面轻微漂浮 -->
+    <view class="kiwi-visual">
+      <view class="kiwi-halo"></view>
+      <view class="kiwi">
+        <view class="kiwi-core"></view>
+      </view>
+      <view class="kiwi-shadow"></view>
+    </view>
+
+    <!-- 我的入口：右上角，进入账号 / 浏览记录 / 收藏页 -->
+    <view class="mine-entry" hover-class="mine-entry-hover" bindtap="onMineTap">
+      <view class="mine-icon"></view>
+      <text class="mine-label">我的</text>
+      <text class="mine-arrow">›</text>
+    </view>
+
     <view class="hero-content">
       <!-- 品牌标识 -->
-      <view class="hero-brand">
+      <view class="hero-brand fade-up">
         <view class="brand-seal">猕</view>
         <view class="brand-text">
           <text class="brand-name">猕语智农</text>
@@ -28,41 +43,94 @@
       </view>
 
       <!-- 品牌主张 -->
-      <view class="hero-slogan">
+      <view class="hero-slogan fade-up delay-1">
         <text class="slogan-main">一果一码，寻味山野</text>
         <text class="slogan-sub">从枝头到餐桌，每一步都有迹可循</text>
       </view>
     </view>
   </view>
 
-  <!-- ========== 2. 扫码溯源核心区 ========== -->
-  <view class="scan-wrap">
-    <view class="scan-card">
-      <!-- 角标：强调“一果一码”溯源概念 -->
-      <view class="scan-badge">
+  <!-- ========== 2. 商城核心区（先逛商城，再扫码溯源） ========== -->
+  <view class="shop-wrap">
+    <view class="shop-card fade-up delay-2">
+      <!-- 角标：强调“买得放心、全程可溯” -->
+      <view class="shop-badge">
         <text class="badge-dot"></text>
-        <text>一果一码 · 全程可溯</text>
+        <text>买得放心 · 全程可溯</text>
       </view>
 
-      <text class="scan-title">扫码溯源</text>
-      <text class="scan-desc">扫描果箱或果贴上的溯源码，查看这颗猕猴桃的完整生长档案</text>
+      <text class="shop-title">优选商城</text>
+      <text class="shop-desc">先挑一份当季鲜果，收到后再扫码查看它的完整生长档案</text>
 
-      <!-- 扫码按钮：点击后调用微信扫一扫（逻辑见 index.js） -->
-      <view class="scan-btn" hover-class="scan-btn-hover" bindtap="onScanTap">
-        <!-- 外圈金色虚线环 -->
-        <view class="scan-btn-ring"></view>
-        <!-- 纯 CSS 绘制的扫码框图标（四角 + 扫描线） -->
-        <view class="scan-icon">
-          <view class="corner tl"></view>
-          <view class="corner tr"></view>
-          <view class="corner bl"></view>
-          <view class="corner br"></view>
-          <view class="scan-line"></view>
+      <!-- 商城卖点：三个等宽小标签 -->
+      <view class="shop-points">
+        <view class="point">
+          <text class="point-icon">码</text>
+          <text class="point-text">一果一码</text>
         </view>
-        <text class="scan-btn-text">立即扫码</text>
+        <view class="point-divider"></view>
+        <view class="point">
+          <text class="point-icon">鲜</text>
+          <text class="point-text">产地直供</text>
+        </view>
+        <view class="point-divider"></view>
+        <view class="point">
+          <text class="point-icon">运</text>
+          <text class="point-text">冷链到家</text>
+        </view>
       </view>
 
-      <text class="scan-tip">轻触按钮，对准二维码即可识别</text>
+      <!-- 进入商城：扫码溯源入口已内置在商城页右下角 -->
+      <view class="shop-cta" hover-class="shop-cta-hover" bindtap="onShopTap">
+        <text class="shop-cta-text">进入商城</text>
+        <text class="shop-cta-arrow">›</text>
+      </view>
+
+      <text class="shop-tip">商城页右下角可随时扫码溯源</text>
+    </view>
+  </view>
+
+  <!-- ========== 2.5 果树领养入口 ========== -->
+  <view class="orchard-wrap">
+    <view class="orchard-card fade-up delay-2" hover-class="orchard-card-hover" bindtap="onOrchardTap">
+      <view class="orchard-art">
+        <view class="o-halo"></view>
+        <view class="o-soil"></view>
+        <view class="o-branch b1"></view>
+        <view class="o-branch b2"></view>
+        <view class="o-trunk"></view>
+        <view class="o-crown c1"></view>
+        <view class="o-crown c2"></view>
+        <view class="o-crown c3"></view>
+        <view class="o-crown c4"></view>
+        <view class="o-crown c5"></view>
+        <view class="o-leaf l1"></view>
+        <view class="o-leaf l2"></view>
+        <view class="o-leaf l3"></view>
+        <view class="o-leaf l4"></view>
+        <view class="o-leaf l5"></view>
+        <view class="o-leaf l6"></view>
+        <view class="o-leaf l7"></view>
+        <view class="o-leaf l8"></view>
+        <view class="o-leaf l9"></view>
+        <view class="o-fruit f1"></view>
+        <view class="o-fruit f2"></view>
+        <view class="o-fruit f3"></view>
+        <view class="o-fruit f4"></view>
+        <view class="o-grass g1"></view>
+        <view class="o-grass g2"></view>
+        <view class="o-grass g3"></view>
+      </view>
+
+      <view class="orchard-info">
+        <text class="orchard-en">ADOPT A TREE</text>
+        <text class="orchard-title">认养一棵猕猴桃树</text>
+        <text class="orchard-desc">浇水、施肥、除草、修剪，每一次照料都写进它的成长档案</text>
+        <view class="orchard-cta">
+          <text>去我的果园</text>
+          <text class="orchard-arrow">›</text>
+        </view>
+      </view>
     </view>
   </view>
 
@@ -75,7 +143,7 @@
     </view>
 
     <view class="card">
-      <!-- 关键数据条：一眼传达产地品质 -->
+      <!-- 关键数据：三等分数据卡 -->
       <view class="stat-row">
         <view class="stat-item">
           <text class="stat-num">800<text class="stat-unit">m+</text></text>
@@ -93,61 +161,56 @@
         </view>
       </view>
 
+      <!-- 溯源流程：五个环节横向展示 -->
+      <view class="flow-strip">
+        <view class="flow-step" wx:for="{{stages}}" wx:key="*this">
+          <view class="step-dot">
+            <text>{{index + 1}}</text>
+          </view>
+          <text class="step-name">{{item}}</text>
+          <view class="step-link" wx:if="{{index < 4}}"></view>
+        </view>
+      </view>
+
       <view class="intro-list">
         <!-- 猕猴桃简介 -->
         <view class="intro-item">
-          <text class="intro-label">猕猴桃简介</text>
+          <view class="intro-head">
+            <text class="intro-no">01</text>
+            <text class="intro-label">猕猴桃简介</text>
+          </view>
           <text class="intro-text">果肉翠绿、细嫩多汁，酸甜适口，富含维生素 C 与膳食纤维，被誉为“水果之王”。</text>
         </view>
 
         <!-- 产地 -->
         <view class="intro-item">
-          <text class="intro-label">产地</text>
+          <view class="intro-head">
+            <text class="intro-no">02</text>
+            <text class="intro-label">产地</text>
+          </view>
           <text class="intro-text">源自海拔 800 米以上的山地果园，昼夜温差大、光照充足，果实糖分积累更充分。</text>
         </view>
 
         <!-- 种植基地 -->
         <view class="intro-item">
-          <text class="intro-label">种植基地</text>
+          <view class="intro-head">
+            <text class="intro-no">03</text>
+            <text class="intro-label">种植基地</text>
+          </view>
           <text class="intro-text">示范种植基地占地 200 余亩，采用“合作社 + 农户”模式，全程绿色标准化管理。</text>
         </view>
       </view>
     </view>
   </view>
 
-  <!-- ========== 4. 溯源流程 ========== -->
-  <view class="section">
-    <view class="sec-head">
-      <text class="sec-title">溯源流程</text>
-      <text class="sec-en">TRACEABILITY</text>
-      <view class="sec-line"></view>
-    </view>
-
-    <view class="card flow-card">
-      <!-- 流程列表：数据来自 index.js 的 steps 数组 -->
-      <view class="flow-item" wx:for="{{steps}}" wx:key="id">
-        <!-- 左侧序号与连接线 -->
-        <view class="flow-node">
-          <view class="flow-dot">{{item.id}}</view>
-          <view class="flow-line" wx:if="{{index < steps.length - 1}}"></view>
-        </view>
-        <!-- 右侧环节名称与说明 -->
-        <view class="flow-content">
-          <view class="flow-title-row">
-            <text class="flow-name">{{item.name}}</text>
-            <text class="flow-en">{{item.en}}</text>
-          </view>
-          <text class="flow-desc">{{item.desc}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- ========== 5. 底部备注 ========== -->
+  <!-- ========== 4. 底部备注 ========== -->
   <view class="footer">
     <view class="footer-line"></view>
     <text class="footer-text">助农溯源 · 从田间到餐桌</text>
     <view class="footer-line"></view>
   </view>
+
+  <!-- ========== 5. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
+  <ai-assistant />
 
 </view>

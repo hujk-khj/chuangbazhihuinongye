@@ -1,0 +1,208 @@
+<!-- =========================================================
+     页面：我的果园（pages/tree/tree.wxml）
+     结构：顶部品牌头图 → 果园概览 → 果树卡片 / 空状态 → 领养弹层
+     ========================================================= -->
+<view class="page">
+
+  <!-- 顶部头图 -->
+  <view class="hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
+
+    <!-- 右侧装饰：纯 CSS 小树 -->
+    <view class="hero-tree">
+      <view class="ht-halo"></view>
+      <view class="ht-soil"></view>
+      <view class="ht-branch b1"></view>
+      <view class="ht-branch b2"></view>
+      <view class="ht-trunk"></view>
+      <view class="ht-crown c1"></view>
+      <view class="ht-crown c2"></view>
+      <view class="ht-crown c3"></view>
+      <view class="ht-crown c4"></view>
+      <view class="ht-crown c5"></view>
+      <view class="ht-leaf l1"></view>
+      <view class="ht-leaf l2"></view>
+      <view class="ht-leaf l3"></view>
+      <view class="ht-leaf l4"></view>
+      <view class="ht-leaf l5"></view>
+      <view class="ht-leaf l6"></view>
+      <view class="ht-leaf l7"></view>
+      <view class="ht-leaf l8"></view>
+      <view class="ht-leaf l9"></view>
+      <view class="ht-fruit f1"></view>
+      <view class="ht-fruit f2"></view>
+      <view class="ht-fruit f3"></view>
+      <view class="ht-fruit f4"></view>
+      <view class="ht-grass g1"></view>
+      <view class="ht-grass g2"></view>
+      <view class="ht-grass g3"></view>
+    </view>
+
+    <view class="hero-content">
+      <text class="hero-eyebrow">MY ORCHARD</text>
+      <text class="hero-title">我的果园</text>
+      <text class="hero-sub">认养一棵猕猴桃树，陪它从抽芽走到结果</text>
+    </view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="stat-num">{{trees.length}}</text>
+        <text class="stat-label">棵果树</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="hero-stat">
+        <text class="stat-num">{{totalLogs}}</text>
+        <text class="stat-label">次照料</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="hero-stat">
+        <text class="stat-num">{{totalDays}}</text>
+        <text class="stat-label">天陪伴</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <view class="section-head">
+      <view class="section-left">
+        <text class="section-title">我的果树</text>
+        <text class="section-sub">每一次行动都会被记下来</text>
+      </view>
+      <view class="adopt-link" hover-class="adopt-link-hover" bindtap="openAdopt">
+        <text class="adopt-plus">+</text>
+        <text>领养</text>
+      </view>
+    </view>
+
+    <!-- 加载骨架 -->
+    <view wx:if="{{loading}}" class="skeleton-card">
+      <view class="skeleton-art"></view>
+      <view class="skeleton-lines">
+        <view class="skeleton-line w60"></view>
+        <view class="skeleton-line w40"></view>
+        <view class="skeleton-line w80"></view>
+      </view>
+    </view>
+
+    <!-- 果树列表 -->
+    <block wx:elif="{{trees.length}}">
+      <view wx:for="{{trees}}"
+            wx:key="treeKey"
+            class="tree-card"
+            hover-class="tree-card-hover"
+            data-key="{{item.treeKey}}"
+            bindtap="onTreeTap">
+
+        <view class="tree-art">
+          <view class="art-halo"></view>
+          <view class="art-soil"></view>
+          <image class="tree-stage-img" src="/images/kiwi-stage-{{item.stageImage}}.png" mode="aspectFit"></image>
+        </view>
+
+        <view class="tree-info">
+          <view class="tree-title-row">
+            <text class="tree-name">{{item.name}}</text>
+            <text class="stage-badge stage-badge-{{item.stageIndex}}">{{item.stage}}</text>
+          </view>
+          <text class="tree-meta">{{item.variety}} · {{item.plotNo}}</text>
+          <view class="tree-stats">
+            <text>第 {{item.days}} 天</text>
+            <text class="meta-dot">·</text>
+            <text>{{item.logCount}} 次照料</text>
+          </view>
+          <text class="tree-last">最近记录 {{item.lastAction}}</text>
+        </view>
+
+        <text class="tree-arrow">›</text>
+      </view>
+
+      <view class="orchard-tip">
+        <text class="tip-dot"></text>
+        <text class="tip-text">浇水、施肥、除草、修剪、拍照、采摘都会自动写入成长档案</text>
+      </view>
+    </block>
+
+    <!-- 加载失败 -->
+    <view wx:elif="{{error}}" class="empty">
+      <view class="empty-art">
+        <view class="empty-halo"></view>
+        <view class="empty-soil"></view>
+        <view class="empty-stem"></view>
+        <view class="empty-leaf l1"></view>
+        <view class="empty-leaf l2"></view>
+        <view class="empty-leaf l3"></view>
+      </view>
+      <text class="empty-title">果园加载失败</text>
+      <text class="empty-desc">{{error}}</text>
+      <view class="empty-btn" hover-class="empty-btn-hover" bindtap="retryLoad">重新加载</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:else class="empty">
+      <view class="empty-art">
+        <view class="empty-halo"></view>
+        <view class="empty-soil"></view>
+        <view class="empty-stem"></view>
+        <view class="empty-leaf l1"></view>
+        <view class="empty-leaf l2"></view>
+        <view class="empty-leaf l3"></view>
+      </view>
+      <text class="empty-title">还没有领养果树</text>
+      <text class="empty-desc">领养一棵属于自己的猕猴桃树，记录它每一次浇水、施肥与长大</text>
+      <view class="empty-btn" hover-class="empty-btn-hover" bindtap="openAdopt">立即领养</view>
+    </view>
+
+  </view>
+
+  <!-- 悬浮领养按钮 -->
+  <view wx:if="{{trees.length}}" class="fab" hover-class="fab-hover" bindtap="openAdopt">
+    <text class="fab-plus">+</text>
+    <text class="fab-text">领养果树</text>
+  </view>
+
+  <!-- 领养弹层 -->
+  <view class="sheet-mask" wx:if="{{showAdopt}}" bindtap="closeAdopt"></view>
+  <view class="sheet" wx:if="{{showAdopt}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view class="sheet-title-wrap">
+        <text class="sheet-title">领养一棵果树</text>
+        <text class="sheet-sub">给它起个名字，从今天开始记录成长</text>
+      </view>
+      <view class="sheet-close" bindtap="closeAdopt">×</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">果树名字</text>
+      <input class="field-input"
+             value="{{adoptName}}"
+             maxlength="20"
+             placeholder="例如：小猕、阿绿"
+             placeholder-class="field-placeholder"
+             bindinput="onNameInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">品种</text>
+      <picker mode="selector" range="{{varieties}}" value="{{varietyIndex}}" bindchange="onVarietyChange">
+        <view class="field-picker">
+          <text>{{varieties[varietyIndex]}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="sheet-note">
+      <text class="note-icon">苗</text>
+      <text class="note-text">领养后可在果树档案中记录浇水、施肥、除草、修剪、拍照与采摘</text>
+    </view>
+
+    <view class="sheet-btn {{submitting ? 'is-loading' : ''}}" bindtap="confirmAdopt">
+      <text>{{submitting ? '正在领养…' : '确认领养'}}</text>
+    </view>
+  </view>
+
+</view>

@@ -1,7 +1,13 @@
 {
   "pages": [
+    "pages/login/login",
     "pages/index/index",
-    "pages/trace/trace"
+    "pages/trace/trace",
+    "pages/shop/shop",
+    "pages/product/product",
+    "pages/tree/tree",
+    "pages/tree/detail",
+    "pages/mine/mine"
   ],
   "window": {
     "navigationBarTitleText": "猕语智农",

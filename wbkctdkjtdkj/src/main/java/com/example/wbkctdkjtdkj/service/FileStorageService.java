@@ -70,9 +70,11 @@ public class FileStorageService {
         return fileName;
     }
 
-    /** 删除 image 目录下的图片，删除失败不影响业务流程 */
+    /** 删除 image 目录下的图片；在线 URL 与空值直接忽略，删除失败不影响业务流程 */
     public void delete(String fileName) {
-        if (!StringUtils.hasText(fileName)) {
+        if (!StringUtils.hasText(fileName)
+                || fileName.startsWith("http://")
+                || fileName.startsWith("https://")) {
             return;
         }
         try {

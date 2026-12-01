@@ -1,0 +1,134 @@
+<!-- =========================================================
+     页面：商品详情（pages/product/product.wxml）
+     结构：
+       1. 商品封面（点击可放大）
+       2. 商品名称 + 售价
+       3. 商品简介
+       4. 关联溯源码（有则展示）
+       5. 底部固定操作栏：立即购买
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 加载中 ========== -->
+  <view class="state-box" wx:if="{{loading}}">
+    <view class="skeleton skeleton-cover"></view>
+    <view class="skeleton skeleton-title"></view>
+    <view class="skeleton skeleton-line"></view>
+    <view class="skeleton skeleton-line short"></view>
+    <text class="state-text">正在加载商品信息…</text>
+  </view>
+
+  <!-- ========== 加载失败 ========== -->
+  <view class="state-box" wx:elif="{{error}}">
+    <view class="error-icon">!</view>
+    <text class="error-title">加载未成功</text>
+    <text class="error-desc">{{error}}</text>
+    <view class="state-actions">
+      <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onBackShop">返回商城</view>
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onRetry">重新加载</view>
+    </view>
+  </view>
+
+  <!-- ========== 商品详情 ========== -->
+  <block wx:else>
+
+    <!-- 1. 商品封面 -->
+    <view class="cover-wrap {{product.coverImage ? '' : 'no-cover'}}"
+          hover-class="cover-hover"
+          bindtap="onPreviewCover">
+      <image wx:if="{{product.coverImage}}"
+             class="cover-img"
+             src="{{product.coverImage}}"
+             mode="aspectFill"
+             lazy-load="{{false}}"
+             binderror="onImageError"></image>
+      <view class="cover-seal" wx:else>
+        <text class="seal-char">猕</text>
+        <text class="seal-text">猕语智农 · 基地直供</text>
+      </view>
+      <!-- 封面底部渐隐，托住角标文字 -->
+      <view class="cover-shade"></view>
+      <view class="cover-tag" wx:if="{{product.traceKey}}">
+        <text class="tag-dot"></text>
+        <text>一果一码 · 可溯源</text>
+      </view>
+    </view>
+
+    <!-- 2. 名称与售价 -->
+    <view class="section info-main">
+      <view class="card">
+        <text class="product-name">{{product.name}}</text>
+
+        <view class="price-row">
+          <view class="product-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-num">{{product.priceText}}</text>
+            <text class="price-unit" wx:if="{{product.unit}}">/{{product.unit}}</text>
+          </view>
+          <text class="price-note">基地直供价</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 商品简介 -->
+    <view class="section">
+      <view class="sec-head">
+        <text class="sec-title">商品简介</text>
+        <text class="sec-en">INTRO</text>
+        <view class="sec-line"></view>
+      </view>
+
+      <view class="card">
+        <text class="summary-text" wx:if="{{product.summary}}">{{product.summary}}</text>
+        <text class="summary-text placeholder" wx:else>商户暂未填写商品简介</text>
+      </view>
+    </view>
+
+    <!-- 4. 关联溯源 -->
+    <view class="section" wx:if="{{product.traceKey}}">
+      <view class="sec-head">
+        <text class="sec-title">商品溯源</text>
+        <text class="sec-en">TRACE</text>
+        <view class="sec-line"></view>
+      </view>
+
+      <view class="card info-card">
+        <view class="info-row">
+          <text class="info-label">关联溯源</text>
+          <view class="trace-link" hover-class="trace-link-hover" bindtap="onTraceTap">
+            <text class="trace-key">{{product.traceKey}}</text>
+            <text class="trace-arrow">查看 ›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部备注 -->
+    <view class="footer">
+      <view class="footer-line"></view>
+      <text class="footer-text">助农溯源 · 从田间到餐桌</text>
+      <view class="footer-line"></view>
+    </view>
+
+    <!-- 5. 底部固定操作栏：收藏 + 立即购买 -->
+    <view class="buy-bar">
+      <view class="buy-price">
+        <text class="buy-symbol">¥</text>
+        <text class="buy-num">{{product.priceText}}</text>
+        <text class="buy-unit" wx:if="{{product.unit}}">/{{product.unit}}</text>
+      </view>
+
+      <view class="buy-actions">
+        <!-- 收藏按钮：已收藏为实心金色爱心 -->
+        <view class="fav-btn {{favorited ? 'is-fav' : ''}}" hover-class="btn-hover" bindtap="onFavoriteTap">
+          <text class="fav-icon">{{favorited ? '♥' : '♡'}}</text>
+          <text class="fav-text">{{favorited ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="buy-btn" hover-class="btn-hover" bindtap="onBuyTap">立即购买</view>
+      </view>
+    </view>
+
+  </block>
+
+</view>

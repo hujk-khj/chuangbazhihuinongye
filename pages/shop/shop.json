@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "优选商城",
+  "navigationBarBackgroundColor": "#1B4530",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  }
+}

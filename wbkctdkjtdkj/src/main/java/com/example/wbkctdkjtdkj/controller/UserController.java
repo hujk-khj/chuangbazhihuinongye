@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- * 用户管理（仅管理员，拦截器见 AdminInterceptor）
+ * 用户管理（仅最高管理员可访问，拦截器见 RoleInterceptor）
  */
 @Controller
 @RequestMapping("/users")
@@ -33,7 +33,7 @@ public class UserController {
     @PostMapping
     public String create(@RequestParam String username,
                          @RequestParam String password,
-                         @RequestParam(defaultValue = "USER") String role,
+                         @RequestParam(defaultValue = "FARMER") String role,
                          RedirectAttributes redirectAttributes,
                          Model model) {
         try {

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品偏好分析 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130f)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('analytics')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>商品偏好分析</h1>
+      <p class="page-sub">看清每款商品的浏览、收藏与实际购买，判断哪款更好卖</p>
+    </div>
+    <a class="btn btn-ghost" th:href="@{/dashboard}">返回概览</a>
+  </header>
+
+  <!-- 核心指标 -->
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card">
+      <span class="stat-label">累计浏览</span>
+      <strong class="stat-value" th:text="${summary.totalBrowse}">0</strong>
+      <span class="stat-hint">次商品详情点击</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">累计收藏</span>
+      <strong class="stat-value" th:text="${summary.totalFavorite}">0</strong>
+      <span class="stat-hint">次收藏行为</span>
+    </div>
+    <div class="stat-card stat-card-green">
+      <span class="stat-label">累计购买</span>
+      <strong class="stat-value" th:text="${summary.totalPurchase}">0</strong>
+      <span class="stat-hint">件商品已确认下单</span>
+    </div>
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">购买转化率</span>
+      <strong class="stat-value stat-value-sm"
+              th:text="${summary.purchaseRate} + '%'">0%</strong>
+      <span class="stat-hint"
+            th:text="'共 ' + ${summary.activeUsers} + ' 位活跃用户'">共 0 位活跃用户</span>
+    </div>
+  </section>
+
+  <!-- 商品表现总表：一眼看清哪款好卖 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>商品表现总表</h2>
+      <span class="count">按购买量 → 收藏量 → 浏览量排序</span>
+    </div>
+
+    <div class="table-wrap" th:if="${!productStats.isEmpty()}">
+      <table class="perf-table">
+        <thead>
+        <tr>
+          <th>排名</th>
+          <th>商品名称</th>
+          <th>浏览量</th>
+          <th>收藏量</th>
+          <th>购买量</th>
+          <th>收藏率</th>
+          <th>购买率</th>
+          <th>表现</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${productStats}"
+            th:classappend="${p.purchases > 0} ? 'row-hot' : ''">
+          <td><span class="rank-badge" th:text="${p.rank}">1</span></td>
+          <td>
+            <div class="perf-name">
+              <span th:text="${p.name}">商品名称</span>
+              <span class="map-cat" th:text="${p.category}">鲜果</span>
+            </div>
+          </td>
+          <td class="num" th:text="${p.views}">0</td>
+          <td class="num" th:text="${p.favorites}">0</td>
+          <td class="num num-strong" th:text="${p.purchases}">0</td>
+          <td class="num" th:text="${p.favoriteRate}">0%</td>
+          <td class="num" th:text="${p.purchaseRate}">0%</td>
+          <td>
+            <div class="tag-list">
+              <span class="tag-chip"
+                    th:each="tag, stat : ${p.tags}"
+                    th:text="${tag}"
+                    th:classappend="' ' + ${p.tagStyles[stat.index]}">标签</span>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty" th:if="${productStats.isEmpty()}">
+      暂无商品数据。
+    </div>
+
+    <p class="table-note">
+      浏览量为用户点击进入商品详情页的次数；购买量来自用户确认下单，购买量为 0 表示该商品尚未成交。
+    </p>
+  </section>
+
+  <!-- 品类偏好 + 智能洞察 -->
+  <section class="analytics-grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>品类偏好分布</h2>
+        <span class="count">浏览 1 分 · 收藏 2 分 · 购买 4 分</span>
+      </div>
+
+      <div class="donut-wrap" th:if="${!categoryStats.isEmpty()}">
+        <div class="donut" th:style="'background:' + ${donutGradient}">
+          <div class="donut-hole">
+            <span class="donut-num"
+                  th:text="${summary.totalBrowse + summary.totalFavorite + summary.totalPurchase}">0</span>
+            <span class="donut-label">次用户行为</span>
+          </div>
+        </div>
+
+        <ul class="legend">
+          <li th:each="c : ${categoryStats}">
+            <span class="legend-dot" th:style="'background-color:' + ${c.color}"></span>
+            <span class="legend-name" th:text="${c.name}">鲜果</span>
+            <span class="legend-percent" th:text="${c.percent} + '%'">0%</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="empty" th:if="${categoryStats.isEmpty()}">
+        暂无品类偏好数据。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>智能洞察</h2>
+        <span class="count">基于浏览、收藏与购买</span>
+      </div>
+
+      <ul class="insights">
+        <li th:each="text : ${insights}">
+          <span class="insight-dot"></span>
+          <span th:text="${text}">暂无数据</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 近 7 天趋势 -->
+  <section class="card trend-card">
+    <div class="card-head">
+      <h2>近 7 天行为趋势</h2>
+      <div class="trend-legend">
+        <span><i class="trend-dot view"></i>浏览</span>
+        <span><i class="trend-dot fav"></i>收藏</span>
+        <span><i class="trend-dot buy"></i>购买</span>
+      </div>
+    </div>
+
+    <div class="trend-chart">
+      <div class="trend-col" th:each="d : ${days}">
+        <div class="trend-bars">
+          <div class="trend-bar">
+            <span class="trend-fill view" th:style="|height:${d.viewHeight}%|"
+                  th:title="|浏览 ${d.views} 次|"></span>
+          </div>
+          <div class="trend-bar">
+            <span class="trend-fill fav" th:style="|height:${d.favoriteHeight}%|"
+                  th:title="|收藏 ${d.favorites} 次|"></span>
+          </div>
+          <div class="trend-bar">
+            <span class="trend-fill buy" th:style="|height:${d.purchaseHeight}%|"
+                  th:title="|购买 ${d.purchases} 件|"></span>
+          </div>
+        </div>
+        <span class="trend-label" th:text="${d.label}">01-01</span>
+        <span class="trend-num" th:text="|${d.views} / ${d.favorites} / ${d.purchases}|">0 / 0 / 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 活跃用户排行 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>活跃用户排行</h2>
+      <span class="count">浏览 + 收藏 + 购买总量</span>
+    </div>
+
+    <div class="table-wrap" th:if="${!userStats.isEmpty()}">
+      <table>
+        <thead>
+        <tr>
+          <th>排名</th>
+          <th>用户</th>
+          <th>浏览</th>
+          <th>收藏</th>
+          <th>购买</th>
+          <th class="col-action">行为总数</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${userStats}">
+          <td><span class="rank-badge" th:text="${u.rank}">1</span></td>
+          <td th:text="${u.username}">user</td>
+          <td th:text="${u.browseCount}">0</td>
+          <td th:text="${u.favoriteCount}">0</td>
+          <td class="num-strong" th:text="${u.purchaseCount}">0</td>
+          <td class="col-action" th:text="${u.total}">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty" th:if="${userStats.isEmpty()}">
+      暂无活跃用户数据。
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

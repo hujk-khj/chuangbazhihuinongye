@@ -3,91 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>数据概览 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+  <title>工作台 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130h)}">
 </head>
 <body>
 
 <nav th:replace="~{fragments/nav :: nav('dashboard')}"></nav>
 
-<main class="container">
-  <header class="page-head">
-    <div>
-      <h1>数据概览</h1>
-      <p class="page-sub">猕猴桃产品溯源信息与系统用户概况</p>
-    </div>
-    <a class="btn btn-primary" th:href="@{/traces/new}">+ 新增溯源</a>
-  </header>
-
+<main class="container home-page" th:classappend="' workspace-' + ${loginUser.role.cssName}">
   <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
   <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
 
-  <!-- 欢迎横幅 -->
-  <section class="welcome">
-    <div>
-      <span class="welcome-kicker">KIWI TRACEABILITY</span>
-      <h2 class="welcome-title">
-        欢迎回来，<span th:text="${session.loginUser.username}">admin</span>
-      </h2>
-      <p class="welcome-sub">一果一码，记录从枝头到餐桌的每一步。</p>
+  <!-- 首页头图 -->
+  <section class="home-hero">
+    <div class="hero-content">
+      <span class="hero-kicker" th:text="${loginUser.role.displayName} + ' · 工作台'">最高管理员 · 工作台</span>
+      <h1 class="hero-greeting">
+        <span th:text="${greeting}">下午好</span>，<span th:text="${loginUser.username}">admin</span>
+      </h1>
+      <p class="hero-sub" th:text="${todayText} + ' · 一果一码，记录从枝头到餐桌的每一步。'">
+        2026年11月30日 星期一 · 一果一码，记录从枝头到餐桌的每一步。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" th:if="${loginUser.canCreateTrace}" th:href="@{/traces/new}">+ 新增溯源</a>
+        <a class="btn btn-hero-ghost" th:if="${loginUser.canCreateTrace}" th:href="@{/products/new}">上架商品</a>
+        <a class="btn btn-gold" th:unless="${loginUser.canCreateTrace}" th:href="@{/traces}">生成溯源码</a>
+        <a class="btn btn-hero-ghost" th:unless="${loginUser.canCreateTrace}" th:href="@{/traces}">溯源记录</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <span class="hero-seal">猕</span>
+      <span class="hero-seal-text" th:text="${loginUser.role.displayName}">最高管理员</span>
     </div>
   </section>
 
-  <!-- 统计卡片 -->
-  <section class="stat-grid">
-    <div class="stat-card">
-      <span class="stat-label">溯源记录</span>
-      <strong class="stat-value" th:text="${traceCount}">0</strong>
-      <span class="stat-hint">条产品溯源信息</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label">系统用户</span>
-      <strong class="stat-value" th:text="${userCount}">0</strong>
-      <span class="stat-hint">个可登录账号</span>
-    </div>
-    <div class="stat-card stat-card-gold">
-      <span class="stat-label">当前身份</span>
-      <strong class="stat-value stat-value-sm"
-              th:text="${session.loginUser.admin ? '管理员' : '普通用户'}">管理员</strong>
-      <span class="stat-hint"
-            th:text="${session.loginUser.admin ? '可管理用户与溯源信息' : '可录入溯源信息'}">可管理用户与溯源信息</span>
+  <!-- 今日提示：按角色显示职责与待办 -->
+  <div class="home-tip">
+    <span class="tip-icon">✦</span>
+    <span class="tip-text" th:text="${roleTip}">您当前的角色提示</span>
+    <a class="tip-link" th:href="${tipLink}" th:text="${tipLinkText}">去处理 →</a>
+  </div>
+
+  <!-- 农户 / 销售端：我的工作流程 -->
+  <section class="role-steps" th:if="${!#lists.isEmpty(roleSteps)}">
+    <span class="role-steps-title" th:text="'我的工作流程 · ' + ${loginUser.role.displayName}">我的工作流程</span>
+    <div class="role-steps-body">
+      <div class="role-step" th:each="s : ${roleSteps}">
+        <span class="role-step-no" th:text="${s.no}">01</span>
+        <span class="role-step-info">
+          <strong th:text="${s.title}">步骤</strong>
+          <small th:text="${s.desc}">说明</small>
+        </span>
+      </div>
     </div>
   </section>
+  <section class="home-kpis">
+    <a class="kpi-card" th:each="k : ${kpis}" th:href="${k.href}"
+       th:classappend="${k.gold} ? ' kpi-card-gold' : ''">
+      <span class="kpi-icon" th:text="${k.icon}">档</span>
+      <span class="kpi-body">
+        <span class="kpi-label" th:text="${k.label}">溯源档案</span>
+        <strong class="kpi-value" th:text="${k.value}">0</strong>
+        <span class="kpi-hint" th:text="${k.hint}">条产品溯源信息</span>
+      </span>
+    </a>
+  </section>
 
-  <!-- 最近溯源记录 -->
-  <section class="card">
-    <div class="card-head">
-      <h2>最近溯源记录</h2>
-      <a class="link" th:href="@{/traces}">查看全部 →</a>
+  <!-- 主内容区 -->
+  <section class="home-grid">
+    <div class="home-col">
+      <!-- 管理角色：用户行为趋势 + 热销商品 -->
+      <th:block th:if="${loginUser.canViewAnalytics}">
+        <div class="card home-panel">
+          <div class="card-head">
+            <h2>近 7 天用户行为</h2>
+            <a class="link" th:href="@{/analytics}">数据分析 →</a>
+          </div>
+
+          <div class="mini-legend">
+            <span><i class="mini-dot view"></i>浏览</span>
+            <span><i class="mini-dot buy"></i>购买</span>
+            <span class="mini-extra"
+                  th:text="'收藏 ' + ${analytics.summary.totalFavorite} + ' · 活跃用户 ' + ${analytics.summary.activeUsers}">
+              收藏 0 · 活跃用户 0
+            </span>
+          </div>
+
+          <div class="mini-chart">
+            <div class="mini-col" th:each="d : ${analytics.days}">
+              <div class="mini-bars">
+                <span class="mini-bar view" th:style="|height:${d.viewHeight}%|"
+                      th:title="|浏览 ${d.views} 次|"></span>
+                <span class="mini-bar buy" th:style="|height:${d.purchaseHeight}%|"
+                      th:title="|购买 ${d.purchases} 件|"></span>
+              </div>
+              <span class="mini-label" th:text="${d.label}">01-01</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card home-panel">
+          <div class="card-head">
+            <h2>商品热度 TOP3</h2>
+            <a class="link" th:if="${loginUser.canManageProducts}" th:href="@{/products}">全部商品 →</a>
+            <a class="link" th:unless="${loginUser.canManageProducts}" th:href="@{/analytics}">完整分析 →</a>
+          </div>
+
+          <div class="hot-list" th:if="${!#lists.isEmpty(topProducts)}">
+            <div class="hot-row" th:each="p : ${topProducts}">
+              <span class="hot-rank" th:text="${p.rank}" th:classappend="' rank-' + ${p.rank}">1</span>
+              <span class="hot-info">
+                <strong th:text="${p.name}">商品名称</strong>
+                <small th:text="${p.category} + ' · 浏览 ' + ${p.views} + ' · 收藏 ' + ${p.favorites}">鲜果 · 浏览 0 · 收藏 0</small>
+              </span>
+              <span class="hot-num">
+                <b th:text="${p.purchases}">0</b>
+                <small>件购买</small>
+              </span>
+            </div>
+          </div>
+
+          <div class="empty" th:if="${#lists.isEmpty(topProducts)}">
+            商城还没有商品数据。
+          </div>
+        </div>
+      </th:block>
+
+      <!-- 农户 / 销售端：只显示自己需要处理的记录 -->
+      <div class="card home-panel" th:if="${!loginUser.superAdmin}">
+        <div class="card-head">
+          <h2>待我处理</h2>
+          <a class="link" th:href="@{/traces}">全部记录 →</a>
+        </div>
+
+        <div class="hot-list" th:if="${!#lists.isEmpty(todoRecords)}">
+          <a class="hot-row" th:each="r, s : ${todoRecords}"
+             th:href="@{/traces/{key}(key=${r.traceKey})}">
+            <span class="hot-rank" th:text="${s.count}">1</span>
+            <span class="hot-info">
+              <strong th:text="${r.productName}">猕猴桃</strong>
+              <small th:text="${r.codeGenerated ? r.codeValue : '待生成溯源码'}">WBKC-XXXXXXXXXXXX</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(todoRecords)}">
+          当前没有需要您处理的记录，可在溯源记录中查看全部档案。
+        </div>
+      </div>
     </div>
 
-    <div class="table-wrap" th:if="${!#lists.isEmpty(recentRecords)}">
-      <table>
-        <thead>
-        <tr>
-          <th>产品名称</th>
-          <th>溯源码</th>
-          <th>录入人</th>
-          <th>创建时间</th>
-          <th class="col-action">操作</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="record : ${recentRecords}">
-          <td th:text="${record.productName}">猕猴桃</td>
-          <td><code class="key" th:text="${record.traceKey}">WBKC-XXXXXXXXXXXX</code></td>
-          <td th:text="${record.createdBy}">admin</td>
-          <td th:text="${record.createdAtText}">2026-01-01 10:00</td>
-          <td class="col-action">
-            <a class="link" th:href="@{/traces/{key}(key=${record.traceKey})}">查看</a>
-          </td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="home-col">
+      <!-- 审核角色：待审核队列 -->
+      <div class="card home-panel" th:if="${loginUser.canAudit}">
+        <div class="card-head">
+          <h2>待审核</h2>
+          <span class="count" th:text="${pendingCount} + ' 条'">0 条</span>
+        </div>
 
-    <div class="empty" th:if="${#lists.isEmpty(recentRecords)}">
-      还没有溯源记录，点击右上角「新增溯源」开始录入。
+        <div class="recent-list" th:if="${!#lists.isEmpty(pendingRecords)}">
+          <a class="recent-item" th:each="r : ${pendingRecords}"
+             th:href="@{/traces/{key}(key=${r.traceKey})}">
+            <span class="recent-dot"></span>
+            <span class="recent-info">
+              <strong th:text="${r.productName}">猕猴桃</strong>
+              <small th:text="${r.codeGenerated ? r.codeValue : '待生成溯源码'}">WBKC-XXXXXXXXXXXX</small>
+            </span>
+            <span class="recent-arrow">›</span>
+          </a>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(pendingRecords)}">
+          暂无待审核记录。
+        </div>
+      </div>
+
+      <!-- 快捷操作：按角色显示 -->
+      <div class="card home-panel">
+        <div class="card-head">
+          <h2>快捷操作</h2>
+        </div>
+
+        <div class="action-list">
+          <a class="action-item" th:href="@{/traces}">
+            <span class="action-icon">溯</span>
+            <span class="action-text">
+              <strong>溯源记录</strong>
+              <small>查看全部批次档案</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${loginUser.canCreateTrace}" th:href="@{/traces/new}">
+            <span class="action-icon">码</span>
+            <span class="action-text">
+              <strong>新增溯源</strong>
+              <small>创建新的批次档案</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${loginUser.canManageProducts}" th:href="@{/products/new}">
+            <span class="action-icon">果</span>
+            <span class="action-text">
+              <strong>上架商品</strong>
+              <small>同步展示到小程序商城</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${!loginUser.superAdmin and loginUser.canEditField}" th:href="@{/traces}">
+            <span class="action-icon">田</span>
+            <span class="action-text">
+              <strong>田间管护</strong>
+              <small>种植、施肥、管护、采摘</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${!loginUser.superAdmin and loginUser.canGenerateCode}" th:href="@{/traces}">
+            <span class="action-icon">贴</span>
+            <span class="action-text">
+              <strong>生成溯源码</strong>
+              <small>田间信息齐备后生成贴标</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${!loginUser.superAdmin and loginUser.canEditOperations}" th:href="@{/traces}">
+            <span class="action-icon">营</span>
+            <span class="action-text">
+              <strong>经营环节</strong>
+              <small>包装、质检报告、田仓发货</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${loginUser.canViewAnalytics}" th:href="@{/analytics}">
+            <span class="action-icon">析</span>
+            <span class="action-text">
+              <strong>数据分析</strong>
+              <small>浏览、收藏与购买洞察</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${loginUser.canManageUsers}" th:href="@{/users}">
+            <span class="action-icon">人</span>
+            <span class="action-text">
+              <strong>用户管理</strong>
+              <small>分配农户与经营商账号</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card home-panel">
+        <div class="card-head">
+          <h2>最近溯源</h2>
+          <a class="link" th:href="@{/traces}">查看全部 →</a>
+        </div>
+
+        <div class="recent-list" th:if="${!#lists.isEmpty(recentRecords)}">
+          <a class="recent-item"
+             th:each="record : ${recentRecords}"
+             th:href="@{/traces/{key}(key=${record.traceKey})}">
+            <span class="recent-dot"></span>
+            <span class="recent-info">
+              <strong th:text="${record.productName}">猕猴桃</strong>
+              <small th:text="${record.codeGenerated ? record.codeValue : '待生成溯源码'}">WBKC-XXXXXXXXXXXX</small>
+            </span>
+            <span class="recent-arrow">›</span>
+          </a>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(recentRecords)}">
+          还没有溯源记录。
+        </div>
+      </div>
     </div>
   </section>
 </main>

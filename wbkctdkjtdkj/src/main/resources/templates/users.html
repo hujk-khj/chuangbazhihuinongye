@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>用户管理 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <header class="page-head">
     <div>
       <h1>用户管理</h1>
-      <p class="page-sub">管理员可创建普通用户或管理员账号，普通用户仅可录入溯源信息</p>
+      <p class="page-sub">最高管理员可为农户与经营商创建账号，各角色只能处理自己负责的环节</p>
     </div>
   </header>
 
@@ -35,6 +35,7 @@
           <tr>
             <th>用户名</th>
             <th>角色</th>
+            <th>职责</th>
             <th>创建时间</th>
           </tr>
           </thead>
@@ -42,9 +43,15 @@
           <tr th:each="user : ${users}">
             <td th:text="${user.username}">admin</td>
             <td>
-              <span class="badge"
-                    th:classappend="${user.admin} ? 'badge-admin' : 'badge-user'"
-                    th:text="${user.role.displayName}">管理员</span>
+              <span class="badge" th:classappend="' badge-' + ${user.role.cssName}"
+                    th:text="${user.role.displayName}">最高管理员</span>
+            </td>
+            <td class="duty-cell">
+              <span th:switch="${user.role.name()}">
+                <span th:case="'SUPER_ADMIN'">全部环节、审核与账号管理</span>
+                <span th:case="'FARMER'">种植、施肥、管护、采摘</span>
+                <span th:case="'OPERATOR'">包装、质检报告、田仓发货</span>
+              </span>
             </td>
             <td th:text="${user.createdAtText}">2026-01-01 10:00</td>
           </tr>
@@ -56,7 +63,7 @@
     <!-- 新增用户 -->
     <section class="card">
       <div class="card-head">
-        <h2>新增用户</h2>
+        <h2>新增账号</h2>
       </div>
 
       <form class="form" th:action="@{/users}" method="post">
@@ -78,14 +85,14 @@
             <option th:each="role : ${roles}"
                     th:value="${role}"
                     th:text="${role.displayName}"
-                    th:selected="${role.name() == 'USER'}">普通用户</option>
+                    th:selected="${role.name() == 'FARMER'}">农户</option>
           </select>
         </div>
 
-        <button class="btn btn-primary btn-block" type="submit">创建用户</button>
+        <button class="btn btn-primary btn-block" type="submit">创建账号</button>
       </form>
 
-      <p class="form-tip">普通用户可录入溯源信息；管理员还可进入用户管理创建账号。</p>
+      <p class="form-tip">农户负责种植、施肥、管护、采摘；经营商负责包装、质检报告与田仓发货；最高管理员可进行全部操作并审核记录。</p>
     </section>
   </div>
 </main>

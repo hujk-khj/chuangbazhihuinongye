@@ -20,6 +20,9 @@ public class TraceForm {
     @Size(max = 500, message = "施肥信息不能超过 500 个字符")
     private String fertilizing;
 
+    @Size(max = 500, message = "管护信息不能超过 500 个字符")
+    private String care;
+
     @Size(max = 500, message = "采摘信息不能超过 500 个字符")
     private String harvesting;
 
@@ -33,6 +36,8 @@ public class TraceForm {
     private MultipartFile[] plantingImages;
 
     private MultipartFile[] fertilizingImages;
+
+    private MultipartFile[] careImages;
 
     private MultipartFile[] harvestingImages;
 
@@ -62,6 +67,14 @@ public class TraceForm {
 
     public void setFertilizing(String fertilizing) {
         this.fertilizing = fertilizing;
+    }
+
+    public String getCare() {
+        return care;
+    }
+
+    public void setCare(String care) {
+        this.care = care;
     }
 
     public String getHarvesting() {
@@ -102,6 +115,14 @@ public class TraceForm {
 
     public void setFertilizingImages(MultipartFile[] fertilizingImages) {
         this.fertilizingImages = fertilizingImages;
+    }
+
+    public MultipartFile[] getCareImages() {
+        return careImages;
+    }
+
+    public void setCareImages(MultipartFile[] careImages) {
+        this.careImages = careImages;
     }
 
     public MultipartFile[] getHarvestingImages() {

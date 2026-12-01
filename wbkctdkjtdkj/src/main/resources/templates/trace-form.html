@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>新增溯源 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <header class="page-head">
     <div>
       <h1>新增溯源</h1>
-      <p class="page-sub">填写产品各环节信息并上传现场照片，提交后自动生成唯一溯源码与二维码</p>
+      <p class="page-sub">农户填写种植、施肥、管护、采摘信息，创建后由销售端生成溯源码并补录经营环节</p>
     </div>
     <a class="btn btn-ghost" th:href="@{/traces}">返回列表</a>
   </header>
@@ -69,7 +69,24 @@
       </div>
 
       <div class="field">
-        <label for="harvesting"><span class="stage-no">03</span>采摘</label>
+        <label for="care"><span class="stage-no">03</span>管护</label>
+        <textarea id="care" th:field="*{care}" rows="3" maxlength="500"
+                  placeholder="修剪、除草、病虫害防治、灌溉等管护记录"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('care')}"
+           th:errors="*{care}"></p>
+        <div class="upload">
+          <input id="careImages" class="upload-input" type="file" name="careImages" multiple
+                 accept="image/*" data-preview="previewCare">
+          <label class="upload-box" for="careImages">
+            <span class="upload-plus">＋</span>
+            <span class="upload-text">上传管护照片（可多选）</span>
+          </label>
+          <p id="previewCare" class="upload-filename"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="harvesting"><span class="stage-no">04</span>采摘</label>
         <textarea id="harvesting" th:field="*{harvesting}" rows="3" maxlength="500"
                   placeholder="采摘时间、采摘方式、分级标准等"></textarea>
         <p class="field-error" th:if="${#fields.hasErrors('harvesting')}"
@@ -85,46 +102,13 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="packaging"><span class="stage-no">04</span>包装</label>
-        <textarea id="packaging" th:field="*{packaging}" rows="3" maxlength="500"
-                  placeholder="包装规格、包装日期、赋码方式等"></textarea>
-        <p class="field-error" th:if="${#fields.hasErrors('packaging')}"
-           th:errors="*{packaging}"></p>
-        <div class="upload">
-          <input id="packagingImages" class="upload-input" type="file" name="packagingImages" multiple
-                 accept="image/*" data-preview="previewPackaging">
-          <label class="upload-box" for="packagingImages">
-            <span class="upload-plus">＋</span>
-            <span class="upload-text">上传包装照片（可多选）</span>
-          </label>
-          <p id="previewPackaging" class="upload-filename"></p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="sales"><span class="stage-no">05</span>销售</label>
-        <textarea id="sales" th:field="*{sales}" rows="3" maxlength="500"
-                  placeholder="销售渠道、物流方式、发货区域等"></textarea>
-        <p class="field-error" th:if="${#fields.hasErrors('sales')}"
-           th:errors="*{sales}"></p>
-        <div class="upload">
-          <input id="salesImages" class="upload-input" type="file" name="salesImages" multiple
-                 accept="image/*" data-preview="previewSales">
-          <label class="upload-box" for="salesImages">
-            <span class="upload-plus">＋</span>
-            <span class="upload-text">上传销售照片（可多选）</span>
-          </label>
-          <p id="previewSales" class="upload-filename"></p>
-        </div>
-      </div>
     </div>
 
     <p class="upload-hint">每个环节可一次选择多张图片，数量不限；支持 jpg / png / gif / webp，单张不超过 5MB</p>
 
     <div class="form-actions">
       <a class="btn btn-ghost" th:href="@{/traces}">取消</a>
-      <button class="btn btn-primary" type="submit">提交并生成溯源码</button>
+      <button class="btn btn-primary" type="submit">提交溯源信息</button>
     </div>
   </form>
 </main>

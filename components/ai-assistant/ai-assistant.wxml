@@ -1,0 +1,96 @@
+<!-- =========================================================
+     AI 智能助手（components/ai-assistant）
+     1. 页面左下角悬浮小人：点击唤起拍照识别
+     2. 底部弹层：展示识别中 / 成熟度结果 / 错误提示
+     ========================================================= -->
+
+<!-- 悬浮小人 -->
+<view class="ai-dock" wx:if="{{!open}}">
+  <view class="ai-bubble" bindtap="onMascotTap">
+    <text class="ai-bubble-text">点我识别成熟度</text>
+    <view class="ai-bubble-arrow"></view>
+  </view>
+
+  <view class="ai-mascot" hover-class="ai-mascot-hover" bindtap="onMascotTap">
+    <view class="mascot-halo"></view>
+    <view class="mascot-stage">
+      <image wx:for="{{mascotFrames}}" wx:key="*this"
+             class="mascot-frame {{mascotFrame === index ? 'is-active' : ''}}"
+             src="{{item}}" mode="aspectFit"></image>
+    </view>
+    <view class="mascot-shadow"></view>
+  </view>
+</view>
+
+<!-- 弹层遮罩 -->
+<view class="ai-mask" wx:if="{{open}}" bindtap="onClose"></view>
+
+<!-- 底部弹层 -->
+<view class="ai-panel" wx:if="{{open}}">
+  <view class="ai-panel-head">
+    <view class="ai-head-mascot">
+      <image class="ai-head-avatar" src="/images/ai-mascot-head.png" mode="aspectFit"></image>
+    </view>
+    <view class="ai-head-text">
+      <text class="ai-title">猕语小助手</text>
+      <text class="ai-sub">{{loading ? '正在仔细观察果子…' : '帮你判断果子成熟度'}}</text>
+    </view>
+    <view class="ai-close" bindtap="onClose">×</view>
+  </view>
+
+  <scroll-view scroll-y class="ai-body">
+    <!-- 识别结果 -->
+    <block wx:if="{{result}}">
+      <view class="ai-result">
+        <view class="ai-result-badge {{result.badgeClass}}">
+          <text class="ai-ripeness">{{result.ripeness}}</text>
+          <text class="ai-score">{{result.score}} 分</text>
+        </view>
+
+        <image wx:if="{{imagePath}}" class="ai-preview" src="{{imagePath}}" mode="aspectFill"></image>
+
+        <view class="ai-row">
+          <text class="ai-row-label">判断依据</text>
+          <text class="ai-row-text">{{result.summary || '暂无说明'}}</text>
+        </view>
+        <view class="ai-row" wx:if="{{result.advice}}">
+          <text class="ai-row-label">食用建议</text>
+          <text class="ai-row-text">{{result.advice}}</text>
+        </view>
+        <text class="ai-disclaimer">识别结果由 AI 根据照片判断，仅供参考</text>
+      </view>
+
+      <view class="ai-actions">
+        <view class="ai-btn ghost" bindtap="onRetry">再识别一张</view>
+        <view class="ai-btn primary" bindtap="onClose">知道了</view>
+      </view>
+    </block>
+
+    <!-- 初始 / 识别中 / 失败 -->
+    <block wx:else>
+      <view class="ai-empty">
+        <view class="ai-empty-art">
+          <view class="ai-empty-halo"></view>
+          <view class="ai-empty-kiwi"></view>
+        </view>
+        <text class="ai-empty-title">拍一张果子照片</text>
+        <text class="ai-empty-desc">小助手会从色泽、果形等特征判断成熟度，并给出食用与存放建议</text>
+      </view>
+
+      <view wx:if="{{loading}}" class="ai-loading">
+        <view class="ai-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="ai-loading-text">正在识别中，请稍候…</text>
+      </view>
+
+      <view wx:if="{{error}}" class="ai-error">{{error}}</view>
+
+      <view wx:if="{{!loading}}" class="ai-actions single">
+        <view class="ai-btn primary" bindtap="chooseImage">拍照 / 从相册选择</view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

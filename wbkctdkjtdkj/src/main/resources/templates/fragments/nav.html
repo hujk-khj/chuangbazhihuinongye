@@ -2,7 +2,7 @@
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<!-- 后台公共导航：brand + 导航 + 当前用户 -->
+<!-- 后台公共导航：brand + 导航 + 当前用户（按角色显示可用入口） -->
 <nav class="topbar" th:fragment="nav(active)">
   <div class="topbar-inner">
     <a class="brand" th:href="@{/dashboard}">
@@ -15,18 +15,20 @@
 
     <div class="nav-links">
       <a th:href="@{/dashboard}"
-         th:classappend="${active == 'dashboard'} ? 'is-active' : ''">数据概览</a>
+         th:classappend="${active == 'dashboard'} ? 'is-active' : ''">工作台</a>
       <a th:href="@{/traces}"
          th:classappend="${active == 'traces'} ? 'is-active' : ''">溯源记录</a>
-      <a th:href="@{/users}"
-         th:if="${session.loginUser != null and session.loginUser.admin}"
+      <a th:href="@{/products}" th:if="${session.loginUser.canManageProducts}"
+         th:classappend="${active == 'products'} ? 'is-active' : ''">商品管理</a>
+      <a th:href="@{/analytics}" th:if="${session.loginUser.canViewAnalytics}"
+         th:classappend="${active == 'analytics'} ? 'is-active' : ''">数据分析</a>
+      <a th:href="@{/users}" th:if="${session.loginUser.canManageUsers}"
          th:classappend="${active == 'users'} ? 'is-active' : ''">用户管理</a>
     </div>
 
     <div class="topbar-user">
-      <span class="role-badge"
-            th:classappend="${session.loginUser.admin ? 'role-admin' : 'role-user'}"
-            th:text="${session.loginUser.admin ? '管理员' : '普通用户'}">管理员</span>
+      <span class="role-badge" th:classappend="${session.loginUser.badgeClass}"
+            th:text="${session.loginUser.role.displayName}">最高管理员</span>
       <span class="username" th:text="${session.loginUser.username}">admin</span>
       <a class="logout" th:href="@{/logout}">退出</a>
     </div>

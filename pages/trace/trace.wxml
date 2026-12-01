@@ -3,9 +3,8 @@
      区域：
        1. 顶部溯源凭证区：产品名 + 溯源码 + 验真标识
        2. 溯源环节时间线：种植 / 施肥 / 采摘 / 包装 / 销售
-       3. 记录信息：录入人、录入时间
-       4. 操作按钮：再次扫码、返回首页
-       5. 底部备注
+       3. 操作按钮：再次扫码、返回首页
+       4. 底部备注
      ========================================================= -->
 
 <view class="page">
@@ -37,6 +36,12 @@
     <view class="hero">
       <view class="hero-ring ring-lg"></view>
       <view class="hero-ring ring-sm"></view>
+
+      <!-- 右侧验真印章：旋转的描边印章，强化“可信”观感 -->
+      <view class="verify-stamp">
+        <text class="stamp-main">已验真</text>
+        <text class="stamp-sub">一果一码</text>
+      </view>
 
       <view class="hero-content">
         <view class="verify-badge">
@@ -91,31 +96,7 @@
       </view>
     </view>
 
-    <!-- 3. 记录信息 -->
-    <view class="section">
-      <view class="sec-head">
-        <text class="sec-title">记录信息</text>
-        <text class="sec-en">RECORD</text>
-        <view class="sec-line"></view>
-      </view>
-
-      <view class="card info-card">
-        <view class="info-row">
-          <text class="info-label">录入人</text>
-          <text class="info-value">{{record.createdBy || '—'}}</text>
-        </view>
-        <view class="info-row">
-          <text class="info-label">录入时间</text>
-          <text class="info-value">{{record.createdAt || '—'}}</text>
-        </view>
-        <view class="info-row">
-          <text class="info-label">溯源码</text>
-          <text class="info-value mono">{{record.traceKey}}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 4. 操作按钮 -->
+    <!-- 3. 操作按钮 -->
     <view class="section">
       <view class="action-row">
         <view class="btn btn-primary flex-1" hover-class="btn-hover" bindtap="onScanAgain">继续扫码</view>
@@ -123,7 +104,7 @@
       </view>
     </view>
 
-    <!-- 5. 底部备注 -->
+    <!-- 4. 底部备注 -->
     <view class="footer">
       <view class="footer-line"></view>
       <text class="footer-text">助农溯源 · 从田间到餐桌</text>

@@ -1,0 +1,102 @@
+<!-- =========================================================
+     页面：登录（pages/login/login.wxml）
+     结构：
+       1. 顶部品牌区：印章标识 + 品牌名 + 品牌主张
+       2. 登录卡片：登录 / 注册切换 + 用户名密码 + 提交按钮
+       3. 底部备注
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 1. 顶部品牌区 ========== -->
+  <view class="hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
+
+    <!-- 纯 CSS 叶片装饰 -->
+    <view class="leaf leaf-a"></view>
+    <view class="leaf leaf-b"></view>
+
+    <view class="hero-content">
+      <view class="hero-brand fade-up">
+        <view class="brand-seal">猕</view>
+        <view class="brand-text">
+          <text class="brand-name">猕语智农</text>
+          <text class="brand-en">KIWI · TRACEABILITY</text>
+        </view>
+      </view>
+      <text class="hero-slogan fade-up delay-1">一果一码，寻味山野</text>
+      <text class="hero-sub fade-up delay-1">登录后开启你的鲜果之旅</text>
+    </view>
+  </view>
+
+  <!-- ========== 2. 登录卡片 ========== -->
+  <view class="login-wrap">
+    <view class="card login-card fade-up delay-2">
+      <!-- 切换：登录 / 注册 -->
+      <view class="tabs">
+        <view class="tab {{mode === 'login' ? 'is-active' : ''}}"
+              hover-class="tab-hover"
+              data-mode="login"
+              bindtap="onSwitchMode">登录</view>
+        <view class="tab {{mode === 'register' ? 'is-active' : ''}}"
+              hover-class="tab-hover"
+              data-mode="register"
+              bindtap="onSwitchMode">注册</view>
+        <view class="tab-indicator {{mode === 'register' ? 'is-right' : ''}}"></view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">用户名</text>
+        <view class="field-box">
+          <view class="field-icon icon-user"></view>
+          <input class="field-input"
+                 type="text"
+                 maxlength="20"
+                 placeholder="请输入 2-20 位用户名"
+                 placeholder-class="field-placeholder"
+                 value="{{username}}"
+                 bindinput="onUsernameInput" />
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">密码</text>
+        <view class="field-box">
+          <view class="field-icon icon-lock"></view>
+          <input class="field-input"
+                 password="{{true}}"
+                 maxlength="32"
+                 cursor-spacing="24"
+                 confirm-type="done"
+                 placeholder="请输入 6-32 位密码"
+                 placeholder-class="field-placeholder"
+                 value="{{password}}"
+                 bindinput="onPasswordInput"
+                 bindconfirm="onSubmit" />
+        </view>
+      </view>
+
+      <text class="form-error" wx:if="{{error}}">{{error}}</text>
+
+      <view class="submit-btn {{submitting ? 'is-disabled' : ''}}"
+            hover-class="btn-hover"
+            bindtap="onSubmit">
+        <text>{{submitting ? '请稍候…' : (mode === 'register' ? '注册并登录' : '登录')}}</text>
+      </view>
+
+      <text class="form-tip">
+        {{mode === 'register' ? '注册后自动登录，记录仅自己可见' : '没有账号？点击上方「注册」创建'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- ========== 3. 底部备注 ========== -->
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">助农溯源 · 从田间到餐桌</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

@@ -1,0 +1,155 @@
+<!-- =========================================================
+     页面：优选商城（pages/shop/shop.wxml）
+     结构：
+       1. 顶部商城标题区
+       2. 商品列表（封面 + 名称 + 售价 + 简介）
+       3. 加载中 / 加载失败 / 空列表 状态
+       4. 底部备注
+       5. 右下角扫码溯源悬浮入口（看完商品后可扫码查溯源）
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 1. 顶部标题区 ========== -->
+  <view class="shop-hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-leaf leaf-a"></view>
+    <view class="hero-leaf leaf-b"></view>
+
+    <view class="hero-content">
+      <view class="shop-badge fade-up">
+        <text class="badge-dot"></text>
+        <text>基地直供 · 新鲜到家</text>
+      </view>
+      <text class="shop-title fade-up delay-1">优选商城</text>
+      <text class="shop-sub fade-up delay-1">每一份鲜果，都来自认真记录的果园</text>
+      <view class="hero-stats fade-up delay-2">
+        <view class="hero-stat">
+          <text class="hero-stat-num">{{products.length || 0}}</text>
+          <text class="hero-stat-label">在售好物</text>
+        </view>
+        <view class="hero-stat-divider"></view>
+        <view class="hero-stat">
+          <text class="hero-stat-num">100%</text>
+          <text class="hero-stat-label">来源可溯</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 3. 加载中 ========== -->
+  <view class="state-box" wx:if="{{loading}}">
+    <view class="skeleton skeleton-line"></view>
+    <view class="skeleton skeleton-line short"></view>
+    <view class="skeleton skeleton-block"></view>
+    <text class="state-text">正在加载商品…</text>
+  </view>
+
+  <!-- ========== 3. 加载失败 ========== -->
+  <view class="state-box" wx:elif="{{error}}">
+    <view class="error-icon">!</view>
+    <text class="error-title">加载未成功</text>
+    <text class="error-desc">{{error}}</text>
+    <view class="state-actions">
+      <view class="btn btn-ghost" hover-class="btn-hover" bindtap="onBackHome">返回首页</view>
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onRetry">重新加载</view>
+    </view>
+  </view>
+
+  <!-- ========== 3. 空列表 ========== -->
+  <view class="state-box" wx:elif="{{products.length === 0}}">
+    <view class="empty-seal">猕</view>
+    <text class="error-title">暂无上架商品</text>
+    <text class="error-desc">基地正在准备新一季鲜果，敬请期待</text>
+    <view class="state-actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onBackHome">返回首页</view>
+    </view>
+  </view>
+
+  <!-- ========== 2. 商品列表 ========== -->
+  <view class="goods" wx:else>
+    <!-- 列表标题：本季鲜果 -->
+    <view class="goods-head">
+      <view class="goods-head-left">
+        <text class="goods-title">本季鲜果</text>
+        <text class="goods-en">FRESH PICKS</text>
+      </view>
+      <text class="goods-count">共 {{products.length}} 款</text>
+    </view>
+
+    <!-- 双列商品卡片：封面 + 名称 + 简介 + 售价 -->
+    <view class="product-grid">
+      <view class="product-card anim-rise"
+            wx:for="{{products}}"
+            wx:key="id"
+            style="animation-delay: {{index * 70}}ms"
+            hover-class="card-hover"
+            data-id="{{item.id}}"
+            bindtap="onProductTap">
+
+        <!-- 封面：未上传时显示渐变印章占位 -->
+        <view class="product-cover {{item.coverImage ? '' : 'no-cover'}}">
+          <image wx:if="{{item.coverImage}}"
+                 class="cover-img"
+                 src="{{item.coverImage}}"
+                 mode="aspectFill"
+                 lazy-load="{{false}}"
+                 binderror="onImageError"></image>
+          <view class="cover-seal" wx:else>
+            <text class="seal-char">猕</text>
+            <text class="seal-sub">基地直供</text>
+          </view>
+          <!-- 封面底部渐隐，压住图片边缘，让角标更清晰 -->
+          <view class="cover-shade"></view>
+          <view class="cover-tag" wx:if="{{item.traceKey}}">
+            <text class="tag-dot"></text>
+            <text>可溯源</text>
+          </view>
+        </view>
+
+        <view class="product-body">
+          <text class="product-name">{{item.name}}</text>
+
+          <text class="product-summary" wx:if="{{item.summary}}">{{item.summary}}</text>
+          <text class="product-summary placeholder" wx:else>点击查看商品详情</text>
+
+          <view class="product-bottom">
+            <view class="product-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.priceText}}</text>
+              <text class="price-unit" wx:if="{{item.unit}}">/{{item.unit}}</text>
+            </view>
+            <view class="detail-link">
+              <text class="detail-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 4. 底部备注 ========== -->
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">基地直供 · 从田间到餐桌</text>
+    <view class="footer-line"></view>
+  </view>
+
+  <!-- ========== 5. 扫码溯源悬浮入口 ========== -->
+  <view class="scan-fab" hover-class="scan-fab-hover" bindtap="onScanTap">
+    <!-- 纯 CSS 扫码框图标（四角 + 扫描线） -->
+    <view class="scan-fab-icon">
+      <view class="fab-corner tl"></view>
+      <view class="fab-corner tr"></view>
+      <view class="fab-corner bl"></view>
+      <view class="fab-corner br"></view>
+      <view class="fab-scan-line"></view>
+    </view>
+    <text class="scan-fab-text">扫码溯源</text>
+  </view>
+
+  <!-- ========== 6. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
+  <ai-assistant />
+
+</view>

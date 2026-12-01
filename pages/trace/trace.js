@@ -4,13 +4,16 @@
  */
 const { BASE_URL } = require('../../utils/config')
 
-// 五个溯源环节配置，与后端字段一一对应（field 为文字，imageField 为图片数组）
+// 七个溯源环节配置，与后端字段一一对应（field 为文字，imageField 为图片数组）
+// 田间四环节：种植、施肥、管护、采摘；经营三环节：包装、质检报告、田仓发货
 const STAGE_CONFIG = [
   { field: 'planting', imageField: 'plantingImages', name: '种植', en: 'PLANTING' },
   { field: 'fertilizing', imageField: 'fertilizingImages', name: '施肥', en: 'FERTILIZING' },
+  { field: 'care', imageField: 'careImages', name: '管护', en: 'CARE' },
   { field: 'harvesting', imageField: 'harvestingImages', name: '采摘', en: 'HARVESTING' },
   { field: 'packaging', imageField: 'packagingImages', name: '包装', en: 'PACKAGING' },
-  { field: 'sales', imageField: 'salesImages', name: '销售', en: 'SALES' }
+  { field: 'qualityReport', imageField: 'qualityImages', name: '质检报告', en: 'QUALITY INSPECTION' },
+  { field: 'sales', imageField: 'salesImages', name: '田仓发货', en: 'SHIPPING' }
 ]
 
 /**

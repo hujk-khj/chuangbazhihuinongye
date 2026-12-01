@@ -19,7 +19,7 @@
     "minifyWXML": true,
     "localPlugins": false,
     "disableUseStrict": false,
-    "useCompilerPlugins": false,
+    "useCompilerPlugins": [],
     "condition": false,
     "swc": false,
     "disableSWC": true,
@@ -34,11 +34,15 @@
     "ignore": [
       {
         "type": "folder",
-        "value": "image"
+        "value": "wbkctdkjtdkj"
       },
       {
-        "type": "suffix",
-        "value": ".png"
+        "type": "folder",
+        "value": ".git"
+      },
+      {
+        "type": "folder",
+        "value": "image"
       },
       {
         "type": "suffix",
@@ -55,6 +59,10 @@
       {
         "type": "suffix",
         "value": ".webp"
+      },
+      {
+        "type": "suffix",
+        "value": ".md"
       }
     ],
     "include": []

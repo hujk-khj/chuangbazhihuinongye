@@ -1,0 +1,1399 @@
+/* =========================================================
+   我的果园（pages/tree/tree.wxss）
+   配色：深林绿 #1B4530 / 香槟金 #C8A45C / 暖米白 #F6F3EA
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  background-color: #F6F3EA;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 顶部头图 ---------- */
+.hero {
+  position: relative;
+  padding: 46rpx 36rpx 30rpx;
+  border-radius: 0 0 44rpx 44rpx;
+  background: linear-gradient(150deg, #24583A 0%, #1B4530 52%, #123122 100%);
+  overflow: hidden;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(200, 164, 92, 0.28);
+}
+
+.ring-lg {
+  top: -140rpx;
+  right: -120rpx;
+  width: 380rpx;
+  height: 380rpx;
+}
+
+.ring-sm {
+  top: -60rpx;
+  right: -40rpx;
+  width: 220rpx;
+  height: 220rpx;
+  border-color: rgba(200, 164, 92, 0.18);
+}
+
+.hero-glow {
+  position: absolute;
+  left: -80rpx;
+  bottom: -160rpx;
+  width: 360rpx;
+  height: 360rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 164, 92, 0.18) 0%, rgba(200, 164, 92, 0) 70%);
+}
+
+/* 右侧小树装饰 */
+.hero-tree {
+  position: absolute;
+  right: 10rpx;
+  bottom: 88rpx;
+  width: 180rpx;
+  height: 190rpx;
+  opacity: 0.96;
+}
+
+.ht-halo {
+  position: absolute;
+  left: 50%;
+  top: 24rpx;
+  width: 156rpx;
+  height: 156rpx;
+  margin-left: -78rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 206, 148, 0.16) 0%, rgba(231, 206, 148, 0) 70%);
+}
+
+.ht-soil {
+  position: absolute;
+  left: 24rpx;
+  bottom: 6rpx;
+  width: 132rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(8, 26, 16, 0.5) 0%, rgba(8, 26, 16, 0) 74%);
+}
+
+.ht-branch {
+  position: absolute;
+  left: 86rpx;
+  bottom: 62rpx;
+  width: 6rpx;
+  height: 46rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #9A6B3B 0%, #6B4520 100%);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.ht-branch.b1 {
+  transform: rotate(-40deg);
+}
+
+.ht-branch.b2 {
+  transform: rotate(38deg);
+}
+
+.ht-trunk {
+  position: absolute;
+  left: 83rpx;
+  bottom: 16rpx;
+  width: 14rpx;
+  height: 74rpx;
+  border-radius: 7rpx 7rpx 4rpx 4rpx;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 7rpx),
+    linear-gradient(90deg, #8B5E32 0%, #C08F51 42%, #6B4520 100%);
+  z-index: 2;
+}
+
+.ht-trunk::after {
+  content: "";
+  position: absolute;
+  left: -6rpx;
+  bottom: -7rpx;
+  width: 26rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8B5E32 0%, #5A3A1C 100%);
+}
+
+.ht-crown {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: inset -5rpx -7rpx 14rpx rgba(11, 40, 24, 0.28);
+}
+
+.ht-crown.c1 {
+  top: 34rpx;
+  left: 46rpx;
+  width: 96rpx;
+  height: 88rpx;
+  background: linear-gradient(155deg, #5F9E66 0%, #3D7A4C 58%, #2A5E3A 100%);
+}
+
+.ht-crown.c2 {
+  top: 58rpx;
+  left: 14rpx;
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(145deg, #7FB36B 0%, #4C8A5C 72%);
+}
+
+.ht-crown.c3 {
+  top: 56rpx;
+  left: 108rpx;
+  width: 70rpx;
+  height: 70rpx;
+  background: linear-gradient(160deg, #6FA663 0%, #3D7A4C 78%);
+}
+
+.ht-crown.c4 {
+  top: 8rpx;
+  left: 54rpx;
+  width: 82rpx;
+  height: 74rpx;
+  background: linear-gradient(150deg, #8FC078 0%, #55925C 76%);
+}
+
+.ht-crown.c5 {
+  top: 24rpx;
+  left: 36rpx;
+  width: 58rpx;
+  height: 48rpx;
+  background: radial-gradient(circle at 34% 30%, #B7D99A 0%, rgba(183, 217, 154, 0.5) 60%, rgba(183, 217, 154, 0) 100%);
+  box-shadow: none;
+}
+
+.ht-leaf {
+  position: absolute;
+  width: 27rpx;
+  height: 18rpx;
+  border-radius: 64% 36% 58% 42% / 72% 66% 34% 28%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(118deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.12) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(66deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.08) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(135deg, #B4D98A 0%, #6BA55D 52%, #3D7735 100%);
+  box-shadow:
+    inset -3rpx -3rpx 6rpx rgba(20, 55, 22, 0.22),
+    0 2rpx 3rpx rgba(6, 24, 14, 0.2);
+  z-index: 5;
+}
+
+.ht-leaf::after {
+  content: "";
+  position: absolute;
+  left: 3rpx;
+  top: 8rpx;
+  width: 20rpx;
+  height: 1rpx;
+  background-color: rgba(38, 78, 36, 0.32);
+  transform: rotate(-14deg);
+}
+
+.ht-leaf.l1 {
+  top: 40rpx;
+  left: 20rpx;
+  transform: rotate(-32deg);
+}
+
+.ht-leaf.l2 {
+  top: 60rpx;
+  left: 2rpx;
+  transform: rotate(12deg);
+}
+
+.ht-leaf.l3 {
+  top: 100rpx;
+  left: 6rpx;
+  transform: rotate(40deg);
+}
+
+.ht-leaf.l4 {
+  top: 106rpx;
+  left: 98rpx;
+  transform: rotate(-8deg);
+}
+
+.ht-leaf.l5 {
+  top: 90rpx;
+  left: 146rpx;
+  transform: rotate(-28deg);
+}
+
+.ht-leaf.l6 {
+  top: 40rpx;
+  left: 148rpx;
+  transform: rotate(26deg);
+}
+
+.ht-leaf.l7 {
+  top: 2rpx;
+  left: 64rpx;
+  transform: rotate(4deg);
+}
+
+.ht-leaf.l8 {
+  top: 48rpx;
+  left: 40rpx;
+  transform: rotate(-12deg);
+}
+
+.ht-leaf.l9 {
+  top: 66rpx;
+  left: 102rpx;
+  transform: rotate(18deg);
+}
+
+.ht-fruit {
+  position: absolute;
+  width: 19rpx;
+  height: 24rpx;
+  border-radius: 48% 48% 50% 50%;
+  background:
+    radial-gradient(circle at 50% 94%, rgba(52, 30, 14, 0.72) 0%, rgba(52, 30, 14, 0.72) 1.2rpx, rgba(52, 30, 14, 0) 2.8rpx),
+    radial-gradient(circle at 28% 18%, rgba(255, 244, 224, 0.4) 0%, rgba(255, 244, 224, 0.4) 1.1rpx, rgba(255, 244, 224, 0) 2.4rpx),
+    radial-gradient(circle at 64% 32%, rgba(255, 244, 224, 0.28) 0%, rgba(255, 244, 224, 0.28) 1rpx, rgba(255, 244, 224, 0) 2.3rpx),
+    radial-gradient(circle at 38% 54%, rgba(255, 244, 224, 0.22) 0%, rgba(255, 244, 224, 0.22) 1rpx, rgba(255, 244, 224, 0) 2.3rpx),
+    radial-gradient(circle at 70% 72%, rgba(255, 244, 224, 0.18) 0%, rgba(255, 244, 224, 0.18) 1rpx, rgba(255, 244, 224, 0) 2.3rpx),
+    radial-gradient(circle at 34% 24%, #C99B66 0%, #A4713F 50%, #6E4723 100%);
+  box-shadow:
+    inset -3rpx -4rpx 6rpx rgba(60, 34, 14, 0.34),
+    inset 2rpx 2rpx 4rpx rgba(255, 240, 210, 0.18),
+    0 2rpx 4rpx rgba(0, 0, 0, 0.18);
+  z-index: 6;
+}
+
+.ht-fruit::before {
+  content: "";
+  position: absolute;
+  top: -6rpx;
+  left: 50%;
+  width: 3rpx;
+  height: 9rpx;
+  margin-left: -1.5rpx;
+  border-radius: 1rpx;
+  background: linear-gradient(180deg, #7A4E28 0%, #4F3016 100%);
+}
+
+.ht-fruit::after {
+  content: "";
+  position: absolute;
+  top: 2rpx;
+  right: -5rpx;
+  width: 9rpx;
+  height: 6rpx;
+  border-radius: 62% 38% 58% 42% / 68% 62% 38% 32%;
+  background: linear-gradient(135deg, #9CC87E 0%, #3F7A36 100%);
+  transform: rotate(-26deg);
+  box-shadow: 0 1rpx 2rpx rgba(6, 24, 14, 0.16);
+}
+
+.ht-fruit.f1 {
+  top: 132rpx;
+  left: 56rpx;
+}
+
+.ht-fruit.f2 {
+  top: 138rpx;
+  left: 86rpx;
+}
+
+.ht-fruit.f3 {
+  top: 128rpx;
+  left: 156rpx;
+}
+
+.ht-fruit.f4 {
+  top: 136rpx;
+  left: 118rpx;
+}
+
+.ht-grass {
+  position: absolute;
+  width: 5rpx;
+  height: 20rpx;
+  border-radius: 3rpx 3rpx 0 0;
+  background: linear-gradient(180deg, #8FC078 0%, #4F8A3F 100%);
+  transform-origin: bottom center;
+  z-index: 2;
+}
+
+.ht-grass.g1 {
+  left: 50rpx;
+  bottom: 10rpx;
+  height: 18rpx;
+  transform: rotate(-22deg);
+}
+
+.ht-grass.g2 {
+  left: 62rpx;
+  bottom: 8rpx;
+  height: 24rpx;
+  transform: rotate(4deg);
+}
+
+.ht-grass.g3 {
+  left: 116rpx;
+  bottom: 10rpx;
+  height: 20rpx;
+  transform: rotate(24deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: block;
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: rgba(200, 164, 92, 0.9);
+}
+
+.hero-title {
+  display: block;
+  margin-top: 12rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #F8F2E2;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: rgba(248, 242, 226, 0.66);
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  margin-top: 34rpx;
+  padding: 24rpx 10rpx;
+  border-radius: 24rpx;
+  background-color: rgba(248, 242, 226, 0.08);
+  border: 1rpx solid rgba(248, 242, 226, 0.12);
+}
+
+.hero-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #E7CE94;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: rgba(248, 242, 226, 0.6);
+  letter-spacing: 2rpx;
+}
+
+.stat-line {
+  width: 1rpx;
+  height: 40rpx;
+  background-color: rgba(248, 242, 226, 0.16);
+}
+
+/* ---------- 内容区 ---------- */
+.body {
+  padding: 34rpx 30rpx 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.section-sub {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #939A88;
+}
+
+.adopt-link {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background-color: #FFFDF8;
+  border: 1rpx solid #E3D9C2;
+  box-shadow: 0 6rpx 14rpx rgba(27, 69, 48, 0.06);
+}
+
+.adopt-link-hover {
+  background-color: #F6EFDD;
+}
+
+.adopt-plus {
+  margin-right: 6rpx;
+  font-size: 28rpx;
+  color: #B8934B;
+  line-height: 1;
+}
+
+.adopt-link text {
+  font-size: 23rpx;
+  color: #6C5A33;
+}
+
+/* ---------- 果树卡片 ---------- */
+.tree-card {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 22rpx;
+  margin-bottom: 22rpx;
+  border-radius: 28rpx;
+  background-color: #FFFDF8;
+  box-shadow: 0 12rpx 30rpx rgba(31, 58, 40, 0.08);
+  border: 1rpx solid rgba(227, 217, 194, 0.6);
+  animation: cardIn 0.35s ease;
+}
+
+.tree-card-hover {
+  transform: translateY(2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(31, 58, 40, 0.1);
+}
+
+.tree-art {
+  position: relative;
+  width: 142rpx;
+  height: 142rpx;
+  flex-shrink: 0;
+  border-radius: 22rpx;
+  background: linear-gradient(160deg, #F3F8ED 0%, #E7F1DF 100%);
+  overflow: hidden;
+}
+
+.art-halo {
+  position: absolute;
+  left: 50%;
+  top: 18rpx;
+  width: 118rpx;
+  height: 118rpx;
+  margin-left: -59rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 164, 92, 0.2) 0%, rgba(200, 164, 92, 0) 70%);
+}
+
+.art-soil {
+  position: absolute;
+  left: 28rpx;
+  bottom: 16rpx;
+  width: 86rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(87, 62, 32, 0.3) 0%, rgba(87, 62, 32, 0) 72%);
+}
+
+/* 五阶段果树图片：轻微摆动，保持 2D */
+.tree-stage-img {
+  position: absolute;
+  left: 7rpx;
+  bottom: 4rpx;
+  width: 128rpx;
+  height: 128rpx;
+  z-index: 2;
+  transform-origin: 50% 100%;
+  animation: stageSway 5.2s ease-in-out infinite;
+}
+
+.tree-card:nth-child(2n) .tree-stage-img {
+  animation-delay: -1.6s;
+}
+
+.tree-card:nth-child(3n) .tree-stage-img {
+  animation-delay: -3.1s;
+}
+
+@keyframes stageSway {
+  0%, 100% {
+    transform: rotate(-1.1deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.1deg) translateY(-3rpx);
+  }
+}
+
+.art-branch {
+  position: absolute;
+  left: 68rpx;
+  bottom: 54rpx;
+  width: 5rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #9A6B3B 0%, #6B4520 100%);
+  transform-origin: bottom center;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.art-branch.b1 {
+  transform: rotate(-38deg);
+}
+
+.art-branch.b2 {
+  transform: rotate(36deg);
+}
+
+.art-trunk {
+  position: absolute;
+  left: 66rpx;
+  bottom: 24rpx;
+  width: 10rpx;
+  height: 42rpx;
+  border-radius: 5rpx 5rpx 3rpx 3rpx;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 6rpx),
+    linear-gradient(90deg, #8B5E32 0%, #C08F51 42%, #6B4520 100%);
+  transition: height 0.3s ease;
+  z-index: 2;
+}
+
+.art-trunk::after {
+  content: "";
+  position: absolute;
+  left: -5rpx;
+  bottom: -6rpx;
+  width: 20rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8B5E32 0%, #5A3A1C 100%);
+}
+
+.art-bark {
+  position: absolute;
+  top: 12rpx;
+  left: 3rpx;
+  width: 3rpx;
+  height: 7rpx;
+  border-radius: 3rpx;
+  background-color: rgba(72, 43, 18, 0.55);
+}
+
+.art-canopy {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  transform-origin: 50% 65%;
+  transition: transform 0.35s ease;
+}
+
+.art-crown {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: inset -4rpx -6rpx 12rpx rgba(11, 40, 24, 0.24);
+}
+
+.art-crown.c1 {
+  top: 28rpx;
+  left: 40rpx;
+  width: 74rpx;
+  height: 64rpx;
+  background: linear-gradient(155deg, #5F9E66 0%, #3D7A4C 58%, #2A5E3A 100%);
+}
+
+.art-crown.c2 {
+  top: 44rpx;
+  left: 20rpx;
+  width: 52rpx;
+  height: 46rpx;
+  background: linear-gradient(145deg, #7FB36B 0%, #4C8A5C 72%);
+}
+
+.art-crown.c3 {
+  top: 42rpx;
+  left: 80rpx;
+  width: 50rpx;
+  height: 46rpx;
+  background: linear-gradient(160deg, #6FA663 0%, #3D7A4C 78%);
+}
+
+.art-crown.c4 {
+  top: 18rpx;
+  left: 48rpx;
+  width: 54rpx;
+  height: 46rpx;
+  background: linear-gradient(150deg, #8FC078 0%, #55925C 76%);
+}
+
+.art-crown.c5 {
+  top: 26rpx;
+  left: 34rpx;
+  width: 38rpx;
+  height: 32rpx;
+  background: radial-gradient(circle at 34% 30%, #B7D99A 0%, rgba(183, 217, 154, 0.5) 60%, rgba(183, 217, 154, 0) 100%);
+  box-shadow: none;
+}
+
+.art-leaf {
+  position: absolute;
+  width: 22rpx;
+  height: 15rpx;
+  border-radius: 64% 36% 58% 42% / 72% 66% 34% 28%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(118deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.12) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(66deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.08) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(135deg, #B4D98A 0%, #6BA55D 52%, #3D7735 100%);
+  box-shadow:
+    inset -2rpx -3rpx 5rpx rgba(20, 55, 22, 0.22),
+    0 1rpx 2rpx rgba(20, 50, 30, 0.16);
+  z-index: 5;
+}
+
+/* 主叶脉 */
+.art-leaf::after {
+  content: "";
+  position: absolute;
+  left: 3rpx;
+  top: 7rpx;
+  width: 16rpx;
+  height: 1rpx;
+  background-color: rgba(38, 78, 36, 0.32);
+  transform: rotate(-14deg);
+}
+
+.art-leaf.l1 {
+  top: 30rpx;
+  left: 24rpx;
+  transform: rotate(-32deg);
+}
+
+.art-leaf.l2 {
+  top: 50rpx;
+  left: 6rpx;
+  transform: rotate(14deg);
+}
+
+.art-leaf.l3 {
+  top: 76rpx;
+  left: 16rpx;
+  transform: rotate(40deg);
+}
+
+.art-leaf.l4 {
+  top: 82rpx;
+  left: 72rpx;
+  transform: rotate(-8deg);
+}
+
+.art-leaf.l5 {
+  top: 68rpx;
+  left: 110rpx;
+  transform: rotate(-28deg);
+}
+
+.art-leaf.l6 {
+  top: 32rpx;
+  left: 108rpx;
+  transform: rotate(26deg);
+}
+
+.art-leaf.l7 {
+  top: 10rpx;
+  left: 52rpx;
+  transform: rotate(2deg);
+}
+
+.art-leaf.l8 {
+  top: 44rpx;
+  left: 34rpx;
+  transform: rotate(-12deg);
+}
+
+.art-leaf.l9 {
+  top: 56rpx;
+  left: 88rpx;
+  transform: rotate(18deg);
+}
+
+.art-fruit {
+  position: absolute;
+  width: 14rpx;
+  height: 18rpx;
+  border-radius: 48% 48% 50% 50%;
+  background:
+    radial-gradient(circle at 50% 94%, rgba(52, 30, 14, 0.72) 0%, rgba(52, 30, 14, 0.72) 1rpx, rgba(52, 30, 14, 0) 2.4rpx),
+    radial-gradient(circle at 28% 18%, rgba(255, 244, 224, 0.4) 0%, rgba(255, 244, 224, 0.4) 0.9rpx, rgba(255, 244, 224, 0) 2rpx),
+    radial-gradient(circle at 64% 32%, rgba(255, 244, 224, 0.28) 0%, rgba(255, 244, 224, 0.28) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 38% 54%, rgba(255, 244, 224, 0.22) 0%, rgba(255, 244, 224, 0.22) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 70% 72%, rgba(255, 244, 224, 0.18) 0%, rgba(255, 244, 224, 0.18) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 34% 24%, #C99B66 0%, #A4713F 50%, #6E4723 100%);
+  box-shadow:
+    inset -2rpx -3rpx 4rpx rgba(60, 34, 14, 0.34),
+    inset 2rpx 2rpx 3rpx rgba(255, 240, 210, 0.18),
+    0 1rpx 3rpx rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 6;
+}
+
+.art-fruit::before {
+  content: "";
+  position: absolute;
+  top: -5rpx;
+  left: 50%;
+  width: 2rpx;
+  height: 7rpx;
+  margin-left: -1rpx;
+  border-radius: 1rpx;
+  background: linear-gradient(180deg, #7A4E28 0%, #4F3016 100%);
+}
+
+.art-fruit::after {
+  content: "";
+  position: absolute;
+  top: 2rpx;
+  right: -4rpx;
+  width: 7rpx;
+  height: 5rpx;
+  border-radius: 62% 38% 58% 42% / 68% 62% 38% 32%;
+  background: linear-gradient(135deg, #9CC87E 0%, #3F7A36 100%);
+  transform: rotate(-26deg);
+  box-shadow: 0 1rpx 2rpx rgba(20, 50, 30, 0.14);
+}
+
+.art-fruit.f1 {
+  top: 96rpx;
+  left: 42rpx;
+}
+
+.art-fruit.f2 {
+  top: 100rpx;
+  left: 64rpx;
+}
+
+.art-fruit.f3 {
+  top: 98rpx;
+  left: 96rpx;
+}
+
+.art-fruit.f4 {
+  top: 94rpx;
+  left: 108rpx;
+}
+
+.art-grass {
+  position: absolute;
+  width: 4rpx;
+  height: 16rpx;
+  border-radius: 3rpx 3rpx 0 0;
+  background: linear-gradient(180deg, #8FC078 0%, #4F8A3F 100%);
+  transform-origin: bottom center;
+  z-index: 2;
+}
+
+.art-grass.g1 {
+  left: 42rpx;
+  bottom: 24rpx;
+  height: 15rpx;
+  transform: rotate(-20deg);
+}
+
+.art-grass.g2 {
+  left: 52rpx;
+  bottom: 22rpx;
+  height: 19rpx;
+  transform: rotate(4deg);
+}
+
+.art-grass.g3 {
+  left: 88rpx;
+  bottom: 23rpx;
+  height: 16rpx;
+  transform: rotate(22deg);
+}
+
+/* 按成长阶段调整树形 */
+.stage-0 .art-canopy {
+  transform: scale(0.52);
+}
+
+.stage-0 .art-trunk {
+  height: 24rpx;
+}
+
+.stage-0 .art-branch {
+  opacity: 0;
+}
+
+.stage-1 .art-canopy {
+  transform: scale(0.76);
+}
+
+.stage-1 .art-trunk {
+  height: 34rpx;
+}
+
+.stage-1 .art-branch {
+  height: 24rpx;
+}
+
+.stage-2 .art-canopy {
+  transform: scale(0.94);
+}
+
+.stage-2 .art-fruit {
+  opacity: 1;
+}
+
+.stage-3 .art-canopy {
+  transform: scale(1.05);
+}
+
+.stage-3 .art-fruit {
+  opacity: 1;
+}
+
+.stage-4 .art-canopy {
+  transform: scale(0.97);
+  filter: saturate(0.7);
+}
+
+.stage-4 .art-fruit {
+  opacity: 0.45;
+}
+
+.tree-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 22rpx;
+}
+
+.tree-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.tree-name {
+  max-width: 240rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.stage-badge {
+  margin-left: 12rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+}
+
+.stage-badge-0 {
+  color: #3E7D50;
+  background-color: #EAF4E6;
+}
+
+.stage-badge-1 {
+  color: #2F6B44;
+  background-color: #E1F0DD;
+}
+
+.stage-badge-2 {
+  color: #9A7A33;
+  background-color: #F8EFD8;
+}
+
+.stage-badge-3 {
+  color: #B4653F;
+  background-color: #FBE9D7;
+}
+
+.stage-badge-4 {
+  color: #6F5A1E;
+  background-color: #F3E7C4;
+}
+
+.stage-badge-5 {
+  color: #7A7466;
+  background-color: #EFEAE0;
+}
+
+.tree-meta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #8A927E;
+}
+
+.tree-stats {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #5E6A58;
+}
+
+.meta-dot {
+  margin: 0 8rpx;
+  color: #C9C2AE;
+}
+
+.tree-last {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+}
+
+.tree-arrow {
+  margin-left: 10rpx;
+  font-size: 34rpx;
+  color: #C6BFA9;
+}
+
+.orchard-tip {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 22rpx;
+  margin-top: 6rpx;
+  border-radius: 18rpx;
+  background-color: #F1EDDF;
+}
+
+.tip-dot {
+  width: 8rpx;
+  height: 8rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background-color: #C8A45C;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #8F8A76;
+}
+
+/* ---------- 加载骨架 ---------- */
+.skeleton-card {
+  display: flex;
+  align-items: center;
+  padding: 22rpx;
+  margin-bottom: 22rpx;
+  border-radius: 28rpx;
+  background-color: #FFFDF8;
+}
+
+.skeleton-art {
+  width: 142rpx;
+  height: 142rpx;
+  border-radius: 22rpx;
+  background-color: #EFEDE4;
+}
+
+.skeleton-lines {
+  flex: 1;
+  margin-left: 22rpx;
+}
+
+.skeleton-line {
+  height: 20rpx;
+  margin-bottom: 16rpx;
+  border-radius: 10rpx;
+  background-color: #EFEDE4;
+}
+
+.skeleton-line.w60 {
+  width: 60%;
+}
+
+.skeleton-line.w40 {
+  width: 40%;
+}
+
+.skeleton-line.w80 {
+  width: 80%;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 40rpx 50rpx;
+  border-radius: 30rpx;
+  background-color: #FFFDF8;
+  box-shadow: 0 12rpx 30rpx rgba(31, 58, 40, 0.06);
+}
+
+.empty-art {
+  position: relative;
+  width: 200rpx;
+  height: 190rpx;
+  margin-bottom: 18rpx;
+}
+
+.empty-halo {
+  position: absolute;
+  left: 30rpx;
+  top: 20rpx;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 1rpx dashed #E3D3AC;
+  animation: haloSpin 14s linear infinite;
+}
+
+.empty-soil {
+  position: absolute;
+  left: 36rpx;
+  bottom: 10rpx;
+  width: 128rpx;
+  height: 26rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(87, 62, 32, 0.26) 0%, rgba(87, 62, 32, 0) 72%);
+}
+
+.empty-stem {
+  position: absolute;
+  left: 96rpx;
+  bottom: 26rpx;
+  width: 8rpx;
+  height: 78rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #5B9964 0%, #2F6B44 100%);
+}
+
+.empty-leaf {
+  position: absolute;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #A7D06E 0%, #4F8A3F 100%);
+}
+
+.empty-leaf.l1 {
+  left: 60rpx;
+  bottom: 74rpx;
+  width: 46rpx;
+  height: 26rpx;
+  transform: rotate(24deg);
+}
+
+.empty-leaf.l2 {
+  left: 100rpx;
+  bottom: 94rpx;
+  width: 50rpx;
+  height: 28rpx;
+  transform: rotate(-16deg) scaleX(-1);
+}
+
+.empty-leaf.l3 {
+  left: 76rpx;
+  bottom: 118rpx;
+  width: 34rpx;
+  height: 20rpx;
+  transform: rotate(-46deg);
+}
+
+.empty-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.empty-desc {
+  margin-top: 14rpx;
+  padding: 0 20rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #8A927E;
+  text-align: center;
+}
+
+.empty-btn {
+  margin-top: 30rpx;
+  padding: 20rpx 64rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  letter-spacing: 3rpx;
+  color: #F8F2E2;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.24);
+}
+
+.empty-btn-hover {
+  opacity: 0.9;
+}
+
+/* ---------- 悬浮按钮 ---------- */
+.fab {
+  position: fixed;
+  right: 30rpx;
+  bottom: calc(40rpx + env(safe-area-inset-bottom));
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 30rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 14rpx 30rpx rgba(27, 69, 48, 0.28);
+}
+
+.fab-hover {
+  transform: scale(0.96);
+}
+
+.fab-plus {
+  margin-right: 8rpx;
+  font-size: 30rpx;
+  color: #E7CE94;
+  line-height: 1;
+}
+
+.fab-text {
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  color: #F8F2E2;
+}
+
+/* ---------- 领养弹层 ---------- */
+.sheet-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  background-color: rgba(16, 32, 22, 0.45);
+  animation: maskIn 0.2s ease;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  padding: 18rpx 36rpx calc(36rpx + env(safe-area-inset-bottom));
+  border-radius: 36rpx 36rpx 0 0;
+  background-color: #FFFDF8;
+  animation: sheetUp 0.26s ease;
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 4rpx;
+  background-color: #E6DFCC;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 26rpx;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.sheet-sub {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #939A88;
+}
+
+.sheet-close {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 50rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #F3EFE2;
+  color: #8A846E;
+  font-size: 36rpx;
+}
+
+.field {
+  margin-bottom: 22rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  color: #8A846E;
+  letter-spacing: 1rpx;
+}
+
+.field-input {
+  height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background-color: #F8F5EC;
+  border: 1rpx solid #EAE3D1;
+  font-size: 26rpx;
+  color: #2F3A2B;
+}
+
+.field-placeholder {
+  color: #B5AF9B;
+}
+
+.field-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background-color: #F8F5EC;
+  border: 1rpx solid #EAE3D1;
+  font-size: 26rpx;
+  color: #2F3A2B;
+}
+
+.picker-arrow {
+  font-size: 34rpx;
+  color: #B5AF9B;
+}
+
+.sheet-note {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 20rpx;
+  margin-bottom: 26rpx;
+  border-radius: 16rpx;
+  background-color: #F4F1E5;
+}
+
+.note-icon {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  margin-right: 12rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #E3D3AC;
+  color: #6C5A33;
+  font-size: 19rpx;
+}
+
+.note-text {
+  flex: 1;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #8F8A76;
+}
+
+.sheet-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  letter-spacing: 4rpx;
+  color: #F8F2E2;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 14rpx 30rpx rgba(27, 69, 48, 0.24);
+}
+
+.sheet-btn.is-loading {
+  opacity: 0.7;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(80rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maskIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes haloSpin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+

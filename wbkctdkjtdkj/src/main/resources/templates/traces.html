@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>溯源记录 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
 </head>
 <body>
 
@@ -14,9 +14,10 @@
   <header class="page-head">
     <div>
       <h1>溯源记录</h1>
-      <p class="page-sub">每条记录自动生成唯一溯源码，并支持二维码导出</p>
+      <p class="page-sub">农户负责新增溯源并填写种植、施肥、管护、采摘；销售端生成溯源码并补录包装、质检报告、田仓发货；最高管理员审核</p>
     </div>
-    <a class="btn btn-primary" th:href="@{/traces/new}">+ 新增溯源</a>
+    <a class="btn btn-primary" th:if="${session.loginUser.canCreateTrace}"
+       th:href="@{/traces/new}">+ 新增溯源</a>
   </header>
 
   <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
@@ -33,28 +34,34 @@
         <tr>
           <th>产品名称</th>
           <th>溯源码</th>
-          <th>录入人</th>
-          <th>创建时间</th>
+          <th>审核状态</th>
           <th class="col-action">操作</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="record : ${records}">
           <td th:text="${record.productName}">猕猴桃</td>
-          <td><code class="key" th:text="${record.traceKey}">WBKC-XXXXXXXXXXXX</code></td>
-          <td th:text="${record.createdBy}">admin</td>
-          <td th:text="${record.createdAtText}">2026-01-01 10:00</td>
+          <td>
+            <code class="key" th:if="${record.codeGenerated}" th:text="${record.codeValue}">WBKC-XXXXXXXXXXXX</code>
+            <span class="status-pill st-pending" th:unless="${record.codeGenerated}">待生成</span>
+          </td>
+          <td>
+            <span class="status-pill" th:classappend="' st-' + ${record.auditStatusClass}"
+                  th:text="${record.auditStatusText}">已通过</span>
+          </td>
           <td class="col-action">
             <a class="link" th:href="@{/traces/{key}(key=${record.traceKey})}">详情</a>
             <span class="sep">/</span>
             <a class="link" th:href="@{/traces/{key}/qrcode(key=${record.traceKey})}"
                target="_blank" rel="noopener">二维码</a>
-            <span class="sep">/</span>
-            <form class="inline-form" method="post"
-                  th:action="@{/traces/{key}/delete(key=${record.traceKey})}"
-                  onsubmit="return confirm('确定删除该溯源记录吗？删除后不可恢复。');">
-              <button type="submit" class="link link-danger">删除</button>
-            </form>
+            <th:block th:if="${session.loginUser.canCreateTrace}">
+              <span class="sep">/</span>
+              <form class="inline-form" method="post"
+                    th:action="@{/traces/{key}/delete(key=${record.traceKey})}"
+                    onsubmit="return confirm('确定删除该溯源记录吗？删除后不可恢复。');">
+                <button type="submit" class="link link-danger">删除</button>
+              </form>
+            </th:block>
           </td>
         </tr>
         </tbody>
@@ -62,7 +69,7 @@
     </div>
 
     <div class="empty" th:if="${#lists.isEmpty(records)}">
-      还没有溯源记录，点击右上角「新增溯源」录入第一条产品信息。
+      还没有溯源记录<span th:if="${session.loginUser.canCreateTrace}">，点击右上角「新增溯源」录入第一条产品信息</span>。
     </div>
   </section>
 </main>

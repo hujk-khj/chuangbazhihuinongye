@@ -53,9 +53,9 @@ public class UserService {
 
         Role role;
         try {
-            role = Role.valueOf(roleName == null ? "USER" : roleName.trim().toUpperCase());
+            role = Role.valueOf(roleName == null ? "FARMER" : roleName.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("角色不正确，只能为 ADMIN 或 USER");
+            throw new IllegalArgumentException("角色不正确，请选择系统提供的角色");
         }
 
         User user = new User();

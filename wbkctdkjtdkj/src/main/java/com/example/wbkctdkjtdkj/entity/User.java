@@ -47,9 +47,66 @@ public class User implements Serializable {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    /** 是否管理员，供页面与权限判断使用 */
-    public boolean isAdmin() {
-        return role == Role.ADMIN;
+    /** 是否最高管理员 */
+    public boolean isSuperAdmin() {
+        return role == Role.SUPER_ADMIN;
+    }
+
+    /** 是否具备审核权限 */
+    public boolean isAuditor() {
+        return role != null && role.isAuditor();
+    }
+
+    /** 页面权限判断：能否管理用户 */
+    public boolean isCanManageUsers() {
+        return role != null && role.canManageUsers();
+    }
+
+    /** 页面权限判断：能否新建溯源档案 */
+    public boolean isCanCreateTrace() {
+        return role != null && role.canCreateTrace();
+    }
+
+    /** 页面权限判断：能否生成对外溯源码 */
+    public boolean isCanGenerateCode() {
+        return role != null && role.canGenerateCode();
+    }
+
+    /** 页面权限判断：能否填写田间环节（种植、施肥、管护、采摘） */
+    public boolean isCanEditField() {
+        return role != null && role.canEditField();
+    }
+
+    /** 页面权限判断：能否填写经营环节（包装、质检、发货） */
+    public boolean isCanEditOperations() {
+        return role != null && role.canEditOperations();
+    }
+
+    /** 页面权限判断：能否审核 */
+    public boolean isCanAudit() {
+        return role != null && role.canAudit();
+    }
+
+    /** 页面权限判断：能否管理商品 */
+    public boolean isCanManageProducts() {
+        return role != null && role.canManageProducts();
+    }
+
+    /** 页面权限判断：能否查看数据分析 */
+    public boolean isCanViewAnalytics() {
+        return role != null && role.canViewAnalytics();
+    }
+
+    /** 导航角色徽标的样式类 */
+    public String getBadgeClass() {
+        if (role == null) {
+            return "role-user";
+        }
+        return switch (role) {
+            case SUPER_ADMIN -> "role-super";
+            case FARMER -> "role-farmer";
+            case OPERATOR -> "role-operator";
+        };
     }
 
     /** 页面展示用的创建时间 */

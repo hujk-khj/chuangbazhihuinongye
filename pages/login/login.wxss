@@ -1,0 +1,367 @@
+/* =========================================================
+   页面：登录（pages/login/login.wxss）
+   设计：与首页一致 —— 深林绿 + 香槟金 + 暖米白
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+/* 入场动画延迟 */
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.delay-2 {
+  animation-delay: 0.24s;
+}
+
+/* ---------- 1. 顶部品牌区 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 84rpx 44rpx 208rpx;
+  background:
+    radial-gradient(circle at 86% 88%, rgba(233, 191, 87, 0.18), transparent 56%),
+    linear-gradient(150deg, #1B4530 0%, #2A6340 58%, #3E7D50 100%);
+  border-bottom-left-radius: 56rpx;
+  border-bottom-right-radius: 56rpx;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(226, 198, 138, 0.22);
+}
+
+.ring-lg {
+  top: -280rpx;
+  right: -200rpx;
+  width: 600rpx;
+  height: 600rpx;
+}
+
+.ring-sm {
+  top: -160rpx;
+  right: -100rpx;
+  width: 380rpx;
+  height: 380rpx;
+  border-color: rgba(226, 198, 138, 0.14);
+}
+
+/* 右下角淡金色柔光 */
+.hero-glow {
+  position: absolute;
+  right: -180rpx;
+  bottom: -280rpx;
+  width: 560rpx;
+  height: 560rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 191, 87, 0.20) 0%, rgba(233, 191, 87, 0) 68%);
+}
+
+/* 叶片装饰：单侧圆角做出叶片形态 */
+.leaf {
+  position: absolute;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, rgba(158, 217, 164, 0.22) 0%, rgba(158, 217, 164, 0.05) 100%);
+  border: 1rpx solid rgba(180, 224, 182, 0.22);
+}
+
+.leaf-a {
+  right: 44rpx;
+  bottom: 120rpx;
+  width: 150rpx;
+  height: 96rpx;
+  transform: rotate(-18deg);
+  animation: floatY 8s ease-in-out infinite;
+}
+
+.leaf-b {
+  right: 168rpx;
+  bottom: 62rpx;
+  width: 104rpx;
+  height: 66rpx;
+  transform: rotate(24deg);
+  animation: floatY 6.5s ease-in-out infinite reverse;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+}
+
+/* 金色印章式品牌标识 */
+.brand-seal {
+  width: 96rpx;
+  height: 96rpx;
+  margin-right: 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(145deg, #F7E9C6 0%, #DFC183 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.55);
+  color: #1B4530;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 48rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.16), inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.brand-name {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 6rpx;
+}
+
+.brand-en {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: rgba(243, 226, 187, 0.75);
+  letter-spacing: 4rpx;
+}
+
+.hero-slogan {
+  display: block;
+  margin-top: 48rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 4rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #C9D7C7;
+  letter-spacing: 2rpx;
+}
+
+/* ---------- 2. 登录卡片 ---------- */
+.login-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -132rpx;
+  padding: 0 32rpx;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 44rpx 34rpx 38rpx;
+  background-color: #FFFDF8;
+  border-radius: 36rpx;
+  border: 1rpx solid rgba(228, 223, 208, 0.8);
+  box-shadow: 0 24rpx 58rpx rgba(27, 69, 48, 0.16);
+}
+
+/* 卡片顶部香槟金细线 */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 160rpx;
+  height: 3rpx;
+  margin-left: -80rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(90deg, rgba(200, 164, 92, 0) 0%, #C8A45C 50%, rgba(200, 164, 92, 0) 100%);
+}
+
+/* 登录 / 注册切换 */
+.tabs {
+  position: relative;
+  display: flex;
+  margin-bottom: 34rpx;
+  border-bottom: 1rpx solid #EFEADB;
+}
+
+.tab {
+  flex: 1;
+  padding: 16rpx 0 22rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #8A9378;
+  letter-spacing: 3rpx;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s ease;
+}
+
+.tab.is-active {
+  color: #22301F;
+  font-weight: 600;
+}
+
+/* 切换标签按压反馈 */
+.tab-hover {
+  color: #2F6B44;
+}
+
+/* 滑动指示条 */
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1rpx;
+  width: 50%;
+  height: 4rpx;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tab-indicator::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64rpx;
+  height: 4rpx;
+  margin-left: -32rpx;
+  border-radius: 2rpx;
+  background-color: #C8A45C;
+}
+
+.tab-indicator.is-right {
+  transform: translateX(100%);
+}
+
+.field {
+  margin-bottom: 24rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 23rpx;
+  color: #6E7A64;
+  letter-spacing: 1rpx;
+}
+
+/* 输入框外框：图标 + 输入 */
+.field-box {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  padding: 0 26rpx;
+  background-color: #FBF8F0;
+  border: 1rpx solid #E9E3D3;
+  border-radius: 16rpx;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+/* 输入框小图标 */
+.field-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  opacity: 0.72;
+}
+
+.icon-user {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B44' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+}
+
+.icon-lock {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B44' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2.5'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+
+.field-input {
+  flex: 1;
+  height: 100%;
+  font-size: 27rpx;
+  color: #22301F;
+}
+
+.field-placeholder {
+  color: #B3B9AC;
+  font-size: 25rpx;
+}
+
+.form-error {
+  display: block;
+  margin-bottom: 16rpx;
+  font-size: 23rpx;
+  color: #C05B4D;
+}
+
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  color: #F6EFDD;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 16rpx 34rpx rgba(27, 69, 48, 0.26);
+}
+
+/* 按钮金色光带 */
+.submit-btn::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 80rpx;
+  height: 180%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(243, 226, 187, 0.30) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: sheen 3.8s ease-in-out infinite;
+}
+
+.submit-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.btn-hover {
+  opacity: 0.88;
+}
+
+.form-tip {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 21rpx;
+  color: #A9A691;
+  text-align: center;
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 3. 底部备注 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56rpx 32rpx 12rpx;
+}
+
+.footer-line {
+  width: 46rpx;
+  height: 1rpx;
+  background-color: #D9D2BF;
+}
+
+.footer-text {
+  margin: 0 18rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+  letter-spacing: 3rpx;
+}

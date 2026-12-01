@@ -15,15 +15,26 @@
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }
 
+/* ---------- 入场动画延迟 ---------- */
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.delay-2 {
+  animation-delay: 0.22s;
+}
+
 /* =========================================================
    1. 顶部品牌区
    ========================================================= */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 52rpx 40rpx 136rpx;
+  padding: 52rpx 40rpx 168rpx;
   /* 与原生导航栏同色系，形成完整深绿头部 */
-  background: linear-gradient(150deg, #1B4530 0%, #2A6340 58%, #3E7D50 100%);
+  background:
+    radial-gradient(circle at 88% 92%, rgba(233, 191, 87, 0.16), transparent 54%),
+    linear-gradient(150deg, #1B4530 0%, #2A6340 58%, #3E7D50 100%);
   border-bottom-left-radius: 48rpx;
   border-bottom-right-radius: 48rpx;
 }
@@ -50,6 +61,50 @@
   border-color: rgba(226, 198, 138, 0.14);
 }
 
+/* 右上角“我的”入口：图标 + 文字 + 箭头，胶囊式描边 */
+.mine-entry {
+  position: absolute;
+  top: 26rpx;
+  right: 30rpx;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx 10rpx 18rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1rpx solid rgba(226, 198, 138, 0.5);
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.12);
+  transition: background-color 0.15s ease;
+}
+
+/* 小图标：内联 SVG 绘制的“人形”轮廓，随导航栏金色调 */
+.mine-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3E2BB' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+}
+
+.mine-label {
+  font-size: 22rpx;
+  color: #F3E2BB;
+  letter-spacing: 2rpx;
+}
+
+.mine-arrow {
+  margin-left: 6rpx;
+  font-size: 24rpx;
+  line-height: 1;
+  color: rgba(243, 226, 187, 0.75);
+}
+
+.mine-entry-hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
 /* 右下角淡金色柔光 */
 .hero-glow {
   position: absolute;
@@ -59,6 +114,90 @@
   height: 560rpx;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(233, 191, 87, 0.20) 0%, rgba(233, 191, 87, 0) 68%);
+}
+
+/* ---------- 纯 CSS 猕猴桃视觉 ---------- */
+.kiwi-visual {
+  position: absolute;
+  right: -6rpx;
+  bottom: 26rpx;
+  z-index: 1;
+  width: 330rpx;
+  height: 330rpx;
+  animation: floatY 7s ease-in-out infinite;
+}
+
+/* 果体外的金色光环 */
+.kiwi-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1rpx solid rgba(232, 208, 154, 0.34);
+  box-shadow: 0 0 0 26rpx rgba(232, 208, 154, 0.06);
+}
+
+/* 果肉：从外皮到果心的径向渐变 */
+.kiwi {
+  position: absolute;
+  top: 30rpx;
+  left: 30rpx;
+  width: 270rpx;
+  height: 270rpx;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.35) 56rpx, transparent 56rpx, transparent 58rpx),
+    radial-gradient(circle at 36% 30%, #CDE7A2 0%, #9CCB6F 34%, #6AA84F 66%, #45803D 100%);
+  box-shadow:
+    inset 0 -18rpx 34rpx rgba(14, 42, 28, 0.28),
+    inset 0 10rpx 22rpx rgba(255, 255, 255, 0.18),
+    0 24rpx 44rpx rgba(10, 32, 21, 0.28);
+}
+
+/* 果心 */
+.kiwi-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58rpx;
+  height: 58rpx;
+  margin: -29rpx 0 0 -29rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FCF4D8 0%, #EFE0AF 72%, rgba(239, 224, 175, 0) 100%);
+  box-shadow: 0 0 18rpx rgba(255, 246, 214, 0.55);
+}
+
+/* 果籽：用多层径向渐变沿果心排布 */
+.kiwi::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle at 50% 24%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 70% 31%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 78% 50%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 70% 69%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 50% 76%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 30% 69%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 22% 50%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx),
+    radial-gradient(circle at 30% 31%, rgba(43, 36, 20, 0.85) 0%, rgba(43, 36, 20, 0.85) 4rpx, transparent 4rpx, transparent 5rpx);
+}
+
+/* 果体投影 */
+.kiwi-shadow {
+  position: absolute;
+  left: 66rpx;
+  bottom: 2rpx;
+  width: 200rpx;
+  height: 26rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(8, 26, 17, 0.32) 0%, rgba(8, 26, 17, 0) 72%);
 }
 
 .hero-content {
@@ -86,7 +225,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.16), inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
 }
 
 .brand-name {
@@ -108,6 +247,7 @@
 
 .hero-slogan {
   margin-top: 44rpx;
+  max-width: 380rpx;
 }
 
 .slogan-main {
@@ -127,27 +267,27 @@
 }
 
 /* =========================================================
-   2. 扫码溯源核心区（卡片上移叠压头部，形成层次）
+   2. 商城核心区（卡片上移叠压头部，形成层次）
    ========================================================= */
-.scan-wrap {
+.shop-wrap {
   /* 提升层级：确保卡片完整叠压在顶部深绿区之上 */
   position: relative;
-  z-index: 2;
-  margin-top: -104rpx;
+  z-index: 3;
+  margin-top: -120rpx;
   padding: 0 32rpx;
 }
 
-.scan-card {
-  padding: 44rpx 36rpx 40rpx;
+.shop-card {
+  padding: 42rpx 36rpx 38rpx;
   background-color: #FFFDF8;
   border-radius: 36rpx;
   border: 1rpx solid rgba(228, 223, 208, 0.8);
   text-align: center;
-  box-shadow: 0 18rpx 48rpx rgba(27, 69, 48, 0.12);
+  box-shadow: 0 22rpx 54rpx rgba(27, 69, 48, 0.14);
 }
 
-/* 一果一码角标 */
-.scan-badge {
+/* 「买得放心 · 全程可溯」角标 */
+.shop-badge {
   display: inline-flex;
   align-items: center;
   margin-bottom: 22rpx;
@@ -168,16 +308,16 @@
   background-color: #C8A45C;
 }
 
-.scan-title {
+.shop-title {
   display: block;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 40rpx;
+  font-size: 42rpx;
   font-weight: 700;
   color: #22301F;
-  letter-spacing: 4rpx;
+  letter-spacing: 5rpx;
 }
 
-.scan-desc {
+.shop-desc {
   display: block;
   margin-top: 14rpx;
   padding: 0 16rpx;
@@ -186,110 +326,477 @@
   color: #7C8573;
 }
 
-/* 居中的圆形扫码按钮 */
-.scan-btn {
-  position: relative;
-  width: 228rpx;
-  height: 228rpx;
-  margin: 46rpx auto 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #5E9E6D 0%, #2F6B44 62%, #235233 100%);
-  box-shadow: 0 18rpx 44rpx rgba(27, 69, 48, 0.30);
+/* 商城卖点 */
+.shop-points {
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding: 22rpx 0;
+  border-top: 1rpx dashed #EAE3D2;
+  border-bottom: 1rpx dashed #EAE3D2;
+}
+
+.point {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.point-icon {
+  width: 54rpx;
+  height: 54rpx;
+  margin-bottom: 8rpx;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #FBF2DA 0%, #F0E1BC 100%);
+  border: 1rpx solid #E8D6AE;
+  color: #8A6D33;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
   justify-content: center;
+}
+
+.point-text {
+  font-size: 21rpx;
+  color: #6E7A64;
+  letter-spacing: 1rpx;
+}
+
+.point-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background-color: #EFE9DB;
+}
+
+/* 进入商城主按钮：通栏圆角按钮 */
+.shop-cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  margin-top: 34rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 16rpx 34rpx rgba(27, 69, 48, 0.28);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* 外圈金色虚线环 */
-.scan-btn-ring {
+/* 按钮上掠过的金色光带 */
+.shop-cta::after {
+  content: "";
   position: absolute;
-  top: -14rpx;
-  left: -14rpx;
-  right: -14rpx;
-  bottom: -14rpx;
-  border-radius: 50%;
-  border: 1rpx dashed rgba(200, 164, 92, 0.45);
-}
-
-/* 按压反馈：轻微缩小，不做复杂动画 */
-.scan-btn-hover {
-  transform: scale(0.96);
-  box-shadow: 0 10rpx 26rpx rgba(27, 69, 48, 0.26);
-}
-
-/* 纯 CSS 扫码图标：外框四角 + 中间扫描线 */
-.scan-icon {
-  position: relative;
-  width: 82rpx;
-  height: 82rpx;
-}
-
-.corner {
-  position: absolute;
-  width: 22rpx;
-  height: 22rpx;
-  border: 0 solid #FFFFFF;
-}
-
-.corner.tl {
-  top: 0;
+  top: -40%;
   left: 0;
-  border-top-width: 4rpx;
-  border-left-width: 4rpx;
-  border-top-left-radius: 8rpx;
+  width: 80rpx;
+  height: 180%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(243, 226, 187, 0.32) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: sheen 3.6s ease-in-out infinite;
 }
 
-.corner.tr {
-  top: 0;
-  right: 0;
-  border-top-width: 4rpx;
-  border-right-width: 4rpx;
-  border-top-right-radius: 8rpx;
+/* 按压反馈：轻微缩小 */
+.shop-cta-hover {
+  transform: scale(0.97);
+  box-shadow: 0 8rpx 20rpx rgba(27, 69, 48, 0.22);
 }
 
-.corner.bl {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 4rpx;
-  border-left-width: 4rpx;
-  border-bottom-left-radius: 8rpx;
-}
-
-.corner.br {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 4rpx;
-  border-right-width: 4rpx;
-  border-bottom-right-radius: 8rpx;
-}
-
-.scan-line {
-  position: absolute;
-  top: 50%;
-  left: 10rpx;
-  right: 10rpx;
-  height: 3rpx;
-  margin-top: -1rpx;
-  border-radius: 2rpx;
-  background-color: #E3C88A;
-}
-
-.scan-btn-text {
-  margin-top: 14rpx;
-  font-size: 28rpx;
-  font-weight: 500;
+.shop-cta-text {
+  font-size: 30rpx;
+  font-weight: 600;
   color: #F6EFDD;
-  letter-spacing: 4rpx;
+  letter-spacing: 6rpx;
 }
 
-.scan-tip {
+.shop-cta-arrow {
+  margin-left: 10rpx;
+  font-size: 34rpx;
+  line-height: 1;
+  color: #E3C88A;
+}
+
+.shop-tip {
   display: block;
-  margin-top: 30rpx;
+  margin-top: 22rpx;
   font-size: 21rpx;
   color: #A3AC9B;
   letter-spacing: 1rpx;
+}
+
+/* =========================================================
+   2.5 果树领养入口（深绿卡片 + CSS 小树）
+   ========================================================= */
+.orchard-wrap {
+  margin-top: 30rpx;
+  padding: 0 32rpx;
+}
+
+.orchard-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-radius: 32rpx;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(233, 191, 87, 0.2), transparent 52%),
+    linear-gradient(140deg, #2A6340 0%, #1B4530 62%, #123220 100%);
+  box-shadow: 0 18rpx 40rpx rgba(27, 69, 48, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.orchard-card-hover {
+  transform: scale(0.985);
+}
+
+/* 左侧 CSS 小树 */
+.orchard-art {
+  position: relative;
+  width: 190rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+}
+
+.o-halo {
+  position: absolute;
+  top: 14rpx;
+  left: 50%;
+  width: 154rpx;
+  height: 154rpx;
+  margin-left: -77rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 206, 148, 0.22) 0%, rgba(231, 206, 148, 0) 70%);
+}
+
+.o-soil {
+  position: absolute;
+  left: 18rpx;
+  bottom: 8rpx;
+  width: 152rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(6, 24, 14, 0.55) 0%, rgba(6, 24, 14, 0) 72%);
+}
+
+.o-branch {
+  position: absolute;
+  left: 92rpx;
+  bottom: 50rpx;
+  width: 5rpx;
+  height: 40rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #9A6B3B 0%, #6B4520 100%);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.o-branch.b1 {
+  transform: rotate(-38deg);
+}
+
+.o-branch.b2 {
+  transform: rotate(36deg);
+}
+
+.o-trunk {
+  position: absolute;
+  left: 89rpx;
+  bottom: 18rpx;
+  width: 12rpx;
+  height: 68rpx;
+  border-radius: 6rpx 6rpx 4rpx 4rpx;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 1rpx, rgba(0, 0, 0, 0) 7rpx),
+    linear-gradient(90deg, #8B5E32 0%, #C08F51 42%, #6B4520 100%);
+  z-index: 2;
+}
+
+.o-trunk::after {
+  content: "";
+  position: absolute;
+  left: -6rpx;
+  bottom: -7rpx;
+  width: 24rpx;
+  height: 11rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8B5E32 0%, #5A3A1C 100%);
+}
+
+.o-crown {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: inset -4rpx -7rpx 14rpx rgba(6, 30, 17, 0.26);
+}
+
+.o-crown.c1 {
+  top: 30rpx;
+  left: 46rpx;
+  width: 102rpx;
+  height: 88rpx;
+  background: linear-gradient(155deg, #6FA663 0%, #3D7A4C 58%, #2A5E3A 100%);
+}
+
+.o-crown.c2 {
+  top: 52rpx;
+  left: 14rpx;
+  width: 76rpx;
+  height: 70rpx;
+  background: linear-gradient(145deg, #8FC078 0%, #4C8A5C 72%);
+}
+
+.o-crown.c3 {
+  top: 50rpx;
+  left: 104rpx;
+  width: 74rpx;
+  height: 70rpx;
+  background: linear-gradient(160deg, #7FB36B 0%, #3D7A4C 78%);
+}
+
+.o-crown.c4 {
+  top: 8rpx;
+  left: 58rpx;
+  width: 80rpx;
+  height: 68rpx;
+  background: linear-gradient(150deg, #A6CE8A 0%, #55925C 76%);
+}
+
+.o-crown.c5 {
+  top: 20rpx;
+  left: 36rpx;
+  width: 58rpx;
+  height: 46rpx;
+  background: radial-gradient(circle at 34% 30%, #CDE7A2 0%, rgba(205, 231, 162, 0.45) 60%, rgba(205, 231, 162, 0) 100%);
+  box-shadow: none;
+}
+
+.o-leaf {
+  position: absolute;
+  width: 25rpx;
+  height: 17rpx;
+  border-radius: 64% 36% 58% 42% / 72% 66% 34% 28%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(118deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.12) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(66deg, rgba(34, 70, 32, 0) 43%, rgba(34, 70, 32, 0.08) 46%, rgba(34, 70, 32, 0) 50%),
+    linear-gradient(135deg, #B4D98A 0%, #6BA55D 52%, #3D7735 100%);
+  box-shadow:
+    inset -3rpx -3rpx 6rpx rgba(20, 55, 22, 0.22),
+    0 2rpx 3rpx rgba(6, 24, 14, 0.2);
+  z-index: 5;
+}
+
+.o-leaf::after {
+  content: "";
+  position: absolute;
+  left: 3rpx;
+  top: 8rpx;
+  width: 18rpx;
+  height: 1rpx;
+  background-color: rgba(38, 78, 36, 0.32);
+  transform: rotate(-14deg);
+}
+
+.o-leaf.l1 {
+  top: 34rpx;
+  left: 24rpx;
+  transform: rotate(-30deg);
+}
+
+.o-leaf.l2 {
+  top: 54rpx;
+  left: 2rpx;
+  transform: rotate(12deg);
+}
+
+.o-leaf.l3 {
+  top: 84rpx;
+  left: 8rpx;
+  transform: rotate(38deg);
+}
+
+.o-leaf.l4 {
+  top: 88rpx;
+  left: 102rpx;
+  transform: rotate(-8deg);
+}
+
+.o-leaf.l5 {
+  top: 74rpx;
+  left: 152rpx;
+  transform: rotate(-26deg);
+}
+
+.o-leaf.l6 {
+  top: 36rpx;
+  left: 150rpx;
+  transform: rotate(26deg);
+}
+
+.o-leaf.l7 {
+  top: 2rpx;
+  left: 72rpx;
+  transform: rotate(4deg);
+}
+
+.o-leaf.l8 {
+  top: 50rpx;
+  left: 38rpx;
+  transform: rotate(-12deg);
+}
+
+.o-leaf.l9 {
+  top: 66rpx;
+  left: 96rpx;
+  transform: rotate(18deg);
+}
+
+.o-fruit {
+  position: absolute;
+  width: 15rpx;
+  height: 19rpx;
+  border-radius: 48% 48% 50% 50%;
+  background:
+    radial-gradient(circle at 50% 94%, rgba(52, 30, 14, 0.72) 0%, rgba(52, 30, 14, 0.72) 1rpx, rgba(52, 30, 14, 0) 2.4rpx),
+    radial-gradient(circle at 28% 18%, rgba(255, 244, 224, 0.4) 0%, rgba(255, 244, 224, 0.4) 0.9rpx, rgba(255, 244, 224, 0) 2rpx),
+    radial-gradient(circle at 64% 32%, rgba(255, 244, 224, 0.28) 0%, rgba(255, 244, 224, 0.28) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 38% 54%, rgba(255, 244, 224, 0.22) 0%, rgba(255, 244, 224, 0.22) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 70% 72%, rgba(255, 244, 224, 0.18) 0%, rgba(255, 244, 224, 0.18) 0.8rpx, rgba(255, 244, 224, 0) 1.9rpx),
+    radial-gradient(circle at 34% 24%, #C99B66 0%, #A4713F 50%, #6E4723 100%);
+  box-shadow:
+    inset -2rpx -3rpx 5rpx rgba(60, 34, 14, 0.34),
+    inset 2rpx 2rpx 3rpx rgba(255, 240, 210, 0.18),
+    0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  z-index: 6;
+}
+
+.o-fruit::before {
+  content: "";
+  position: absolute;
+  top: -5rpx;
+  left: 50%;
+  width: 2rpx;
+  height: 8rpx;
+  margin-left: -1rpx;
+  border-radius: 1rpx;
+  background: linear-gradient(180deg, #7A4E28 0%, #4F3016 100%);
+}
+
+.o-fruit::after {
+  content: "";
+  position: absolute;
+  top: 2rpx;
+  right: -4rpx;
+  width: 8rpx;
+  height: 5rpx;
+  border-radius: 62% 38% 58% 42% / 68% 62% 38% 32%;
+  background: linear-gradient(135deg, #9CC87E 0%, #3F7A36 100%);
+  transform: rotate(-26deg);
+  box-shadow: 0 1rpx 2rpx rgba(6, 24, 14, 0.16);
+}
+
+.o-fruit.f1 {
+  top: 122rpx;
+  left: 42rpx;
+}
+
+.o-fruit.f2 {
+  top: 130rpx;
+  left: 74rpx;
+}
+
+.o-fruit.f3 {
+  top: 118rpx;
+  left: 128rpx;
+}
+
+.o-fruit.f4 {
+  top: 130rpx;
+  left: 110rpx;
+}
+
+.o-grass {
+  position: absolute;
+  width: 5rpx;
+  height: 18rpx;
+  border-radius: 3rpx 3rpx 0 0;
+  background: linear-gradient(180deg, #A6CE8A 0%, #4F8A3F 100%);
+  transform-origin: bottom center;
+  z-index: 2;
+}
+
+.o-grass.g1 {
+  left: 48rpx;
+  bottom: 12rpx;
+  height: 17rpx;
+  transform: rotate(-22deg);
+}
+
+.o-grass.g2 {
+  left: 60rpx;
+  bottom: 9rpx;
+  height: 23rpx;
+  transform: rotate(4deg);
+}
+
+.o-grass.g3 {
+  left: 118rpx;
+  bottom: 11rpx;
+  height: 19rpx;
+  transform: rotate(24deg);
+}
+
+/* 右侧文案 */
+.orchard-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 8rpx;
+}
+
+.orchard-en {
+  font-size: 17rpx;
+  letter-spacing: 4rpx;
+  color: rgba(231, 206, 148, 0.7);
+}
+
+.orchard-title {
+  margin-top: 8rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #F8F2E2;
+}
+
+.orchard-desc {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: rgba(246, 239, 221, 0.58);
+}
+
+.orchard-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 54rpx;
+  margin-top: 18rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #F0D391 0%, #C8A45C 100%);
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: #1B4530;
+}
+
+.orchard-arrow {
+  margin-left: 8rpx;
+  font-size: 26rpx;
+  line-height: 1;
 }
 
 /* =========================================================
@@ -356,7 +863,7 @@
 
 .stat-num {
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 44rpx;
+  font-size: 46rpx;
   font-weight: 700;
   color: #2F6B44;
   letter-spacing: 1rpx;
@@ -383,9 +890,58 @@
   background-color: #EFE9DB;
 }
 
+/* 溯源流程：五个环节横向展示 */
+.flow-strip {
+  display: flex;
+  align-items: flex-start;
+  padding: 30rpx 0 32rpx;
+  border-bottom: 1rpx solid #EFE9DB;
+}
+
+.flow-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #FBF2DA 0%, #F0E1BC 100%);
+  border: 1rpx solid #E8D6AE;
+  color: #8A6D33;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3rpx 8rpx rgba(169, 131, 56, 0.12);
+}
+
+.step-name {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #6E7A64;
+  letter-spacing: 1rpx;
+}
+
+/* 环节之间的连接线 */
+.step-link {
+  position: absolute;
+  top: 23rpx;
+  left: 62%;
+  width: 76%;
+  height: 1rpx;
+  background: linear-gradient(90deg, #E8D6AE 0%, rgba(232, 214, 174, 0.25) 100%);
+}
+
 /* 文字介绍 */
 .intro-list {
-  padding-top: 10rpx;
+  padding-top: 8rpx;
 }
 
 .intro-item {
@@ -398,25 +954,25 @@
   border-bottom: none;
 }
 
-.intro-label {
-  display: block;
+.intro-head {
+  display: flex;
+  align-items: baseline;
   margin-bottom: 12rpx;
+}
+
+.intro-no {
+  margin-right: 12rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 20rpx;
+  color: #C8A45C;
+  letter-spacing: 1rpx;
+}
+
+.intro-label {
   font-size: 26rpx;
   font-weight: 600;
   color: #2F6B44;
   letter-spacing: 1rpx;
-}
-
-/* 标签前金色短横线 */
-.intro-label::before {
-  content: "";
-  display: inline-block;
-  width: 24rpx;
-  height: 2rpx;
-  margin-right: 12rpx;
-  border-radius: 2rpx;
-  background-color: #C8A45C;
-  vertical-align: middle;
 }
 
 .intro-text {
@@ -428,87 +984,7 @@
 }
 
 /* =========================================================
-   4. 溯源流程（纵向时间线）
-   ========================================================= */
-.flow-card {
-  padding: 36rpx 34rpx;
-}
-
-.flow-item {
-  display: flex;
-}
-
-/* 左侧序号 + 竖向虚线 */
-.flow-node {
-  width: 48rpx;
-  flex-shrink: 0;
-  padding-top: 2rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.flow-dot {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 50%;
-  background-color: #F7F2E4;
-  border: 1rpx solid #E5D6B2;
-  color: #8A6D33;
-  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 23rpx;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flow-line {
-  flex: 1;
-  width: 0;
-  margin: 10rpx 0;
-  border-left: 1rpx dashed #DCD3BE;
-}
-
-/* 右侧文字说明 */
-.flow-content {
-  flex: 1;
-  padding: 0 0 34rpx 24rpx;
-}
-
-.flow-item:last-child .flow-content {
-  padding-bottom: 0;
-}
-
-.flow-title-row {
-  display: flex;
-  align-items: baseline;
-}
-
-.flow-name {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #22301F;
-  letter-spacing: 1rpx;
-}
-
-.flow-en {
-  margin-left: 14rpx;
-  font-size: 18rpx;
-  color: #C2B99F;
-  letter-spacing: 1rpx;
-}
-
-.flow-desc {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 23rpx;
-  line-height: 1.65;
-  color: #8A9378;
-}
-
-/* =========================================================
-   5. 底部备注
+   4. 底部备注
    ========================================================= */
 .footer {
   display: flex;
@@ -529,3 +1005,35 @@
   color: #A9A691;
   letter-spacing: 3rpx;
 }
+
+/* =========================================================
+   窄屏适配（iPhone SE 等 320px 宽机型）
+   说明：缩小标题与右侧猕猴桃视觉，避免文案与果体重叠
+   ========================================================= */
+@media (max-width: 360px) {
+  .hero-slogan {
+    max-width: 300rpx;
+  }
+
+  .slogan-main {
+    font-size: 34rpx;
+  }
+
+  .kiwi-visual {
+    right: -46rpx;
+  }
+
+  .kiwi {
+    top: 70rpx;
+    left: 70rpx;
+    width: 200rpx;
+    height: 200rpx;
+  }
+
+  .kiwi-shadow {
+    left: 96rpx;
+    width: 150rpx;
+  }
+}
+
+

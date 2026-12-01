@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品管理 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130f)}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <h1>商品管理</h1>
+      <p class="page-sub">上架猕猴桃商品，小程序商城会同步展示</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn btn-primary" th:href="@{/products/new}">＋ 上架商品</a>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <!-- 商品卡片列表：封面 + 名称 + 售价 + 简介 -->
+  <div class="product-grid" th:if="${!products.isEmpty()}">
+    <article class="product-card" th:each="p : ${products}">
+      <div class="product-cover" th:classappend="${p.coverImage == null or p.coverImage.isEmpty()} ? 'no-cover' : ''">
+        <img th:if="${p.coverImage != null and !p.coverImage.isEmpty()}"
+             th:src="${p.coverImage.startsWith('http://') or p.coverImage.startsWith('https://')} ? ${p.coverImage} : @{'/image/' + ${p.coverImage}}"
+             th:alt="${p.name}">
+        <span class="cover-seal" th:if="${p.coverImage == null or p.coverImage.isEmpty()}">猕</span>
+      </div>
+
+      <div class="product-body">
+        <h3 th:text="${p.name}">徐香猕猴桃</h3>
+
+        <p class="product-price">
+          <span class="price-symbol">¥</span>
+          <span class="price-num" th:text="${p.priceText}">59</span>
+          <span class="price-unit" th:if="${p.unit != null and !p.unit.isEmpty()}"
+                th:text="'/' + ${p.unit}">/箱</span>
+        </p>
+
+        <p class="product-summary" th:if="${p.summary != null and !p.summary.isEmpty()}"
+           th:text="${p.summary}">果肉翠绿、细嫩多汁。</p>
+
+        <p class="product-trace" th:if="${p.traceKey != null and !p.traceKey.isEmpty()}">
+          <span>关联溯源</span>
+          <span class="key" th:text="${p.traceKey}">WBKC-XXXX</span>
+        </p>
+
+        <div class="product-foot">
+          <form class="inline-form" method="post"
+                th:action="@{/products/{id}/delete(id=${p.id})}"
+                onsubmit="return confirm('确定删除该商品吗？删除后不可恢复。');">
+            <button type="submit" class="link link-danger">删除</button>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" th:if="${products.isEmpty()}">
+    还没有商品，点击右上角「上架商品」添加第一款产品。
+  </div>
+</main>
+
+</body>
+</html>

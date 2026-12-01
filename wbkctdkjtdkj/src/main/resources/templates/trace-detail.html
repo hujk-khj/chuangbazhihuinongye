@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${record.productName} + ' · 溯源详情'">溯源详情</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261129)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
 </head>
 <body>
 
@@ -15,31 +15,37 @@
     <div>
       <h1 th:text="${record.productName}">猕猴桃</h1>
       <p class="meta">
-        <span>溯源码：<code class="key" th:text="${record.traceKey}">WBKC-XXXXXXXXXXXX</code></span>
-        <span>录入人：<span th:text="${record.createdBy}">admin</span></span>
-        <span>创建时间：<span th:text="${record.createdAtText}">2026-01-01 10:00</span></span>
+        <span th:if="${record.codeGenerated}">溯源码：<code class="key" th:text="${record.codeValue}">WBKC-XXXXXXXXXXXX</code></span>
+        <span class="status-pill st-pending" th:unless="${record.codeGenerated}">尚未生成溯源码</span>
+        <span class="status-pill" th:classappend="' st-' + ${record.auditStatusClass}"
+              th:text="${record.auditStatusText}">已通过</span>
       </p>
     </div>
     <div class="head-actions">
       <a class="btn btn-ghost" th:href="@{/traces}">返回列表</a>
-      <a class="btn btn-primary" th:href="@{/traces/new}">+ 新增溯源</a>
+      <a class="btn btn-primary" th:if="${session.loginUser.canCreateTrace}"
+         th:href="@{/traces/new}">+ 新增溯源</a>
     </div>
   </header>
 
   <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
 
+  <div class="alert alert-error" th:if="${record.auditStatusClass == 'rejected' and !#strings.isEmpty(record.auditRemark)}"
+       th:text="'驳回原因：' + ${record.auditRemark}">驳回原因</div>
+
   <div class="detail-grid">
     <!-- 溯源环节 -->
     <section class="card">
       <div class="card-head">
-        <h2>溯源环节</h2>
+        <h2>全流程溯源</h2>
+        <span class="count">田间管护 · 经营环节</span>
       </div>
 
       <ul class="timeline">
         <li>
           <span class="tl-index">01</span>
           <div>
-            <h3>种植</h3>
+            <h3>种植 <span class="stage-owner">农户</span></h3>
             <p th:text="${#strings.isEmpty(record.planting) ? '暂无记录' : record.planting}">暂无记录</p>
             <div class="stage-imgs" th:if="${images['planting'] != null and !#lists.isEmpty(images['planting'])}">
               <img class="stage-img" th:each="name : ${images['planting']}"
@@ -50,7 +56,7 @@
         <li>
           <span class="tl-index">02</span>
           <div>
-            <h3>施肥</h3>
+            <h3>施肥 <span class="stage-owner">农户</span></h3>
             <p th:text="${#strings.isEmpty(record.fertilizing) ? '暂无记录' : record.fertilizing}">暂无记录</p>
             <div class="stage-imgs" th:if="${images['fertilizing'] != null and !#lists.isEmpty(images['fertilizing'])}">
               <img class="stage-img" th:each="name : ${images['fertilizing']}"
@@ -61,7 +67,18 @@
         <li>
           <span class="tl-index">03</span>
           <div>
-            <h3>采摘</h3>
+            <h3>管护 <span class="stage-owner">农户</span></h3>
+            <p th:text="${#strings.isEmpty(record.care) ? '暂无记录' : record.care}">暂无记录</p>
+            <div class="stage-imgs" th:if="${images['care'] != null and !#lists.isEmpty(images['care'])}">
+              <img class="stage-img" th:each="name : ${images['care']}"
+                   th:src="@{'/image/' + ${name}}" alt="管护照片" th:title="${name}">
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="tl-index">04</span>
+          <div>
+            <h3>采摘 <span class="stage-owner">农户</span></h3>
             <p th:text="${#strings.isEmpty(record.harvesting) ? '暂无记录' : record.harvesting}">暂无记录</p>
             <div class="stage-imgs" th:if="${images['harvesting'] != null and !#lists.isEmpty(images['harvesting'])}">
               <img class="stage-img" th:each="name : ${images['harvesting']}"
@@ -70,9 +87,9 @@
           </div>
         </li>
         <li>
-          <span class="tl-index">04</span>
+          <span class="tl-index">05</span>
           <div>
-            <h3>包装</h3>
+            <h3>包装 <span class="stage-owner">经营商</span></h3>
             <p th:text="${#strings.isEmpty(record.packaging) ? '暂无记录' : record.packaging}">暂无记录</p>
             <div class="stage-imgs" th:if="${images['packaging'] != null and !#lists.isEmpty(images['packaging'])}">
               <img class="stage-img" th:each="name : ${images['packaging']}"
@@ -81,28 +98,112 @@
           </div>
         </li>
         <li>
-          <span class="tl-index">05</span>
+          <span class="tl-index">06</span>
           <div>
-            <h3>销售</h3>
+            <h3>质检报告 <span class="stage-owner">经营商</span></h3>
+            <p th:text="${#strings.isEmpty(record.qualityReport) ? '暂无记录' : record.qualityReport}">暂无记录</p>
+            <div class="stage-imgs" th:if="${images['quality'] != null and !#lists.isEmpty(images['quality'])}">
+              <img class="stage-img" th:each="name : ${images['quality']}"
+                   th:src="@{'/image/' + ${name}}" alt="质检报告照片" th:title="${name}">
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="tl-index">07</span>
+          <div>
+            <h3>田仓发货 <span class="stage-owner">经营商</span></h3>
             <p th:text="${#strings.isEmpty(record.sales) ? '暂无记录' : record.sales}">暂无记录</p>
             <div class="stage-imgs" th:if="${images['sales'] != null and !#lists.isEmpty(images['sales'])}">
               <img class="stage-img" th:each="name : ${images['sales']}"
-                   th:src="@{'/image/' + ${name}}" alt="销售照片" th:title="${name}">
+                   th:src="@{'/image/' + ${name}}" alt="发货照片" th:title="${name}">
             </div>
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- 溯源码二维码 -->
-    <aside class="card qr-card">
-      <h2>溯源码二维码</h2>
-      <img th:src="@{/traces/{key}/qrcode(key=${record.traceKey})}"
-           th:alt="${record.productName} + ' 溯源码二维码'">
-      <code class="key key-lg" th:text="${record.traceKey}">WBKC-XXXXXXXXXXXX</code>
-      <p class="qr-tip">二维码内容即为上方唯一溯源码，可用小程序扫码查看。</p>
-      <a class="btn btn-ghost btn-block"
-         th:href="@{/traces/{key}/qrcode(key=${record.traceKey}, download=true)}">下载二维码</a>
+    <aside class="side-col">
+      <!-- 分工操作：农户填田间，经营商填经营环节，最高管理员两者皆可 -->
+      <section class="card"
+               th:if="${session.loginUser.canEditField or session.loginUser.canEditOperations
+                       or session.loginUser.canAudit}">
+        <div class="card-head">
+          <h2>环节操作</h2>
+          <span class="count" th:text="${session.loginUser.role.displayName}">农户</span>
+        </div>
+
+        <div class="action-list">
+          <a class="action-item" th:if="${session.loginUser.canEditField}"
+             th:href="@{/traces/{key}/field(key=${record.traceKey})}">
+            <span class="action-icon">田</span>
+            <span class="action-text">
+              <strong>田间管护</strong>
+              <small>种植、施肥、管护、采摘</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+          <a class="action-item" th:if="${session.loginUser.canEditOperations}"
+             th:href="@{/traces/{key}/operations(key=${record.traceKey})}">
+            <span class="action-icon">营</span>
+            <span class="action-text">
+              <strong>经营环节</strong>
+              <small>包装、质检报告、田仓发货</small>
+            </span>
+            <span class="action-arrow">›</span>
+          </a>
+        </div>
+
+        <!-- 生成溯源码：销售端在田间信息齐备后生成 -->
+        <div class="audit-box" th:if="${session.loginUser.canGenerateCode and !record.codeGenerated}">
+          <div class="audit-head">
+            <strong>生成溯源码</strong>
+          </div>
+          <p class="qr-tip"
+             th:text="${record.fieldComplete ? '田间信息已齐备，可生成溯源码用于贴标销售。' : '需农户先填完种植、施肥、采摘信息，才能生成溯源码。'}">
+            需农户先填完田间信息。
+          </p>
+          <form method="post" th:action="@{/traces/{key}/generate-code(key=${record.traceKey})}">
+            <button class="btn btn-primary btn-block" type="submit"
+                    th:disabled="${!record.fieldComplete}">生成溯源码</button>
+          </form>
+        </div>
+
+        <!-- 审核表单：仅最高管理员 -->
+        <div class="audit-box" th:if="${session.loginUser.canAudit}">
+          <div class="audit-head">
+            <strong>审核</strong>
+            <span class="status-pill" th:classappend="' st-' + ${record.auditStatusClass}"
+                  th:text="${record.auditStatusText}">待审核</span>
+          </div>
+          <form method="post" th:action="@{/traces/{key}/audit(key=${record.traceKey})}">
+            <textarea name="remark" rows="2" maxlength="200"
+                      placeholder="审核意见（驳回时请填写原因）"
+                      th:text="${record.auditRemark}"></textarea>
+            <div class="audit-btns">
+              <button class="btn btn-primary" type="submit" name="decision" value="approve">审核通过</button>
+              <button class="btn btn-ghost" type="submit" name="decision" value="reject">驳回</button>
+            </div>
+          </form>
+          <p class="audit-meta" th:if="${record.auditedBy != null and !#strings.isEmpty(record.auditedBy)}"
+             th:text="'上次审核：' + ${record.auditedBy} + ' · ' + ${record.auditedAtText}">上次审核</p>
+        </div>
+      </section>
+
+      <!-- 溯源码二维码：仅生成溯源码后展示 -->
+      <section class="card qr-card" th:if="${record.codeGenerated}">
+        <h2>溯源码二维码</h2>
+        <img th:src="@{/traces/{key}/qrcode(key=${record.traceKey})}"
+             th:alt="${record.productName} + ' 溯源码二维码'">
+        <code class="key key-lg" th:text="${record.codeValue}">WBKC-XXXXXXXXXXXX</code>
+        <p class="qr-tip">二维码内容即为上方溯源码，可下载打印后贴在产品包装上。</p>
+        <a class="btn btn-ghost btn-block"
+           th:href="@{/traces/{key}/qrcode(key=${record.traceKey}, download=true)}">下载二维码</a>
+      </section>
+
+      <section class="card qr-card" th:unless="${record.codeGenerated}">
+        <h2>溯源码二维码</h2>
+        <p class="qr-tip">溯源码尚未生成。农户填写完种植、施肥、采摘信息后，由销售端生成溯源码，届时可下载二维码贴标使用。</p>
+      </section>
     </aside>
   </div>
 </main>

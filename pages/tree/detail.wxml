@@ -1,0 +1,187 @@
+<!-- =========================================================
+     页面：果树档案（pages/tree/detail.wxml）
+     结构：果树头图 + 阶段进度 → 六个照料动作 → 成长时间线 → 记录弹层
+     ========================================================= -->
+<view class="page">
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-tree"></view>
+    <view class="loading-line w50"></view>
+    <view class="loading-line w30"></view>
+  </view>
+
+  <block wx:else>
+
+    <!-- ========== 果树头图 ========== -->
+    <view class="hero">
+      <view class="hero-ring ring-lg"></view>
+      <view class="hero-ring ring-sm"></view>
+      <view class="hero-glow"></view>
+
+      <view class="hero-top">
+        <text class="hero-key">{{tree.treeKey}}</text>
+        <text class="hero-stage">{{tree.stage}}</text>
+      </view>
+
+      <view class="detail-tree">
+        <view class="art-halo"></view>
+        <view class="art-soil"></view>
+        <image class="detail-stage-img" src="/images/kiwi-stage-{{tree.stageImage}}.png" mode="aspectFit"></image>
+      </view>
+
+      <text class="hero-name">{{tree.name}}</text>
+      <text class="hero-meta">{{tree.variety}} · {{tree.plotNo}} · {{tree.adoptDateText}}领养</text>
+
+      <view class="hero-chips">
+        <view class="chip">
+          <text class="chip-num">{{tree.days}}</text>
+          <text class="chip-label">天陪伴</text>
+        </view>
+        <view class="chip-line"></view>
+        <view class="chip">
+          <text class="chip-num">{{tree.logCount}}</text>
+          <text class="chip-label">次照料</text>
+        </view>
+      </view>
+
+      <!-- 成长阶段进度 -->
+      <view class="stage-track">
+        <view class="stage-step {{tree.stageIndex >= 0 ? 'done' : ''}}">
+          <view class="stage-dot"></view>
+          <text class="stage-text">幼苗</text>
+        </view>
+        <view class="stage-step {{tree.stageIndex >= 1 ? 'done' : ''}}">
+          <view class="stage-dot"></view>
+          <text class="stage-text">生长</text>
+        </view>
+        <view class="stage-step {{tree.stageIndex >= 2 ? 'done' : ''}}">
+          <view class="stage-dot"></view>
+          <text class="stage-text">开花</text>
+        </view>
+        <view class="stage-step {{tree.stageIndex >= 3 ? 'done' : ''}}">
+          <view class="stage-dot"></view>
+          <text class="stage-text">挂果</text>
+        </view>
+        <view class="stage-step {{tree.stageIndex >= 4 ? 'done' : ''}}">
+          <view class="stage-dot"></view>
+          <text class="stage-text">成熟</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="body">
+
+      <!-- ========== 照料动作 ========== -->
+      <view class="section-head">
+        <view class="section-left">
+          <text class="section-title">照料它</text>
+          <text class="section-sub">每一次行动，都会写进成长档案</text>
+        </view>
+      </view>
+
+      <view class="action-card">
+        <view wx:for="{{actions}}"
+              wx:key="key"
+              class="action-item"
+              hover-class="action-item-hover"
+              data-action="{{item.key}}"
+              bindtap="openLog">
+          <view class="action-icon theme-{{item.theme}}">{{item.glyph}}</view>
+          <text class="action-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <!-- ========== 成长记录 ========== -->
+      <view class="section-head logs-head">
+        <view class="section-left">
+          <text class="section-title">成长记录</text>
+          <text class="section-sub">共 {{tree.logCount}} 条，按时间倒序</text>
+        </view>
+      </view>
+
+      <view wx:if="{{logs.length}}" class="timeline">
+        <view wx:for="{{logs}}" wx:key="id" wx:for-index="logIndex" class="log-item">
+          <view class="log-rail">
+            <view class="log-badge theme-{{item.actionTheme}}">{{item.glyph}}</view>
+            <view class="log-line"></view>
+          </view>
+
+          <view class="log-card">
+            <view class="log-top">
+              <text class="log-action">{{item.actionName}}</text>
+              <text class="log-time">{{item.dayText}} · {{item.timeText}}</text>
+            </view>
+            <text class="log-content">{{item.content}}</text>
+
+            <view wx:if="{{item.images.length}}" class="log-images">
+              <image wx:for="{{item.images}}"
+                     wx:for-item="img"
+                     wx:for-index="imgIndex"
+                     wx:key="*this"
+                     class="log-image"
+                     src="{{img}}"
+                     mode="aspectFill"
+                     data-log="{{logIndex}}"
+                     data-img="{{imgIndex}}"
+                     bindtap="previewLogImage"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="logs-empty">
+        <view class="logs-empty-art">
+          <view class="le-stem"></view>
+          <view class="le-leaf l1"></view>
+          <view class="le-leaf l2"></view>
+        </view>
+        <text class="logs-empty-title">还没有成长记录</text>
+        <text class="logs-empty-desc">点上面的浇水、施肥，让这棵树的第一条记录诞生吧</text>
+      </view>
+
+    </view>
+
+  </block>
+
+  <!-- ========== 记录弹层 ========== -->
+  <view class="sheet-mask" wx:if="{{showLog}}" bindtap="closeLog"></view>
+  <view class="sheet" wx:if="{{showLog}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view class="sheet-title-wrap">
+        <view class="sheet-title-row">
+          <view class="sheet-action-icon theme-{{currentAction.theme}}">{{currentAction.glyph}}</view>
+          <text class="sheet-title">记录一次{{currentAction.name}}</text>
+        </view>
+        <text class="sheet-sub">记录会保存到 {{tree.name}} 的成长档案</text>
+      </view>
+      <view class="sheet-close" bindtap="closeLog">×</view>
+    </view>
+
+    <textarea class="note-input"
+              value="{{note}}"
+              maxlength="200"
+              placeholder="写下这次{{currentAction.name}}的细节（选填）"
+              placeholder-class="note-placeholder"
+              bindinput="onNoteInput"></textarea>
+
+    <view class="image-grid">
+      <view wx:for="{{images}}" wx:key="*this" class="image-tile">
+        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewLocalImage"></image>
+        <view class="image-remove" data-index="{{index}}" catchtap="removeImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 3}}" class="image-add" bindtap="chooseImages">
+        <text class="image-add-plus">+</text>
+        <text class="image-add-text">添加照片</text>
+      </view>
+    </view>
+
+    <view class="sheet-tip">最多 3 张照片，图片会一起存入这条记录</view>
+
+    <view class="sheet-btn {{submitting ? 'is-loading' : ''}}" bindtap="submitLog">
+      <text>{{submitting ? '正在保存…' : '保存这次记录'}}</text>
+    </view>
+  </view>
+
+</view>

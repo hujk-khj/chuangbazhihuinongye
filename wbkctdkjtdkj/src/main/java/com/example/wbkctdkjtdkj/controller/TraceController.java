@@ -1,6 +1,7 @@
 package com.example.wbkctdkjtdkj.controller;
 
 import com.example.wbkctdkjtdkj.dto.TraceForm;
+import com.example.wbkctdkjtdkj.dto.TraceSectionForm;
 import com.example.wbkctdkjtdkj.entity.TraceRecord;
 import com.example.wbkctdkjtdkj.entity.User;
 import com.example.wbkctdkjtdkj.service.FileStorageService;
@@ -73,6 +74,7 @@ public class TraceController {
         try {
             images.put("planting", storeAll(form.getPlantingImages()));
             images.put("fertilizing", storeAll(form.getFertilizingImages()));
+            images.put("care", storeAll(form.getCareImages()));
             images.put("harvesting", storeAll(form.getHarvestingImages()));
             images.put("packaging", storeAll(form.getPackagingImages()));
             images.put("sales", storeAll(form.getSalesImages()));
@@ -85,7 +87,7 @@ public class TraceController {
         User loginUser = (User) session.getAttribute("loginUser");
         TraceRecord record = traceService.create(form, loginUser.getUsername(), images);
         redirectAttributes.addFlashAttribute("success",
-                "溯源信息创建成功，已生成唯一溯源码：" + record.getTraceKey());
+                "溯源信息创建成功，待销售端填完经营环节后生成溯源码");
         return "redirect:/traces/" + record.getTraceKey();
     }
 
@@ -96,6 +98,127 @@ public class TraceController {
         model.addAttribute("record", record);
         model.addAttribute("images", traceService.imagesOf(record));
         return "trace-detail";
+    }
+
+    /** 田间环节（农户）：种植、施肥、管护、采摘补录页 */
+    @GetMapping("/{key}/field")
+    public String fieldForm(@PathVariable String key, Model model) {
+        TraceRecord record = requireRecord(key);
+        TraceSectionForm form = new TraceSectionForm();
+        form.setPlanting(record.getPlanting());
+        form.setFertilizing(record.getFertilizing());
+        form.setCare(record.getCare());
+        form.setHarvesting(record.getHarvesting());
+        return renderSection("field", record, form, model);
+    }
+
+    /** 保存田间四环节记录 */
+    @PostMapping("/{key}/field")
+    public String saveField(@PathVariable String key,
+                            @Valid @ModelAttribute("sectionForm") TraceSectionForm form,
+                            BindingResult bindingResult,
+                            Model model,
+                            RedirectAttributes redirectAttributes) {
+        TraceRecord record = requireRecord(key);
+        if (bindingResult.hasErrors()) {
+            return renderSection("field", record, form, model);
+        }
+        Map<String, List<String>> images = new LinkedHashMap<>();
+        try {
+            images.put("planting", storeAll(form.getPlantingImages()));
+            images.put("fertilizing", storeAll(form.getFertilizingImages()));
+            images.put("care", storeAll(form.getCareImages()));
+            images.put("harvesting", storeAll(form.getHarvestingImages()));
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("uploadError", e.getMessage());
+            return renderSection("field", record, form, model);
+        }
+        traceService.updateFieldSection(key, form.getPlanting(), form.getFertilizing(),
+                form.getCare(), form.getHarvesting(), images);
+        redirectAttributes.addFlashAttribute("success", "田间管护记录已提交，等待审核");
+        return "redirect:/traces/" + key;
+    }
+
+    /** 经营环节（经营商）：包装、质检报告、田仓发货 */
+    @GetMapping("/{key}/operations")
+    public String operationsForm(@PathVariable String key, Model model) {
+        TraceRecord record = requireRecord(key);
+        TraceSectionForm form = new TraceSectionForm();
+        form.setPackaging(record.getPackaging());
+        form.setQualityReport(record.getQualityReport());
+        form.setSales(record.getSales());
+        return renderSection("operations", record, form, model);
+    }
+
+    /** 保存包装、质检报告与田仓发货信息 */
+    @PostMapping("/{key}/operations")
+    public String saveOperations(@PathVariable String key,
+                                 @Valid @ModelAttribute("sectionForm") TraceSectionForm form,
+                                 BindingResult bindingResult,
+                                 Model model,
+                                 RedirectAttributes redirectAttributes) {
+        TraceRecord record = requireRecord(key);
+        if (bindingResult.hasErrors()) {
+            return renderSection("operations", record, form, model);
+        }
+        Map<String, List<String>> images = new LinkedHashMap<>();
+        try {
+            images.put("packaging", storeAll(form.getPackagingImages()));
+            images.put("quality", storeAll(form.getQualityImages()));
+            images.put("sales", storeAll(form.getSalesImages()));
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("uploadError", e.getMessage());
+            return renderSection("operations", record, form, model);
+        }
+        traceService.updateOperationsSection(key, form.getPackaging(),
+                form.getQualityReport(), form.getSales(), images);
+        redirectAttributes.addFlashAttribute("success", "经营环节信息已提交，等待审核");
+        return "redirect:/traces/" + key;
+    }
+
+    /** 销售端生成对外溯源码，用于贴标销售 */
+    @PostMapping("/{key}/generate-code")
+    public String generateCode(@PathVariable String key,
+                               HttpSession session,
+                               RedirectAttributes redirectAttributes) {
+        User loginUser = (User) session.getAttribute("loginUser");
+        try {
+            TraceRecord record = traceService.generateCode(key,
+                    loginUser == null ? "unknown" : loginUser.getUsername());
+            redirectAttributes.addFlashAttribute("success",
+                    "溯源码已生成：" + record.getCodeValue());
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/traces/" + key;
+    }
+
+    /** 审核溯源档案：通过或驳回 */
+    @PostMapping("/{key}/audit")
+    public String audit(@PathVariable String key,
+                        @RequestParam String decision,
+                        @RequestParam(required = false) String remark,
+                        HttpSession session,
+                        RedirectAttributes redirectAttributes) {
+        User loginUser = (User) session.getAttribute("loginUser");
+        boolean approved = "approve".equals(decision);
+        traceService.audit(key, approved, remark, loginUser == null ? "unknown" : loginUser.getUsername());
+        redirectAttributes.addFlashAttribute("success", approved ? "审核已通过" : "已驳回该溯源记录");
+        return "redirect:/traces/" + key;
+    }
+
+    /** 渲染环节补录页，统一注入当前记录与已有图片 */
+    private String renderSection(String section, TraceRecord record, TraceSectionForm form, Model model) {
+        model.addAttribute("section", section);
+        model.addAttribute("record", record);
+        model.addAttribute("sectionForm", form);
+        model.addAttribute("images", traceService.imagesOf(record));
+        return "trace-section";
+    }
+
+    private TraceRecord requireRecord(String key) {
+        return traceService.findByKey(key)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "溯源码不存在"));
     }
 
     /** 删除溯源记录，同时清理 image 目录下该记录的图片 */
@@ -131,12 +254,16 @@ public class TraceController {
     @GetMapping(value = "/{key}/qrcode", produces = MediaType.IMAGE_PNG_VALUE)
     public ResponseEntity<byte[]> qrcode(@PathVariable String key,
                                          @RequestParam(defaultValue = "false") boolean download) {
-        traceService.findByKey(key)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "溯源码不存在"));
+        TraceRecord record = traceService.findByKey(key)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "溯源记录不存在"));
+        String code = record.getCodeValue();
+        if (code == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "尚未生成溯源码");
+        }
 
         byte[] png;
         try {
-            png = QrCodeUtil.generatePng(key, 360);
+            png = QrCodeUtil.generatePng(code, 360);
         } catch (Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "二维码生成失败");
         }
@@ -145,7 +272,7 @@ public class TraceController {
         headers.setContentType(MediaType.IMAGE_PNG);
         if (download) {
             headers.setContentDisposition(ContentDisposition.attachment()
-                    .filename(key + ".png")
+                    .filename(code + ".png")
                     .build());
         }
         return new ResponseEntity<>(png, headers, HttpStatus.OK);

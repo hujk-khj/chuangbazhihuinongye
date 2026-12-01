@@ -2,5 +2,7 @@
   "navigationBarTitleText": "猕语智农",
   "navigationBarBackgroundColor": "#1B4530",
   "navigationBarTextStyle": "white",
-  "usingComponents": {}
+  "usingComponents": {
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  }
 }

@@ -1,10 +1,26 @@
 /* =========================================================
    全局样式
    项目：猕语智农 · 猕猴桃产品溯源小程序
-   说明：统一页面底色、字体与盒模型，页面内样式见 pages/index/index.wxss
+   说明：统一页面底色、字体、设计变量与公共动效，页面内样式见各页面 wxss
    ========================================================= */
 
 page {
+  /* ---------- 设计变量：页面内可直接引用 ---------- */
+  --green-950: #0E2A1C;
+  --green-900: #1B4530;
+  --green-800: #24573A;
+  --green-700: #2F6B44;
+  --green-600: #3E7D50;
+  --gold-deep: #A98338;
+  --gold: #C9A45C;
+  --gold-soft: #F0E3C2;
+  --cream: #FFFDF8;
+  --bg: #F6F3EA;
+  --line: #E8E2D2;
+  --text: #22301F;
+  --muted: #7C8573;
+  --danger: #C05B4D;
+
   /* 页面底色：暖米白，简洁有质感 */
   background-color: #F6F3EA;
   /* 中文字体优先使用系统苹方 / 思源黑体，保证各机型显示一致 */
@@ -19,4 +35,67 @@ view,
 text,
 image {
   box-sizing: border-box;
+}
+
+/* =========================================================
+   公共动效
+   说明：页面元素加对应 class 即可获得入场 / 悬浮动画
+   ========================================================= */
+
+/* 自下而上淡入 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 轻微放大淡入 */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 上下漂浮 */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14rpx);
+  }
+}
+
+/* 金色光带扫过 */
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.pop-in {
+  animation: popIn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.float-y {
+  animation: floatY 6s ease-in-out infinite;
 }

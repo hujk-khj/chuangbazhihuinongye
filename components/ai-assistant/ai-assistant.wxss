@@ -1,0 +1,1054 @@
+/* =========================================================
+   AI 智能助手样式
+   配色与小程序整体一致：深林绿 #1B4530 / 香槟金 #C8A45C / 暖米白
+   ========================================================= */
+
+/* ---------- 悬浮小人 ---------- */
+.ai-dock {
+  position: fixed;
+  left: 24rpx;
+  bottom: calc(36rpx + env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ai-bubble {
+  position: relative;
+  margin-bottom: 10rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background-color: #FFFDF8;
+  border: 1rpx solid #EADFC4;
+  box-shadow: 0 8rpx 24rpx rgba(27, 69, 48, 0.16);
+  animation: bubbleFloat 3.2s ease-in-out infinite;
+}
+
+.ai-bubble-text {
+  font-size: 20rpx;
+  color: #8A6D33;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+}
+
+.ai-bubble-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -8rpx;
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: -7rpx;
+  background-color: #FFFDF8;
+  border-right: 1rpx solid #EADFC4;
+  border-bottom: 1rpx solid #EADFC4;
+  transform: rotate(45deg);
+}
+
+/* 小人整体：2D 手绘三视图，缓慢上下浮动 */
+.ai-mascot {
+  position: relative;
+  width: 110rpx;
+  height: 240rpx;
+  animation: mascotBob 3s ease-in-out infinite;
+}
+
+.ai-mascot-hover {
+  transform: scale(0.94);
+}
+
+/* 身后暖金光晕 */
+.mascot-halo {
+  position: absolute;
+  left: 50%;
+  top: 40rpx;
+  width: 150rpx;
+  height: 150rpx;
+  margin-left: -75rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 164, 92, 0.3) 0%, rgba(200, 164, 92, 0) 68%);
+}
+
+/* 2D 三视图：正面 / 侧面 / 背面，切换时淡入淡出 */
+.mascot-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 10rpx;
+  left: 0;
+}
+
+.mascot-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.mascot-frame.is-active {
+  opacity: 1;
+}
+
+/* 草帽 */
+.mascot-hat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 128rpx;
+  height: 58rpx;
+}
+
+.hat-crown {
+  position: absolute;
+  top: 2rpx;
+  left: 27rpx;
+  width: 74rpx;
+  height: 44rpx;
+  border-radius: 50% 50% 36% 36% / 66% 66% 34% 34%;
+  background:
+    repeating-linear-gradient(46deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.18) 1rpx, rgba(255, 255, 255, 0) 1rpx, rgba(255, 255, 255, 0) 1rpx, rgba(255, 255, 255, 0) 6rpx),
+    repeating-linear-gradient(-44deg, rgba(160, 120, 55, 0.14) 0%, rgba(160, 120, 55, 0.14) 1rpx, rgba(160, 120, 55, 0) 1rpx, rgba(160, 120, 55, 0) 1rpx, rgba(160, 120, 55, 0) 6rpx),
+    linear-gradient(150deg, #F9E6B4 0%, #DFBB72 58%, #B8934B 100%);
+  box-shadow:
+    inset 0 6rpx 8rpx rgba(255, 255, 255, 0.38),
+    inset -8rpx -4rpx 10rpx rgba(140, 100, 40, 0.2);
+  z-index: 4;
+}
+
+.hat-band {
+  position: absolute;
+  top: 28rpx;
+  left: 27rpx;
+  width: 74rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: linear-gradient(180deg, #C49E55 0%, #A9823C 100%);
+  border-top: 1rpx dashed rgba(255, 246, 220, 0.4);
+  z-index: 5;
+}
+
+/* 帽檐边的小叶芽 */
+.hat-leaf {
+  position: absolute;
+  top: 26rpx;
+  right: 25rpx;
+  width: 16rpx;
+  height: 9rpx;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #B7D99A 0%, #5F9E66 100%);
+  transform: rotate(-26deg);
+  transform-origin: right bottom;
+  animation: leafSway 4.2s ease-in-out infinite;
+  z-index: 6;
+}
+
+.hat-leaf::after {
+  content: "";
+  position: absolute;
+  right: 5rpx;
+  top: -6rpx;
+  width: 12rpx;
+  height: 7rpx;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #CDE7A2 0%, #6FA663 100%);
+  transform: rotate(38deg);
+}
+
+.hat-brim {
+  position: absolute;
+  top: 36rpx;
+  left: 4rpx;
+  width: 120rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.12) 2rpx, rgba(255, 255, 255, 0) 2rpx, rgba(255, 255, 255, 0) 2rpx, rgba(255, 255, 255, 0) 8rpx),
+    linear-gradient(180deg, #F3D98F 0%, #CDA759 55%, #B8934B 100%);
+  box-shadow: 0 4rpx 8rpx rgba(120, 90, 36, 0.24);
+  z-index: 6;
+}
+
+/* 耳朵 */
+.mascot-ear {
+  position: absolute;
+  top: 58rpx;
+  width: 18rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #FFEBD2 0%, #F3CCA2 100%);
+  box-shadow: inset -3rpx -3rpx 5rpx rgba(190, 130, 70, 0.18);
+  z-index: 2;
+}
+
+.mascot-ear.left {
+  left: 4rpx;
+}
+
+.mascot-ear.right {
+  right: 4rpx;
+}
+
+/* 脸 */
+.mascot-head {
+  position: absolute;
+  top: 28rpx;
+  left: 19rpx;
+  width: 90rpx;
+  height: 82rpx;
+  border-radius: 46% 46% 50% 50% / 42% 42% 58% 58%;
+  background:
+    radial-gradient(circle at 70% 24%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 50% 34%, #FFF3E2 0%, #FBE0BE 56%, #E9C094 100%);
+  box-shadow:
+    inset -7rpx -9rpx 16rpx rgba(176, 123, 63, 0.16),
+    inset 6rpx 5rpx 12rpx rgba(255, 255, 255, 0.5);
+  z-index: 3;
+}
+
+.hair-fringe {
+  position: absolute;
+  top: 0;
+  left: 8rpx;
+  width: 74rpx;
+  height: 24rpx;
+  border-radius: 50% 50% 42% 42% / 80% 80% 20% 20%;
+  background: linear-gradient(160deg, #5C4630 0%, #3E2E1E 100%);
+  z-index: 1;
+}
+
+.hair-side {
+  position: absolute;
+  top: 14rpx;
+  width: 9rpx;
+  height: 22rpx;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  background: linear-gradient(160deg, #5C4630 0%, #3E2E1E 100%);
+  z-index: 1;
+}
+
+.hair-side.left {
+  left: -2rpx;
+  transform: rotate(-8deg);
+}
+
+.hair-side.right {
+  right: -2rpx;
+  transform: rotate(8deg);
+}
+
+/* 帽檐压在额头上的阴影，增加体积感 */
+.hat-shadow {
+  position: absolute;
+  top: 20rpx;
+  left: 4rpx;
+  right: 4rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(138, 94, 48, 0.22) 0%, rgba(138, 94, 48, 0) 100%);
+  z-index: 2;
+}
+
+.mascot-brow {
+  position: absolute;
+  top: 27rpx;
+  width: 10rpx;
+  height: 3rpx;
+  border-radius: 2rpx;
+  background-color: rgba(92, 70, 48, 0.85);
+  z-index: 2;
+}
+
+.mascot-brow.left {
+  left: 21rpx;
+  transform: rotate(-7deg);
+}
+
+.mascot-brow.right {
+  right: 21rpx;
+  transform: rotate(7deg);
+}
+
+.mascot-nose {
+  position: absolute;
+  top: 44rpx;
+  left: 50%;
+  width: 7rpx;
+  height: 5rpx;
+  margin-left: -3rpx;
+  border-radius: 50%;
+  background-color: rgba(198, 142, 84, 0.45);
+  box-shadow:
+    0 2rpx 3rpx rgba(190, 130, 70, 0.18),
+    0 -1rpx 1rpx rgba(255, 255, 255, 0.6);
+}
+
+.mascot-eye {
+  position: absolute;
+  top: 34rpx;
+  width: 11rpx;
+  height: 15rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #6B4E33 0%, #4A3826 52%, #2E2013 100%);
+  box-shadow:
+    inset 0 -3rpx 4rpx rgba(255, 255, 255, 0.12),
+    0 1rpx 2rpx rgba(90, 60, 30, 0.14);
+  animation: blink 4.6s infinite;
+  z-index: 2;
+}
+
+.mascot-eye.left {
+  left: 20rpx;
+}
+
+.mascot-eye.right {
+  right: 20rpx;
+}
+
+.eye-dot {
+  position: absolute;
+  top: 3rpx;
+  left: 3rpx;
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.mascot-cheek {
+  position: absolute;
+  top: 54rpx;
+  width: 14rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background-color: rgba(232, 138, 112, 0.26);
+  box-shadow: 0 0 8rpx rgba(232, 138, 112, 0.2);
+}
+
+.mascot-cheek.left {
+  left: 8rpx;
+}
+
+.mascot-cheek.right {
+  right: 8rpx;
+}
+
+.mascot-mouth {
+  position: absolute;
+  left: 50%;
+  top: 57rpx;
+  width: 18rpx;
+  height: 11rpx;
+  margin-left: -9rpx;
+  border-bottom: 3rpx solid #AB7443;
+  border-radius: 0 0 18rpx 18rpx;
+}
+
+/* 脖子上小方巾 */
+.mascot-scarf {
+  position: absolute;
+  top: 104rpx;
+  left: 50%;
+  width: 34rpx;
+  height: 20rpx;
+  margin-left: -17rpx;
+  border-radius: 4rpx 4rpx 60% 60%;
+  background: linear-gradient(160deg, #E2B75C 0%, #BE8C33 100%);
+  box-shadow:
+    0 2rpx 4rpx rgba(120, 90, 36, 0.18),
+    inset -4rpx -2rpx 6rpx rgba(120, 80, 24, 0.16);
+  z-index: 4;
+}
+
+.mascot-scarf::after {
+  content: "";
+  position: absolute;
+  top: 9rpx;
+  left: 50%;
+  width: 9rpx;
+  height: 9rpx;
+  margin-left: -4rpx;
+  border-radius: 50%;
+  background-color: #AF7C28;
+}
+
+/* 身体 */
+.mascot-body {
+  position: absolute;
+  left: 20rpx;
+  bottom: 18rpx;
+  width: 88rpx;
+  height: 60rpx;
+  z-index: 2;
+}
+
+.body-shirt {
+  position: absolute;
+  top: 0;
+  left: 14rpx;
+  width: 60rpx;
+  height: 42rpx;
+  border-radius: 26rpx 26rpx 12rpx 12rpx;
+  background: linear-gradient(160deg, #FBF2DE 0%, #E9D6B3 62%, #DCC49A 100%);
+  box-shadow:
+    inset -5rpx -3rpx 8rpx rgba(176, 143, 91, 0.18),
+    inset 4rpx 3rpx 6rpx rgba(255, 255, 255, 0.5);
+  z-index: 1;
+}
+
+.overall {
+  position: absolute;
+  left: 4rpx;
+  bottom: 0;
+  width: 80rpx;
+  height: 48rpx;
+  border-radius: 16rpx 16rpx 22rpx 22rpx;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.06) 2rpx, rgba(255, 255, 255, 0) 2rpx, rgba(255, 255, 255, 0) 2rpx, rgba(255, 255, 255, 0) 9rpx),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(155deg, #4C8A5C 0%, #2F6B44 55%, #143A26 100%);
+  box-shadow:
+    inset 0 4rpx 6rpx rgba(255, 255, 255, 0.16),
+    inset -6rpx -4rpx 10rpx rgba(8, 30, 18, 0.28);
+  z-index: 2;
+}
+
+.overall::after {
+  content: "";
+  position: absolute;
+  left: 8rpx;
+  right: 8rpx;
+  bottom: 27rpx;
+  border-top: 1rpx dashed rgba(255, 255, 255, 0.22);
+}
+
+.strap {
+  position: absolute;
+  top: -4rpx;
+  width: 10rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #3E7D50 0%, #245235 100%);
+  z-index: 3;
+}
+
+.strap.left {
+  left: 24rpx;
+}
+
+.strap.right {
+  right: 24rpx;
+}
+
+.strap-buckle {
+  position: absolute;
+  left: 50%;
+  bottom: 5rpx;
+  width: 8rpx;
+  height: 6rpx;
+  margin-left: -4rpx;
+  border-radius: 2rpx;
+  background-color: #D9B36A;
+  box-shadow: inset 0 0 0 1rpx rgba(120, 90, 36, 0.4);
+}
+
+.overall-pocket {
+  position: absolute;
+  left: 50%;
+  bottom: 10rpx;
+  width: 28rpx;
+  height: 16rpx;
+  margin-left: -14rpx;
+  border-radius: 5rpx;
+  background-color: #35724A;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  z-index: 3;
+}
+
+/* 手臂 */
+.mascot-arm {
+  position: absolute;
+  top: 12rpx;
+  width: 16rpx;
+  height: 34rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(160deg, #FFEBD2 0%, #F3CCA2 100%);
+  box-shadow: inset -3rpx -2rpx 5rpx rgba(190, 130, 70, 0.2);
+  z-index: 1;
+  transform-origin: top center;
+}
+
+.mascot-arm.left {
+  left: -2rpx;
+  transform: rotate(16deg);
+}
+
+.mascot-arm.right {
+  right: -2rpx;
+  transform: rotate(-16deg);
+}
+
+/* 衬衫短袖 */
+.arm-sleeve {
+  position: absolute;
+  top: 0;
+  left: -1rpx;
+  width: 18rpx;
+  height: 16rpx;
+  border-radius: 9rpx 9rpx 4rpx 4rpx;
+  background: linear-gradient(180deg, #FBF2DE 0%, #E7D3AE 100%);
+  box-shadow: 0 1rpx 0 rgba(176, 143, 91, 0.28);
+  z-index: 1;
+}
+
+/* 手里的猕猴桃 */
+.mascot-kiwi {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 48rpx;
+  height: 58rpx;
+  margin-left: -24rpx;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 2rpx, rgba(255, 255, 255, 0) 3rpx),
+    radial-gradient(circle at 64% 32%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.16) 2rpx, rgba(255, 255, 255, 0) 3rpx),
+    radial-gradient(circle at 40% 64%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.14) 2rpx, rgba(255, 255, 255, 0) 3rpx),
+    radial-gradient(circle at 70% 74%, rgba(60, 35, 15, 0.18) 0%, rgba(60, 35, 15, 0.18) 2rpx, rgba(60, 35, 15, 0) 3rpx),
+    radial-gradient(circle at 34% 26%, #DBB483 0%, #B88955 46%, #8A5F35 100%);
+  box-shadow: inset -4rpx -6rpx 10rpx rgba(60, 35, 15, 0.32), 0 4rpx 8rpx rgba(27, 69, 48, 0.16);
+  z-index: 4;
+}
+
+/* 猕猴桃顶上的小叶子 */
+.kiwi-leaf {
+  position: absolute;
+  top: -8rpx;
+  right: 3rpx;
+  width: 22rpx;
+  height: 12rpx;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #B7D99A 0%, #4F8A3F 100%);
+  transform: rotate(-26deg);
+  box-shadow: 0 2rpx 4rpx rgba(27, 69, 48, 0.2);
+  z-index: 2;
+}
+
+.mascot-kiwi::after {
+  content: "";
+  position: absolute;
+  top: 10rpx;
+  left: 12rpx;
+  width: 12rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.26);
+  transform: rotate(18deg);
+}
+
+.mascot-hand {
+  position: absolute;
+  bottom: 14rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #FFEBD2 0%, #F3CCA2 100%);
+  z-index: 5;
+}
+
+.mascot-hand.left {
+  left: 7rpx;
+}
+
+.mascot-hand.right {
+  right: 7rpx;
+}
+
+/* 小靴子 */
+.mascot-boot {
+  position: absolute;
+  bottom: 2rpx;
+  width: 28rpx;
+  height: 18rpx;
+  border-radius: 9rpx 9rpx 4rpx 4rpx;
+  background: linear-gradient(180deg, #6B4830 0%, #4A2F1E 100%);
+  box-shadow: inset 0 3rpx 4rpx rgba(255, 255, 255, 0.14);
+  z-index: 1;
+}
+
+.boot-sole {
+  position: absolute;
+  left: 0;
+  bottom: -2rpx;
+  width: 28rpx;
+  height: 6rpx;
+  border-radius: 3rpx 3rpx 6rpx 6rpx;
+  background-color: #2E1B0F;
+}
+
+.mascot-boot::after {
+  content: "";
+  position: absolute;
+  top: 5rpx;
+  left: 8rpx;
+  width: 12rpx;
+  height: 2rpx;
+  border-radius: 2rpx;
+  background-color: rgba(246, 239, 221, 0.34);
+}
+
+.mascot-boot.left {
+  left: 22rpx;
+}
+
+.mascot-boot.right {
+  right: 22rpx;
+}
+
+/* 落地投影 */
+.mascot-shadow {
+  position: absolute;
+  left: 12rpx;
+  bottom: 0;
+  width: 86rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(27, 69, 48, 0.26) 0%, rgba(27, 69, 48, 0) 72%);
+}
+
+/* ---------- 弹层 ---------- */
+.ai-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 990;
+  background-color: rgba(16, 32, 22, 0.45);
+  animation: maskIn 0.2s ease;
+}
+
+.ai-panel {
+  position: fixed;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 1000;
+  border-radius: 32rpx;
+  background-color: #FFFDF8;
+  box-shadow: 0 24rpx 60rpx rgba(16, 40, 26, 0.28);
+  animation: panelUp 0.26s ease;
+  overflow: hidden;
+}
+
+.ai-panel-head {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 28rpx;
+  background: linear-gradient(135deg, #1B4530 0%, #2F6B44 100%);
+}
+
+.ai-head-mascot {
+  position: relative;
+  width: 62rpx;
+  height: 62rpx;
+  flex-shrink: 0;
+}
+
+.ai-head-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+  background-color: rgba(246, 239, 221, 0.1);
+}
+
+.mini-hat {
+  position: absolute;
+  top: 0;
+  left: 8rpx;
+  width: 46rpx;
+  height: 18rpx;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(160deg, #F3D98F, #C8A45C);
+}
+
+.mini-hat::after {
+  content: "";
+  position: absolute;
+  left: -7rpx;
+  bottom: -3rpx;
+  width: 60rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #B8934B;
+}
+
+.mini-face {
+  position: absolute;
+  top: 18rpx;
+  left: 11rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 32%, #FFF2DF 0%, #F5D2A8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-eye {
+  width: 5rpx;
+  height: 7rpx;
+  margin: 0 5rpx;
+  border-radius: 50%;
+  background-color: #3E2E1E;
+  animation: blink 4.6s infinite;
+}
+
+.ai-head-text {
+  flex: 1;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #F6EFDD;
+  letter-spacing: 2rpx;
+}
+
+.ai-sub {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: rgba(246, 239, 221, 0.62);
+}
+
+.ai-close {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: rgba(246, 239, 221, 0.85);
+  font-size: 40rpx;
+}
+
+.ai-body {
+  max-height: 62vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+/* 初始状态 */
+.ai-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx 0 20rpx;
+}
+
+.ai-empty-art {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 18rpx;
+}
+
+.ai-empty-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1rpx dashed #E3D3AC;
+  animation: haloSpin 12s linear infinite;
+}
+
+.ai-empty-kiwi {
+  position: absolute;
+  top: 22rpx;
+  left: 22rpx;
+  width: 106rpx;
+  height: 106rpx;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 22rpx, transparent 22rpx, transparent 24rpx),
+    radial-gradient(circle at 36% 30%, #CDE7A2 0%, #9CCB6F 36%, #6AA84F 68%, #45803D 100%);
+  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.18);
+}
+
+.ai-empty-kiwi::after {
+  content: "";
+  position: absolute;
+  top: -6rpx;
+  right: 8rpx;
+  width: 36rpx;
+  height: 18rpx;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #A7D06E 0%, #4F8A3F 100%);
+  transform: rotate(-22deg);
+  box-shadow: 0 2rpx 4rpx rgba(27, 69, 48, 0.18);
+}
+
+.ai-empty-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.ai-empty-desc {
+  margin-top: 12rpx;
+  padding: 0 20rpx;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: #8A927E;
+  text-align: center;
+}
+
+/* 加载中 */
+.ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 0 22rpx;
+}
+
+.ai-dots {
+  display: flex;
+  align-items: center;
+}
+
+.ai-dots .dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin: 0 7rpx;
+  border-radius: 50%;
+  background-color: #C8A45C;
+  animation: dotJump 1s ease-in-out infinite;
+}
+
+.ai-dots .dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ai-dots .dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.ai-loading-text {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #8A927E;
+}
+
+/* 错误提示 */
+.ai-error {
+  margin-bottom: 18rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 14rpx;
+  background-color: #FCF1EE;
+  border: 1rpx solid #F3D9D0;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #B4553F;
+}
+
+/* 结果 */
+.ai-result {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-result-badge {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  border-radius: 18rpx;
+  color: #FFFFFF;
+}
+
+.ai-result-badge.is-ripe {
+  background: linear-gradient(135deg, #3E7D50 0%, #1B4530 100%);
+}
+
+.ai-result-badge.is-unripe {
+  background: linear-gradient(135deg, #C9A24E 0%, #9A7A33 100%);
+}
+
+.ai-result-badge.is-over {
+  background: linear-gradient(135deg, #B4653F 0%, #8A4526 100%);
+}
+
+.ai-result-badge.is-unknown {
+  background: linear-gradient(135deg, #8C9486 0%, #626B5E 100%);
+}
+
+.ai-ripeness {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.ai-score {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.ai-preview {
+  width: 100%;
+  height: 300rpx;
+  margin-top: 18rpx;
+  border-radius: 18rpx;
+  background-color: #F1EDE2;
+}
+
+.ai-row {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 14rpx;
+  background-color: #FBF7EC;
+  border: 1rpx solid #EFE6D2;
+}
+
+.ai-row-label {
+  margin-bottom: 8rpx;
+  font-size: 20rpx;
+  color: #A8863F;
+  letter-spacing: 2rpx;
+}
+
+.ai-row-text {
+  font-size: 24rpx;
+  line-height: 1.75;
+  color: #4C5748;
+}
+
+.ai-disclaimer {
+  margin-top: 16rpx;
+  font-size: 19rpx;
+  color: #A9A691;
+  text-align: center;
+}
+
+/* 按钮 */
+.ai-actions {
+  display: flex;
+  margin-top: 26rpx;
+}
+
+.ai-actions.single {
+  display: block;
+}
+
+.ai-btn {
+  flex: 1;
+  height: 86rpx;
+  line-height: 86rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.ai-btn.primary {
+  color: #F6EFDD;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.24);
+}
+
+.ai-btn.ghost {
+  margin-right: 18rpx;
+  color: #2F6B44;
+  background-color: #FFFDF8;
+  border: 1rpx solid #CBDCC9;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes mascotBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8rpx);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5rpx);
+  }
+}
+
+@keyframes blink {
+  0%, 45%, 50%, 100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes leafSway {
+  0%, 100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(-17deg);
+  }
+}
+
+@keyframes panelUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maskIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dotJump {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-8rpx);
+    opacity: 1;
+  }
+}
+
+@keyframes haloSpin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
