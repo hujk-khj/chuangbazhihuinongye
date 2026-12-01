@@ -11,6 +11,7 @@ Page({
     trees: [],
     loading: true,
     error: '',
+    heroStage: 3,
     totalLogs: 0,
     totalDays: 0,
     // 领养弹层
@@ -47,7 +48,11 @@ Page({
           const trees = res.data.data || []
           const totalLogs = trees.reduce((sum, item) => sum + (item.logCount || 0), 0)
           const totalDays = trees.reduce((sum, item) => sum + (item.days || 0), 0)
-          this.setData({ trees, totalLogs, totalDays })
+          // 头图取最成熟的一棵果树的阶段图；没有果树时用默认阶段图，保证头图始终有画面
+          const heroStage = trees.length
+            ? trees.reduce((max, item) => Math.max(max, item.stageImage || 1), 1)
+            : 3
+          this.setData({ trees, totalLogs, totalDays, heroStage })
         } else {
           this.setData({ error: (res.data && res.data.message) || '果园加载失败，请稍后重试' })
         }
@@ -61,6 +66,13 @@ Page({
   retryLoad() {
     if (this.data.user) {
       this.loadTrees()
+    }
+  },
+
+  /** 头图加载失败时回退到默认阶段图，保证始终有画面 */
+  onHeroImgError() {
+    if (this.data.heroStage !== 3) {
+      this.setData({ heroStage: 3 })
     }
   },
 

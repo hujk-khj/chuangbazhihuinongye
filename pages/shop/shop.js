@@ -3,7 +3,7 @@
  * 功能：从后端商品接口拉取已上架商品，展示为商品列表；
  *       点击商品进入详情页查看完整信息。
  */
-const { BASE_URL } = require('../../utils/config')
+const { BASE_URL, resolveImageUrl } = require('../../utils/config')
 
 Page({
   data: {
@@ -32,9 +32,13 @@ Page({
       success: (res) => {
         // 接口约定：code === 0 为成功
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
+          // 统一处理封面地址：后端若存了 127.0.0.1 的绝对地址，自动换成当前环境可访问的地址
+          const list = (res.data.data || []).map((item) => Object.assign({}, item, {
+            coverImage: resolveImageUrl(item.coverImage)
+          }))
           this.setData({
             loading: false,
-            products: res.data.data || []
+            products: list
           })
         } else {
           const message = (res.data && res.data.message) || '商品加载失败，请稍后重试'
@@ -62,9 +66,14 @@ Page({
     })
   },
 
-  /** 封面图加载失败时输出原因，便于排查 */
+  /** 封面图加载失败：输出原因，并回退为印章占位，避免出现空白块 */
   onImageError(e) {
     console.error('商品封面加载失败：', e.detail)
+    const id = e.currentTarget.dataset.id
+    const index = this.data.products.findIndex((item) => String(item.id) === String(id))
+    if (index > -1) {
+      this.setData({ ['products[' + index + '].coverImage']: '' })
+    }
   },
 
   /**

@@ -33,8 +33,34 @@ function detectBaseUrl() {
 
 const BASE_URL = detectBaseUrl()
 
+/**
+ * 把后端返回的图片地址转换成当前环境可访问的地址
+ *
+ * 背景：后台可能把图片存成 http://127.0.0.1:8080/image/xxx.jpg 这样的绝对地址，
+ * 在开发者工具里能显示，但真机上 127.0.0.1 指向手机自己，图片就会变成空白。
+ *
+ * 规则：
+ * 1. 127.0.0.1 / localhost 开头的地址，统一替换成当前环境的 BASE_URL；
+ * 2. 以 / 开头的相对地址，补全为 BASE_URL + 路径；
+ * 3. 其他 http(s) 外链原样返回。
+ */
+function resolveImageUrl(url) {
+  if (!url) return ''
+  const value = String(url).trim()
+  if (!value) return ''
+
+  if (/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(value)) {
+    return value.replace(/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/i, BASE_URL)
+  }
+  if (value.charAt(0) === '/') {
+    return BASE_URL + value
+  }
+  return value
+}
+
 module.exports = {
   BASE_URL,
   DEV_BASE_URL,
-  LAN_BASE_URL
+  LAN_BASE_URL,
+  resolveImageUrl
 }

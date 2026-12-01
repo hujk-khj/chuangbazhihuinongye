@@ -95,6 +95,7 @@
                  src="{{item.coverImage}}"
                  mode="aspectFill"
                  lazy-load="{{false}}"
+                 data-id="{{item.id}}"
                  binderror="onImageError"></image>
           <view class="cover-seal" wx:else>
             <text class="seal-char">猕</text>

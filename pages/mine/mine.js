@@ -2,7 +2,7 @@
  * 页面：我的（pages/mine/mine.js）
  * 功能：账号信息、浏览记录、我的收藏
  */
-const { BASE_URL } = require('../../utils/config')
+const { BASE_URL, resolveImageUrl } = require('../../utils/config')
 const { getAppUser, clearAppUser } = require('../../utils/auth')
 
 Page({
@@ -47,7 +47,11 @@ Page({
       timeout: 10000,
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          this.setData({ browseList: res.data.data || [] })
+          // 封面地址统一转换为当前环境可访问的地址
+          const list = (res.data.data || []).map((item) => Object.assign({}, item, {
+            coverImage: resolveImageUrl(item.coverImage)
+          }))
+          this.setData({ browseList: list })
         } else {
           this.setData({ error: (res.data && res.data.message) || '记录加载失败，请稍后重试' })
         }
@@ -66,7 +70,11 @@ Page({
       timeout: 10000,
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          this.setData({ favoriteList: res.data.data || [] })
+          // 封面地址统一转换为当前环境可访问的地址
+          const list = (res.data.data || []).map((item) => Object.assign({}, item, {
+            coverImage: resolveImageUrl(item.coverImage)
+          }))
+          this.setData({ favoriteList: list })
         } else {
           this.setData({ error: (res.data && res.data.message) || '收藏加载失败，请稍后重试' })
         }

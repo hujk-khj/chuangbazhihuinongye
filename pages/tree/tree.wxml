@@ -10,40 +10,21 @@
     <view class="hero-ring ring-sm"></view>
     <view class="hero-glow"></view>
 
-    <!-- 右侧装饰：纯 CSS 小树 -->
-    <view class="hero-tree">
-      <view class="ht-halo"></view>
-      <view class="ht-soil"></view>
-      <view class="ht-branch b1"></view>
-      <view class="ht-branch b2"></view>
-      <view class="ht-trunk"></view>
-      <view class="ht-crown c1"></view>
-      <view class="ht-crown c2"></view>
-      <view class="ht-crown c3"></view>
-      <view class="ht-crown c4"></view>
-      <view class="ht-crown c5"></view>
-      <view class="ht-leaf l1"></view>
-      <view class="ht-leaf l2"></view>
-      <view class="ht-leaf l3"></view>
-      <view class="ht-leaf l4"></view>
-      <view class="ht-leaf l5"></view>
-      <view class="ht-leaf l6"></view>
-      <view class="ht-leaf l7"></view>
-      <view class="ht-leaf l8"></view>
-      <view class="ht-leaf l9"></view>
-      <view class="ht-fruit f1"></view>
-      <view class="ht-fruit f2"></view>
-      <view class="ht-fruit f3"></view>
-      <view class="ht-fruit f4"></view>
-      <view class="ht-grass g1"></view>
-      <view class="ht-grass g2"></view>
-      <view class="ht-grass g3"></view>
-    </view>
+    <view class="hero-top">
+      <view class="hero-content">
+        <text class="hero-eyebrow">MY ORCHARD</text>
+        <text class="hero-title">我的果园</text>
+        <text class="hero-sub">认养一棵猕猴桃树，陪它从抽芽走到结果</text>
+      </view>
 
-    <view class="hero-content">
-      <text class="hero-eyebrow">MY ORCHARD</text>
-      <text class="hero-title">我的果园</text>
-      <text class="hero-sub">认养一棵猕猴桃树，陪它从抽芽走到结果</text>
+      <!-- 右侧果树：始终展示阶段图；有果树时取最成熟的一棵，没有时展示默认阶段图 -->
+      <view class="hero-tree">
+        <view class="ht-glow"></view>
+        <image class="ht-stage-img"
+               src="/images/kiwi-stage-{{heroStage}}.png"
+               mode="aspectFit"
+               binderror="onHeroImgError"></image>
+      </view>
     </view>
 
     <view class="hero-stats">

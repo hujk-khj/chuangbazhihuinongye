@@ -253,9 +253,11 @@
 .slogan-main {
   display: block;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 40rpx;
+  /* 9 个字 × (38 + 2) = 360rpx，稳落在 380rpx 内，避免“野”字单独换行 */
+  font-size: 38rpx;
   color: #F6EFDD;
-  letter-spacing: 4rpx;
+  letter-spacing: 2rpx;
+  white-space: nowrap;
 }
 
 .slogan-sub {
@@ -1016,7 +1018,9 @@
   }
 
   .slogan-main {
-    font-size: 34rpx;
+    /* 窄屏：9 个字 × (32 + 1) = 297rpx，仍保持一行不出现孤字 */
+    font-size: 32rpx;
+    letter-spacing: 1rpx;
   }
 
   .kiwi-visual {

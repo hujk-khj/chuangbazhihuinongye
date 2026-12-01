@@ -3,7 +3,7 @@
  * 功能：根据商品 id 请求后端接口，展示封面、名称、售价、简介等信息；
  *       若商品关联了溯源码，可跳转查看该批次的溯源档案。
  */
-const { BASE_URL } = require('../../utils/config')
+const { BASE_URL, resolveImageUrl } = require('../../utils/config')
 const { getUserId } = require('../../utils/auth')
 
 Page({
@@ -35,6 +35,10 @@ Page({
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
           const product = res.data.data || null
+          // 封面地址统一转换为当前环境可访问的地址（真机上 127.0.0.1 无法访问）
+          if (product) {
+            product.coverImage = resolveImageUrl(product.coverImage)
+          }
           this.setData({
             loading: false,
             product
@@ -127,9 +131,10 @@ Page({
     })
   },
 
-  /** 封面图加载失败时输出原因，便于排查 */
+  /** 封面图加载失败：输出原因，并回退为印章占位，避免出现空白块 */
   onImageError(e) {
     console.error('商品封面加载失败：', e.detail)
+    this.setData({ 'product.coverImage': '' })
   },
 
   /** 点击“立即购买”：确认下单后记录购买量，再引导联系基地客服发货 */
