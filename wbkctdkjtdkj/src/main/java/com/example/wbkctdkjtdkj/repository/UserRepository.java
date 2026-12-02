@@ -1,5 +1,6 @@
 package com.example.wbkctdkjtdkj.repository;
 
+import com.example.wbkctdkjtdkj.entity.Role;
 import com.example.wbkctdkjtdkj.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -16,6 +17,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByUsername(String username);
 
     List<User> findAllByOrderByIdAsc();
+
+    long countByRole(Role role);
 
     /** 旧库 role 列较短，先扩容再写入新的角色值 */
     @Modifying

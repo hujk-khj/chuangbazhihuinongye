@@ -2,9 +2,10 @@
      页面：溯源详情（pages/trace/trace.wxml）
      区域：
        1. 顶部溯源凭证区：产品名 + 溯源码 + 验真标识
-       2. 溯源环节时间线：种植 / 施肥 / 采摘 / 包装 / 销售
-       3. 操作按钮：再次扫码、返回首页
-       4. 底部备注
+       2. 档案信息卡：产品 / 溯源码 / 完整性
+       3. 溯源环节时间线：种植 / 施肥 / 管护 / 采摘 / 包装 / 质检 / 发货
+       4. 操作按钮：保存溯源码、再次扫码、返回首页
+       5. 底部备注
      ========================================================= -->
 
 <view class="page">
@@ -34,8 +35,13 @@
 
     <!-- 1. 顶部溯源凭证区 -->
     <view class="hero">
+      <!-- 果园大图底 + 深绿蒙层：让验真凭证更有仪式感 -->
+      <image class="hero-bg" src="/images/index-hero.jpg" mode="aspectFill"></image>
+      <view class="hero-scrim"></view>
+
       <view class="hero-ring ring-lg"></view>
       <view class="hero-ring ring-sm"></view>
+      <view class="hero-glow"></view>
 
       <!-- 右侧验真印章：旋转的描边印章，强化“可信”观感 -->
       <view class="verify-stamp">
@@ -49,12 +55,41 @@
           <text>溯源信息已验真</text>
         </view>
 
+        <text class="hero-eyebrow">TRACE ARCHIVE · 产品溯源档案</text>
         <text class="product-name">{{record.productName}}</text>
+        <view class="hero-rule"></view>
 
         <!-- 溯源码，点击复制 -->
         <view class="key-chip" hover-class="key-chip-hover" bindtap="onCopyKey">
           <text class="key-text">{{record.traceKey}}</text>
           <text class="key-copy">复制</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 1.5 记录信息卡：产品 / 溯源码 / 档案完整性 -->
+    <view class="section record-section">
+      <view class="card record-card">
+        <view class="card-head">
+          <text class="card-title">档案信息</text>
+          <text class="card-en">ARCHIVE</text>
+          <view class="card-line"></view>
+        </view>
+
+        <view class="record-row">
+          <text class="record-label">产品名称</text>
+          <text class="record-value">{{record.productName}}</text>
+        </view>
+        <view class="record-row">
+          <text class="record-label">溯源码</text>
+          <text class="record-value mono">{{record.traceKey}}</text>
+        </view>
+        <view class="record-row">
+          <text class="record-label">档案状态</text>
+          <view class="record-value record-status">
+            <text class="status-pill">已验真</text>
+            <text class="status-text">共 {{stages.length}} 个环节</text>
+          </view>
         </view>
       </view>
     </view>
@@ -65,6 +100,7 @@
         <text class="sec-title">全流程溯源</text>
         <text class="sec-en">TRACEABILITY</text>
         <view class="sec-line"></view>
+        <view class="sec-count">{{stages.length}} 环节</view>
       </view>
 
       <view class="card">
@@ -84,10 +120,13 @@
               <image wx:for="{{item.images}}"
                      wx:key="*this"
                      wx:for-item="img"
+                     wx:for-index="imgIndex"
+                     wx:if="{{img}}"
                      class="flow-img"
                      src="{{img}}"
                      mode="aspectFill"
-                     data-url="{{img}}"
+                     data-stage="{{index}}"
+                     data-img="{{imgIndex}}"
                      binderror="onImageError"
                      bindtap="onPreviewImage"></image>
             </view>
@@ -98,6 +137,18 @@
 
     <!-- 3. 操作按钮 -->
     <view class="section">
+      <!-- 保存溯源码：生成带溯源码的二维码并存入相册 -->
+      <view class="save-qr-btn" hover-class="save-qr-hover" bindtap="onSaveQr">
+        <view class="save-qr-icon">
+          <text class="save-qr-char">◈</text>
+        </view>
+        <view class="save-qr-body">
+          <text class="save-qr-title">保存溯源码</text>
+          <text class="save-qr-sub">生成专属溯源二维码，保存到相册</text>
+        </view>
+        <text class="save-qr-arrow">›</text>
+      </view>
+
       <view class="action-row">
         <view class="btn btn-primary flex-1" hover-class="btn-hover" bindtap="onScanAgain">继续扫码</view>
         <view class="btn btn-ghost flex-1" hover-class="btn-hover" bindtap="onBackHome">返回首页</view>

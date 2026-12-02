@@ -12,7 +12,17 @@ function getAppUser() {
 
 /** 保存登录用户 */
 function setAppUser(user) {
-  wx.setStorageSync(STORAGE_KEY, { id: user.id, username: user.username })
+  wx.setStorageSync(STORAGE_KEY, {
+    id: user.id,
+    username: user.username,
+    role: user.role === 'FARMER' ? 'FARMER' : 'USER'
+  })
+}
+
+/** 当前账号是否为农户 */
+function isFarmer() {
+  const user = getAppUser()
+  return !!(user && user.role === 'FARMER')
 }
 
 /** 退出登录 */
@@ -30,5 +40,6 @@ module.exports = {
   getAppUser,
   setAppUser,
   clearAppUser,
-  getUserId
+  getUserId,
+  isFarmer
 }

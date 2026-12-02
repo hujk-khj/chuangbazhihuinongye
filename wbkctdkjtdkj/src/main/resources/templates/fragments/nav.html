@@ -13,11 +13,15 @@
       </span>
     </a>
 
+    <span class="brand-divider" aria-hidden="true"></span>
+
     <div class="nav-links">
       <a th:href="@{/dashboard}"
          th:classappend="${active == 'dashboard'} ? 'is-active' : ''">工作台</a>
       <a th:href="@{/traces}"
          th:classappend="${active == 'traces'} ? 'is-active' : ''">溯源记录</a>
+      <a th:href="@{/pick-bookings}" th:if="${session.loginUser.canManageProducts}"
+         th:classappend="${active == 'pick-bookings'} ? 'is-active' : ''">预约采摘</a>
       <a th:href="@{/products}" th:if="${session.loginUser.canManageProducts}"
          th:classappend="${active == 'products'} ? 'is-active' : ''">商品管理</a>
       <a th:href="@{/analytics}" th:if="${session.loginUser.canViewAnalytics}"
@@ -27,6 +31,7 @@
     </div>
 
     <div class="topbar-user">
+      <span class="user-dot" aria-hidden="true"></span>
       <span class="role-badge" th:classappend="${session.loginUser.badgeClass}"
             th:text="${session.loginUser.role.displayName}">最高管理员</span>
       <span class="username" th:text="${session.loginUser.username}">admin</span>

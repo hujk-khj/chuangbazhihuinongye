@@ -11,7 +11,6 @@ Page({
     trees: [],
     loading: true,
     error: '',
-    heroStage: 3,
     totalLogs: 0,
     totalDays: 0,
     // 领养弹层
@@ -19,7 +18,26 @@ Page({
     adoptName: '',
     varieties: ['徐香', '翠香', '红阳', '海沃德'],
     varietyIndex: 0,
-    submitting: false
+    submitting: false,
+    // 猕猴桃科普卡片
+    sciTab: 'habit',
+    sciTabs: [
+      { key: 'habit', label: '生长习性' },
+      { key: 'planting', label: '种植知识' },
+      { key: 'study', label: '研学实践' }
+    ],
+    sciHabits: [
+      { title: '喜温喜湿', desc: '适宜年均温 12～18℃，生长期需充足水分与柔和光照，忌强风与积水。' },
+      { title: '藤本攀爬', desc: '枝蔓沿架面攀援生长，需要搭架引蔓，保持架面通风透光。' },
+      { title: '雌雄异株', desc: '雌株结果、雄株提供花粉，花期依靠风力与蜜蜂完成授粉。' },
+      { title: '需冷休眠', desc: '冬季需要一定低温积累，来年萌芽开花才整齐，果实品质更好。' }
+    ],
+    sciPlanting: [
+      { title: '建园搭架', desc: '选择排水良好的缓坡地，采用 T 形架或棚架引导枝蔓生长。' },
+      { title: '整形修剪', desc: '冬季更新主蔓、夏季摘心疏枝，平衡营养生长与结果。' },
+      { title: '水肥管理', desc: '萌芽期与果实膨大期重点补水，以有机肥为主、配合磷钾肥。' },
+      { title: '绿色防控', desc: '保持通风透光，及时清理病枝落叶，以预防为主减少用药。' }
+    ]
   },
 
   onShow() {
@@ -48,11 +66,7 @@ Page({
           const trees = res.data.data || []
           const totalLogs = trees.reduce((sum, item) => sum + (item.logCount || 0), 0)
           const totalDays = trees.reduce((sum, item) => sum + (item.days || 0), 0)
-          // 头图取最成熟的一棵果树的阶段图；没有果树时用默认阶段图，保证头图始终有画面
-          const heroStage = trees.length
-            ? trees.reduce((max, item) => Math.max(max, item.stageImage || 1), 1)
-            : 3
-          this.setData({ trees, totalLogs, totalDays, heroStage })
+          this.setData({ trees, totalLogs, totalDays })
         } else {
           this.setData({ error: (res.data && res.data.message) || '果园加载失败，请稍后重试' })
         }
@@ -69,13 +83,24 @@ Page({
     }
   },
 
-  /** 头图加载失败时回退到默认阶段图，保证始终有画面 */
-  onHeroImgError() {
-    if (this.data.heroStage !== 3) {
-      this.setData({ heroStage: 3 })
+  /** 切换科普卡片标签：生长习性 / 种植知识 / 研学实践 */
+  onSciTabTap(e) {
+    const key = e.currentTarget.dataset.key
+    if (key && key !== this.data.sciTab) {
+      this.setData({ sciTab: key })
     }
   },
 
+  /** 点击果树卡片进入详情 */
+  onTreeTap(e) {
+    const key = e.currentTarget.dataset.key
+    if (!key) {
+      return
+    }
+    wx.navigateTo({ url: '/pages/tree/detail?treeKey=' + key })
+  },
+
+  /** 打开领养弹层 */
   openAdopt() {
     this.setData({ showAdopt: true, adoptName: '', varietyIndex: 0 })
   },

@@ -46,10 +46,6 @@
       },
       {
         "type": "suffix",
-        "value": ".jpg"
-      },
-      {
-        "type": "suffix",
         "value": ".jpeg"
       },
       {

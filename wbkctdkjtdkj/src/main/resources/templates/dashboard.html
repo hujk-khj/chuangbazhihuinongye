@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>工作台 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130h)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261201b)}">
 </head>
 <body>
 
@@ -70,11 +70,11 @@
   </section>
 
   <!-- 主内容区 -->
-  <section class="home-grid">
+  <section class="home-grid" th:classappend="${loginUser.canViewAnalytics} ? ' home-grid-analytics' : ''">
     <div class="home-col">
       <!-- 管理角色：用户行为趋势 + 热销商品 -->
       <th:block th:if="${loginUser.canViewAnalytics}">
-        <div class="card home-panel">
+        <div class="card home-panel panel-chart">
           <div class="card-head">
             <h2>近 7 天用户行为</h2>
             <a class="link" th:href="@{/analytics}">数据分析 →</a>
@@ -102,7 +102,7 @@
           </div>
         </div>
 
-        <div class="card home-panel">
+        <div class="card home-panel panel-hot">
           <div class="card-head">
             <h2>商品热度 TOP3</h2>
             <a class="link" th:if="${loginUser.canManageProducts}" th:href="@{/products}">全部商品 →</a>
@@ -130,7 +130,7 @@
       </th:block>
 
       <!-- 农户 / 销售端：只显示自己需要处理的记录 -->
-      <div class="card home-panel" th:if="${!loginUser.superAdmin}">
+      <div class="card home-panel panel-todo" th:if="${!loginUser.superAdmin}">
         <div class="card-head">
           <h2>待我处理</h2>
           <a class="link" th:href="@{/traces}">全部记录 →</a>
@@ -156,7 +156,9 @@
 
     <div class="home-col">
       <!-- 审核角色：待审核队列 -->
-      <div class="card home-panel" th:if="${loginUser.canAudit}">
+      <!-- 有待审核记录时才显示，避免出现只有一句提示的空框 -->
+      <div class="card home-panel panel-pending"
+           th:if="${loginUser.canAudit and !#lists.isEmpty(pendingRecords)}">
         <div class="card-head">
           <h2>待审核</h2>
           <span class="count" th:text="${pendingCount} + ' 条'">0 条</span>
@@ -180,7 +182,7 @@
       </div>
 
       <!-- 快捷操作：按角色显示 -->
-      <div class="card home-panel">
+      <div class="card home-panel panel-actions">
         <div class="card-head">
           <h2>快捷操作</h2>
         </div>
@@ -253,7 +255,7 @@
         </div>
       </div>
 
-      <div class="card home-panel">
+      <div class="card home-panel panel-recent">
         <div class="card-head">
           <h2>最近溯源</h2>
           <a class="link" th:href="@{/traces}">查看全部 →</a>

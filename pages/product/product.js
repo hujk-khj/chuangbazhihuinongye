@@ -5,6 +5,7 @@
  */
 const { BASE_URL, resolveImageUrl } = require('../../utils/config')
 const { getUserId } = require('../../utils/auth')
+const { toDataUrl } = require('../../utils/image')
 
 Page({
   data: {
@@ -34,11 +35,12 @@ Page({
       timeout: 10000,
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          const product = res.data.data || null
-          // 封面地址统一转换为当前环境可访问的地址（真机上 127.0.0.1 无法访问）
-          if (product) {
-            product.coverImage = resolveImageUrl(product.coverImage)
-          }
+          // 封面先留空显示印章占位，随后转成 base64 再渲染（微信不允许 http 图片）
+          const raw = res.data.data || null
+          const product = raw ? Object.assign({}, raw, {
+            coverUrl: resolveImageUrl(raw.coverImage),
+            coverImage: ''
+          }) : null
           this.setData({
             loading: false,
             product
@@ -47,6 +49,7 @@ Page({
           if (product && product.id) {
             this.recordBrowse(product.id)
             this.loadFavoriteStatus(product.id)
+            this.fillCover()
           }
           return
         }
@@ -59,6 +62,17 @@ Page({
           loading: false,
           error: '网络请求失败，请检查后端服务是否启动'
         })
+      }
+    })
+  },
+
+  /** 把封面转成 base64 后填充 */
+  fillCover() {
+    const product = this.data.product
+    if (!product || !product.coverUrl) return
+    toDataUrl(product.coverUrl).then((dataUrl) => {
+      if (dataUrl) {
+        this.setData({ 'product.coverImage': dataUrl })
       }
     })
   },
@@ -124,10 +138,11 @@ Page({
   /** 点击封面放大查看 */
   onPreviewCover() {
     const product = this.data.product
-    if (!product || !product.coverImage) return
+    const url = product && (product.coverUrl || product.coverImage)
+    if (!url) return
     wx.previewImage({
-      current: product.coverImage,
-      urls: [product.coverImage]
+      current: url,
+      urls: [url]
     })
   },
 

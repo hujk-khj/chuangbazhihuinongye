@@ -1,0 +1,199 @@
+<!-- =========================================================
+     页面：预约采摘（pages/booking/booking.wxml）
+     结构：品牌头图 → 日期 → 时段 → 人数与果树 → 我的预约
+     ========================================================= -->
+<view class="page">
+
+  <!-- 顶部品牌区 -->
+  <view class="book-hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
+
+    <view class="hero-content">
+      <text class="hero-en">ORCHARD VISIT</text>
+      <text class="hero-title">预约采摘</text>
+      <view class="hero-rule"></view>
+      <text class="hero-sub">每天 10:00-20:00 开放，每 2 小时一个时段，全天限 {{selectedDay ? selectedDay.dailyLimit : 20}} 人</text>
+    </view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="stat-num">{{selectedDay ? selectedDay.totalLeft : '--'}}</text>
+        <text class="stat-label">全天余位</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="hero-stat">
+        <text class="stat-num">{{selectedDay ? selectedDay.dailyLimit : '--'}}</text>
+        <text class="stat-label">全天上限</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="hero-stat">
+        <text class="stat-num">{{bookings.length}}</text>
+        <text class="stat-label">我的预约</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- 加载失败 -->
+    <view class="card error-card" wx:if="{{error && !loading}}">
+      <text class="error-icon">!</text>
+      <text class="error-title">预约信息加载未成功</text>
+      <text class="error-desc">{{error}}</text>
+      <view class="small-btn" hover-class="btn-hover" bindtap="retryLoad">重新加载</view>
+    </view>
+
+    <!-- 日期 -->
+    <view class="card" wx:if="{{!error}}">
+      <view class="card-head">
+        <view class="head-left">
+          <view class="head-bar"></view>
+          <text class="head-title">选择入园日期</text>
+        </view>
+        <text class="head-note">未来 14 天</text>
+      </view>
+
+      <scroll-view class="date-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="date-track">
+          <view class="date-chip {{selectedDate == item.date ? 'active' : ''}} {{item.closed ? 'is-closed' : (item.full ? 'is-full' : '')}}"
+                wx:for="{{days}}"
+                wx:key="date"
+                data-date="{{item.date}}"
+                bindtap="onDateTap">
+            <text class="date-week">{{item.weekdayText}}</text>
+            <text class="date-day">{{item.dayText}}</text>
+            <text class="date-month">{{item.monthText}}</text>
+            <text class="date-left" wx:if="{{item.closed}}">闭园</text>
+            <text class="date-left" wx:elif="{{item.full}}">已满</text>
+            <text class="date-left" wx:else>余 {{item.totalLeft}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 时段 -->
+    <view class="card" wx:if="{{!error}}">
+      <view class="card-head">
+        <view class="head-left">
+          <view class="head-bar"></view>
+          <text class="head-title">选择入园时段</text>
+        </view>
+        <text class="head-note">每场 3 小时</text>
+      </view>
+
+      <view class="slot-grid">
+        <view class="slot-card {{selectedSlot == item.key ? 'active' : ''}} {{selectedDay && selectedDay.totalLeft <= 0 ? 'disabled' : ''}}"
+              wx:for="{{slots}}"
+              wx:key="key"
+              data-slot="{{item.key}}"
+              bindtap="onSlotTap">
+          <text class="slot-name">{{item.label}}</text>
+          <text class="slot-duration">2 小时</text>
+          <text class="slot-left">
+            {{selectedDay ? (selectedDay.totalLeft + ' 位可约') : '请先选日期'}}
+          </text>
+          <view class="slot-check" wx:if="{{selectedSlot == item.key}}">✓</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 人数与果树 -->
+    <view class="card" wx:if="{{!error}}">
+      <view class="card-head">
+        <view class="head-left">
+          <view class="head-bar"></view>
+          <text class="head-title">预约信息</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">
+          <text class="label-main">入园人数</text>
+          <text class="label-sub">当前时段最多 {{maxParty}} 人</text>
+        </view>
+        <view class="stepper">
+          <view class="step-btn {{partySize <= 1 ? 'disabled' : ''}}" bindtap="onMinus">−</view>
+          <text class="step-num">{{partySize}}</text>
+          <view class="step-btn {{partySize >= maxParty ? 'disabled' : ''}}" bindtap="onPlus">＋</view>
+        </view>
+      </view>
+
+      <view class="form-divider"></view>
+
+      <view class="form-row">
+        <view class="form-label">
+          <text class="label-main">预约果树</text>
+          <text class="label-sub">可选我的果园果树，也可由园区安排</text>
+        </view>
+        <picker mode="selector" range="{{treeOptions}}" value="{{treeIndex}}" bindchange="onTreeChange">
+          <view class="tree-picker">
+            <text class="picker-text">{{treeOptions[treeIndex]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="summary">
+        <view class="summary-row">
+          <text class="sum-label">入园日期</text>
+          <text class="sum-value">{{selectedDay ? selectedDay.dateText + ' ' + selectedDay.weekdayText : '未选择'}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="sum-label">入园时段</text>
+          <text class="sum-value">{{selectedSlotLabel}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="sum-label">预约人数</text>
+          <text class="sum-value">{{partySize}} 人</text>
+        </view>
+      </view>
+
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" hover-class="submit-hover" bindtap="submit">
+        {{submitting ? '提交中…' : '确认预约'}}
+      </view>
+      <text class="submit-tip">提交后可在下方“我的预约”查看；如行程有变请提前取消，把名额留给其他游客</text>
+    </view>
+
+    <!-- 我的预约 -->
+    <view class="section" wx:if="{{!error}}">
+      <view class="section-head">
+        <view class="head-left">
+          <view class="head-bar"></view>
+          <text class="head-title">我的预约</text>
+        </view>
+        <text class="head-note">{{bookings.length}} 条</text>
+      </view>
+
+      <view class="booking-list" wx:if="{{bookings.length > 0}}">
+        <view class="booking-item {{item.booked ? '' : 'is-cancelled'}}" wx:for="{{bookings}}" wx:key="id">
+          <view class="booking-date">
+            <text class="bd-day">{{item.dateText}}</text>
+            <text class="bd-week">{{item.weekdayText}} · {{item.slotText}}</text>
+          </view>
+          <view class="booking-info">
+            <text class="bi-time">{{item.timeText}} · {{item.durationText}}</text>
+            <text class="bi-meta">{{item.partySize}} 人 · {{item.treeText}}</text>
+          </view>
+          <view class="booking-side">
+            <text class="bk-status {{item.booked ? 'is-booked' : 'is-cancelled'}}">{{item.statusText}}</text>
+            <text class="cancel-link" wx:if="{{item.cancellable}}" data-id="{{item.id}}" catchtap="cancel">取消</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-card" wx:else>
+        <view class="empty-emblem">约</view>
+        <text class="empty-title">还没有预约</text>
+        <text class="empty-desc">选好日期与时段，来果园亲手摘一篮鲜果吧</text>
+      </view>
+    </view>
+
+    <view class="footer">
+      <view class="footer-line"></view>
+      <text class="footer-text">错峰入园 · 从容采摘</text>
+      <view class="footer-line"></view>
+    </view>
+  </view>
+</view>

@@ -4,7 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>用户管理 · 猕语智农溯源管理后台</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261202b)}">
+  <style>
+    .account-name { font-weight: 600; color: #1B4530; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: .8;
+    }
+    .status.is-pending { color: #8A6A2B; background: #FBF1D9; }
+    .status.is-approved { color: #1B6B45; background: #E7F2EA; }
+    .status.is-rejected { color: #8B3A3A; background: #F8E7E7; }
+    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-actions form { display: inline; margin: 0; }
+    .self-tag { color: #8A8577; font-size: 12px; }
+    .btn.btn-mini {
+      height: auto;
+      min-height: 0;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .btn.btn-danger { color: #8B3A3A; border-color: #E3C4C4; }
+    .btn.btn-danger:hover { background: #F8E7E7; }
+    .app-card { margin-top: 22px; }
+  </style>
 </head>
 <body>
 
@@ -13,8 +51,9 @@
 <main class="container">
   <header class="page-head">
     <div>
+      <span class="page-kicker">Users</span>
       <h1>用户管理</h1>
-      <p class="page-sub">最高管理员可为农户与经营商创建账号，各角色只能处理自己负责的环节</p>
+      <p class="page-sub">统一管理后台账号与小程序账号，可审核农户申请、删除离场账号</p>
     </div>
   </header>
 
@@ -22,10 +61,10 @@
   <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
 
   <div class="grid-2">
-    <!-- 账号列表 -->
+    <!-- 后台账号 -->
     <section class="card">
       <div class="card-head">
-        <h2>账号列表</h2>
+        <h2>后台账号</h2>
         <span class="count" th:text="${#lists.size(users)} + ' 个账号'">1 个账号</span>
       </div>
 
@@ -35,32 +74,37 @@
           <tr>
             <th>用户名</th>
             <th>角色</th>
-            <th>职责</th>
             <th>创建时间</th>
+            <th>操作</th>
           </tr>
           </thead>
           <tbody>
           <tr th:each="user : ${users}">
-            <td th:text="${user.username}">admin</td>
+            <td>
+              <span class="account-name" th:text="${user.username}">admin</span>
+            </td>
             <td>
               <span class="badge" th:classappend="' badge-' + ${user.role.cssName}"
                     th:text="${user.role.displayName}">最高管理员</span>
             </td>
-            <td class="duty-cell">
-              <span th:switch="${user.role.name()}">
-                <span th:case="'SUPER_ADMIN'">全部环节、审核与账号管理</span>
-                <span th:case="'FARMER'">种植、施肥、管护、采摘</span>
-                <span th:case="'OPERATOR'">包装、质检报告、田仓发货</span>
-              </span>
-            </td>
             <td th:text="${user.createdAtText}">2026-01-01 10:00</td>
+            <td>
+              <div class="row-actions">
+                <span class="self-tag" th:if="${user.id == session.loginUser.id}">当前登录</span>
+                <form th:if="${user.id != session.loginUser.id}"
+                      th:action="@{'/users/' + ${user.id} + '/delete'}" method="post"
+                      onsubmit="return confirm('删除后该账号将无法登录，且不可恢复。确定删除？');">
+                  <button class="btn btn-ghost btn-mini btn-danger" type="submit">删除</button>
+                </form>
+              </div>
+            </td>
           </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 新增用户 -->
+    <!-- 新增后台账号 -->
     <section class="card">
       <div class="card-head">
         <h2>新增账号</h2>
@@ -91,10 +135,63 @@
 
         <button class="btn btn-primary btn-block" type="submit">创建账号</button>
       </form>
-
-      <p class="form-tip">农户负责种植、施肥、管护、采摘；经营商负责包装、质检报告与田仓发货；最高管理员可进行全部操作并审核记录。</p>
     </section>
   </div>
+
+  <!-- 小程序账号 -->
+  <section class="card app-card">
+    <div class="card-head">
+      <h2>小程序账号</h2>
+      <span class="count"
+            th:text="${#lists.size(appUsers)} + ' 个账号 · ' + ${pendingCount} + ' 个待审核'">0 个账号</span>
+    </div>
+
+    <div class="table-wrap" th:if="${not #lists.isEmpty(appUsers)}">
+      <table>
+        <thead>
+        <tr>
+          <th>用户名</th>
+          <th>角色</th>
+          <th>审核状态</th>
+          <th>注册时间</th>
+          <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${appUsers}">
+          <td>
+            <span class="account-name" th:text="${user.username}">nonghu01</span>
+          </td>
+          <td th:text="${user.farmer ? '农户' : '普通用户'}">农户</td>
+          <td>
+            <span class="status"
+                  th:classappend="${user.pending} ? ' is-pending' : (${user.rejected} ? ' is-rejected' : ' is-approved')"
+                  th:text="${user.statusText}">待审核</span>
+          </td>
+          <td th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm')}">2026-12-02 10:00</td>
+          <td>
+            <div class="row-actions">
+              <form th:if="${user.pending}"
+                    th:action="@{'/users/app-users/' + ${user.id} + '/approve'}" method="post">
+                <button class="btn btn-primary btn-mini" type="submit">通过</button>
+              </form>
+              <form th:if="${user.pending}"
+                    th:action="@{'/users/app-users/' + ${user.id} + '/reject'}" method="post">
+                <button class="btn btn-ghost btn-mini" type="submit">拒绝</button>
+              </form>
+              <form th:action="@{'/users/app-users/' + ${user.id} + '/delete'}" method="post"
+                    onsubmit="return confirm('删除后该账号将无法登录，且不可恢复。确定删除？');">
+                <button class="btn btn-ghost btn-mini btn-danger" type="submit">删除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="form-tip" th:if="${#lists.isEmpty(appUsers)}">还没有小程序账号，农户在小程序注册后会出现在这里。</p>
+  </section>
 </main>
 
 </body>

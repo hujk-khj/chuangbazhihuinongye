@@ -1,21 +1,23 @@
 /* =========================================================
    页面：商品详情（pages/product/product.wxss）
-   设计：与首页一致 —— 深林绿 + 香槟金 + 暖米白
+   设计：深林绿 + 香槟金 + 暖米白，封面沉浸、信息分层
    ========================================================= */
 
 .page {
   min-height: 100vh;
   /* 为底部固定购买栏留出空间 */
-  padding-bottom: calc(170rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(210rpx + env(safe-area-inset-bottom));
 }
 
 /* ---------- 1. 商品封面 ---------- */
 .cover-wrap {
   position: relative;
   width: 100%;
-  height: 560rpx;
+  height: 620rpx;
   overflow: hidden;
   background: linear-gradient(135deg, #2A6340, #1B4530);
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
   transition: opacity 0.16s ease;
 }
 
@@ -52,7 +54,7 @@
   align-items: center;
   justify-content: center;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 66rpx;
+  font-size: 64rpx;
   color: #F0E3C2;
   border: 2rpx solid rgba(201, 164, 91, 0.7);
   border-radius: 24rpx;
@@ -61,33 +63,54 @@
 
 .seal-text {
   margin-top: 26rpx;
-  font-size: 22rpx;
+  font-size: 21rpx;
   color: #D5C79F;
   letter-spacing: 4rpx;
 }
 
+/* 封面内嵌细框 */
+.cover-frame {
+  position: absolute;
+  top: 26rpx;
+  left: 26rpx;
+  right: 26rpx;
+  bottom: 26rpx;
+  border: 1rpx solid rgba(255, 253, 248, 0.22);
+  border-radius: 20rpx;
+}
+
 .cover-tag {
   position: absolute;
-  left: 28rpx;
-  bottom: 28rpx;
+  left: 30rpx;
+  bottom: 30rpx;
   display: flex;
   align-items: center;
-  padding: 8rpx 22rpx;
+  padding: 8rpx 20rpx;
   border-radius: 999rpx;
-  background-color: rgba(201, 164, 91, 0.94);
+  background-color: rgba(201, 164, 91, 0.95);
   color: #2A2413;
-  font-size: 20rpx;
-  letter-spacing: 2rpx;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
   box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.18);
 }
 
 /* 角标前的小圆点 */
 .tag-dot {
-  width: 8rpx;
-  height: 8rpx;
+  width: 7rpx;
+  height: 7rpx;
   margin-right: 8rpx;
   border-radius: 50%;
   background-color: #2A2413;
+}
+
+/* 顶部压暗，让页面入口更沉浸 */
+.cover-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background: linear-gradient(180deg, rgba(9, 28, 18, 0.42) 0%, rgba(9, 28, 18, 0) 100%);
 }
 
 /* 封面底部渐隐，避免浅色图片与角标混在一起 */
@@ -96,13 +119,33 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 180rpx;
-  background: linear-gradient(180deg, rgba(9, 28, 18, 0) 0%, rgba(9, 28, 18, 0.45) 100%);
+  height: 220rpx;
+  background: linear-gradient(180deg, rgba(9, 28, 18, 0) 0%, rgba(9, 28, 18, 0.58) 100%);
+}
+
+/* 右下角产地标签 */
+.cover-caption {
+  position: absolute;
+  right: 32rpx;
+  bottom: 34rpx;
+  display: flex;
+  align-items: center;
+  font-size: 19rpx;
+  color: rgba(255, 250, 238, 0.9);
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.caption-line {
+  width: 34rpx;
+  height: 1rpx;
+  margin-right: 12rpx;
+  background: linear-gradient(90deg, rgba(227, 200, 138, 0) 0%, #E3C88A 100%);
 }
 
 /* ---------- 通用区块 ---------- */
 .section {
-  margin-top: 32rpx;
+  margin-top: 34rpx;
   padding: 0 32rpx;
   animation: fadeUp 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s both;
 }
@@ -122,39 +165,85 @@
 /* 名称卡片向上叠压封面，形成层次 */
 .info-main {
   position: relative;
-  margin-top: -52rpx;
+  margin-top: -58rpx;
   z-index: 3;
   animation: fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
+/* 米白卡片：香槟金细线 + 柔光，统一详情页质感 */
 .card {
-  padding: 34rpx 32rpx;
+  position: relative;
+  overflow: hidden;
+  padding: 34rpx 30rpx;
   background-color: #FFFDF8;
-  border-radius: 32rpx;
-  border: 1rpx solid rgba(228, 223, 208, 0.8);
-  box-shadow: 0 10rpx 30rpx rgba(27, 69, 48, 0.06);
+  border-radius: 28rpx;
+  border: 1rpx solid #EADFC4;
+  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.08);
+}
+
+/* 卡片顶部香槟金细线 */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 150rpx;
+  height: 2rpx;
+  margin-left: -75rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0) 0%, #D9C08A 50%, rgba(201, 164, 91, 0) 100%);
+}
+
+/* 眉标 */
+.info-eyebrow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.eyebrow-line {
+  width: 26rpx;
+  height: 2rpx;
+  margin-right: 12rpx;
+  background: linear-gradient(90deg, #C9A45B 0%, rgba(201, 164, 91, 0) 100%);
+}
+
+.eyebrow-text {
+  font-size: 17rpx;
+  color: #B6AD94;
+  letter-spacing: 3rpx;
 }
 
 .product-name {
   display: block;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 40rpx;
+  font-size: 42rpx;
   font-weight: 700;
   color: #22301F;
   line-height: 1.4;
   letter-spacing: 2rpx;
 }
 
+/* 价格区：价格为主，右侧印章为辅 */
 .price-row {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-top: 18rpx;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #EDE4D2;
+}
+
+.price-label {
+  display: block;
+  font-size: 19rpx;
+  color: #9A9582;
+  letter-spacing: 2rpx;
 }
 
 .product-price {
   display: flex;
   align-items: baseline;
+  margin-top: 2rpx;
   color: #A98338;
 }
 
@@ -166,27 +255,87 @@
 .price-num {
   margin-left: 2rpx;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 56rpx;
+  font-size: 58rpx;
   font-weight: 700;
+  line-height: 1.1;
   letter-spacing: 1rpx;
 }
 
 .price-unit {
   margin-left: 6rpx;
-  font-size: 22rpx;
-  color: #A3A28C;
+  font-size: 21rpx;
+  color: #9A9582;
 }
 
-.price-note {
-  font-size: 21rpx;
-  color: #B6AD94;
-  letter-spacing: 2rpx;
+/* 售价右侧的“一果一码”印章 */
+.trace-mark {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2rpx solid rgba(201, 164, 91, 0.6);
+  background-color: rgba(201, 164, 91, 0.08);
+  transform: rotate(-6deg);
+}
+
+.trace-mark-main {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #A98338;
+  letter-spacing: 1rpx;
+  line-height: 1.2;
+}
+
+.trace-mark-sub {
+  font-size: 16rpx;
+  color: #B08A3E;
+  letter-spacing: 1rpx;
+}
+
+/* 服务承诺标签 */
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx dashed #EDE4D2;
+}
+
+.meta-chip {
+  position: relative;
+  margin-right: 12rpx;
+  padding: 7rpx 16rpx 7rpx 26rpx;
+  border-radius: 999rpx;
+  background-color: #FBF5E7;
+  border: 1rpx solid #EBDCB8;
+  color: #A8863F;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 标签前香槟金小点 */
+.meta-chip::before {
+  content: "";
+  position: absolute;
+  left: 13rpx;
+  top: 50%;
+  width: 6rpx;
+  height: 6rpx;
+  margin-top: -3rpx;
+  border-radius: 50%;
+  background-color: #C9A45B;
 }
 
 .sec-head {
   display: flex;
   align-items: center;
-  margin: 0 6rpx 20rpx;
+  margin: 0 4rpx 20rpx;
 }
 
 .sec-title {
@@ -199,7 +348,7 @@
 
 .sec-en {
   margin-left: 14rpx;
-  font-size: 18rpx;
+  font-size: 17rpx;
   color: #B6AD94;
   letter-spacing: 3rpx;
 }
@@ -208,7 +357,7 @@
   flex: 1;
   height: 1rpx;
   margin-left: 20rpx;
-  background-color: #E2DCCB;
+  background: linear-gradient(90deg, #E2DCCB 0%, rgba(226, 220, 203, 0) 100%);
 }
 
 .summary-text {
@@ -224,62 +373,118 @@
   color: #B3B9AC;
 }
 
-/* ---------- 商品信息 ---------- */
-.info-card {
-  padding: 8rpx 32rpx;
-}
-
-.info-row {
+/* ---------- 4. 溯源入口卡片 ---------- */
+.trace-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 24rpx 0;
-  border-bottom: 1rpx dashed #EDE7D8;
+  padding: 26rpx;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.info-row:last-child {
-  border-bottom: none;
+.trace-card-hover {
+  transform: translateY(-3rpx);
+  box-shadow: 0 16rpx 34rpx rgba(20, 54, 36, 0.12);
 }
 
-.info-label {
+/* 纯 CSS 取景框徽标 */
+.trace-badge {
+  position: relative;
+  width: 84rpx;
+  height: 84rpx;
   flex-shrink: 0;
-  font-size: 24rpx;
-  color: #A3A28C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background: linear-gradient(140deg, #2A6340 0%, #1B4530 100%);
+  box-shadow: 0 8rpx 18rpx rgba(27, 69, 48, 0.2);
+}
+
+.badge-corner {
+  position: absolute;
+  width: 14rpx;
+  height: 14rpx;
+  border: 0 solid rgba(227, 200, 138, 0.85);
+}
+
+.badge-corner.tl {
+  top: 10rpx;
+  left: 10rpx;
+  border-top-width: 2rpx;
+  border-left-width: 2rpx;
+}
+
+.badge-corner.tr {
+  top: 10rpx;
+  right: 10rpx;
+  border-top-width: 2rpx;
+  border-right-width: 2rpx;
+}
+
+.badge-corner.bl {
+  bottom: 10rpx;
+  left: 10rpx;
+  border-bottom-width: 2rpx;
+  border-left-width: 2rpx;
+}
+
+.badge-corner.br {
+  bottom: 10rpx;
+  right: 10rpx;
+  border-bottom-width: 2rpx;
+  border-right-width: 2rpx;
+}
+
+.trace-badge-text {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #F3E2BB;
+}
+
+.trace-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 22rpx;
+}
+
+.trace-title {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #22301F;
   letter-spacing: 1rpx;
 }
 
-.info-value {
-  margin-left: 24rpx;
-  font-size: 25rpx;
-  color: #3F4B39;
-  text-align: right;
+.trace-key {
+  display: block;
+  margin-top: 8rpx;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 19rpx;
+  color: #5C6B52;
+  letter-spacing: 1rpx;
   word-break: break-all;
 }
 
-.trace-link {
+.trace-go {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  margin-left: 24rpx;
-  padding: 6rpx 16rpx;
+  margin-left: 16rpx;
+  padding: 8rpx 18rpx;
   border-radius: 999rpx;
   background-color: #F3F7EE;
   border: 1rpx solid #DDE8D6;
-}
-
-.trace-link-hover {
-  background-color: #E8F0E1;
-}
-
-.trace-key {
-  font-family: Consolas, Menlo, monospace;
   font-size: 20rpx;
-  color: #2F6B44;
+  color: #2A6340;
   letter-spacing: 1rpx;
 }
 
 .trace-arrow {
-  margin-left: 10rpx;
-  font-size: 20rpx;
+  margin-left: 6rpx;
+  font-size: 24rpx;
+  line-height: 1;
   color: #A98338;
 }
 
@@ -293,20 +498,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
-  background-color: #FFFDF8;
-  border-top: 1rpx solid #ECE6D6;
-  box-shadow: 0 -8rpx 30rpx rgba(27, 69, 48, 0.08);
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 253, 248, 0.92);
+  -webkit-backdrop-filter: blur(20rpx) saturate(120%);
+  backdrop-filter: blur(20rpx) saturate(120%);
+  border-top: 1rpx solid #EADFC4;
+  box-shadow: 0 -10rpx 34rpx rgba(20, 54, 36, 0.1);
 }
 
 .buy-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.buy-label {
+  font-size: 17rpx;
+  color: #9A9582;
+  letter-spacing: 2rpx;
+}
+
+.buy-price-row {
   display: flex;
   align-items: baseline;
   color: #A98338;
 }
 
 .buy-symbol {
-  font-size: 24rpx;
+  font-size: 22rpx;
   font-weight: 600;
 }
 
@@ -315,60 +535,81 @@
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
   font-size: 44rpx;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .buy-unit {
   margin-left: 4rpx;
-  font-size: 21rpx;
-  color: #A3A28C;
+  font-size: 19rpx;
+  color: #9A9582;
 }
 
 /* 右侧：收藏 + 购买 */
 .buy-actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
-/* 收藏按钮：图标在上、文字在下，未收藏为描边灰，已收藏为金色实心 */
+/* 收藏按钮：图标在上、文字在下 */
 .fav-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 96rpx;
-  margin-right: 20rpx;
-  padding: 4rpx 0;
+  width: 84rpx;
+  margin-right: 18rpx;
   color: #8A9378;
 }
 
 .fav-icon {
-  font-size: 38rpx;
-  line-height: 1.1;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  text-align: center;
+  border-radius: 50%;
+  border: 1rpx solid #EADFC4;
+  background-color: #FBF8F0;
+  font-size: 28rpx;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .fav-text {
   margin-top: 4rpx;
-  font-size: 20rpx;
+  font-size: 18rpx;
   letter-spacing: 1rpx;
 }
 
 .fav-btn.is-fav {
-  color: #C08A2E;
+  color: #B08A3E;
+}
+
+/* 已收藏：金色圆底 + 柔光 */
+.fav-btn.is-fav .fav-icon {
+  color: #1B4530;
+  background: linear-gradient(140deg, #F4E2B8 0%, #C9A45B 100%);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6rpx 16rpx rgba(169, 131, 56, 0.28);
 }
 
 .buy-btn {
   position: relative;
   overflow: hidden;
-  min-width: 260rpx;
-  padding: 24rpx 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 248rpx;
+  height: 88rpx;
+  padding: 0 42rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #2A6340 0%, #1B4530 100%);
+  color: #FBF3DC;
   font-size: 28rpx;
   font-weight: 600;
-  text-align: center;
   letter-spacing: 4rpx;
-  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.26);
+  box-shadow:
+    0 12rpx 26rpx rgba(27, 69, 48, 0.26),
+    inset 0 0 0 1rpx rgba(227, 200, 138, 0.3);
 }
 
 /* 购买按钮上掠过的金色光带 */
@@ -377,7 +618,7 @@
   position: absolute;
   top: -40%;
   left: 0;
-  width: 60rpx;
+  width: 34%;
   height: 180%;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(243, 226, 187, 0.34) 50%, rgba(255, 255, 255, 0) 100%);
   animation: sheen 3.6s ease-in-out infinite;
@@ -389,30 +630,32 @@
 
 /* ---------- 通用按钮 / 底部备注 ---------- */
 .btn {
-  padding: 24rpx 0;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999rpx;
   font-size: 27rpx;
-  text-align: center;
   letter-spacing: 2rpx;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
-  color: #FFFFFF;
-  box-shadow: 0 10rpx 24rpx rgba(27, 69, 48, 0.22);
+  background: linear-gradient(135deg, #2A6340 0%, #1B4530 100%);
+  color: #FBF3DC;
+  box-shadow: 0 10rpx 24rpx rgba(27, 69, 48, 0.24);
 }
 
 .btn-ghost {
   background-color: #FFFDF8;
-  border: 1rpx solid #E7E1D2;
-  color: #2F6B44;
+  border: 1rpx solid #EADFC4;
+  color: #2A6340;
 }
 
 .footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48rpx 32rpx 12rpx;
+  padding: 52rpx 32rpx 12rpx;
 }
 
 .footer-line {
@@ -430,21 +673,40 @@
 
 /* ---------- 加载 / 错误状态 ---------- */
 .state-box {
-  padding: 100rpx 48rpx 0;
+  padding: 88rpx 44rpx 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
 .skeleton {
   width: 100%;
-  border-radius: 16rpx;
-  background-color: #ECE7DA;
+  border-radius: 14rpx;
+  background: linear-gradient(90deg, #EDE8DB 25%, #F8F4EA 50%, #EDE8DB 75%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
 }
 
 .skeleton-cover {
-  height: 380rpx;
-  margin-bottom: 30rpx;
+  height: 400rpx;
+  border-radius: 28rpx;
+}
+
+.skeleton-info {
+  width: 100%;
+  margin-top: 30rpx;
+  padding: 34rpx 30rpx;
+  background-color: #FFFDF8;
+  border: 1rpx solid #EADFC4;
   border-radius: 28rpx;
 }
 
@@ -455,24 +717,25 @@
 }
 
 .skeleton-line {
-  height: 24rpx;
+  height: 22rpx;
   margin-bottom: 18rpx;
 }
 
 .skeleton-line.short {
-  width: 70%;
+  width: 68%;
+  margin-bottom: 0;
 }
 
 .state-text {
-  margin-top: 30rpx;
-  font-size: 24rpx;
-  color: #A3A28C;
+  margin-top: 32rpx;
+  font-size: 23rpx;
+  color: #9A9582;
   letter-spacing: 2rpx;
 }
 
 .error-icon {
-  width: 96rpx;
-  height: 96rpx;
+  width: 100rpx;
+  height: 100rpx;
   border-radius: 50%;
   background-color: #FBF6E9;
   border: 1rpx solid #E5D6B2;
@@ -483,10 +746,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 10rpx 24rpx rgba(201, 164, 91, 0.14);
 }
 
 .error-title {
-  margin-top: 28rpx;
+  margin-top: 30rpx;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
   font-size: 34rpx;
   font-weight: 700;
@@ -495,9 +759,9 @@
 }
 
 .error-desc {
-  margin-top: 16rpx;
+  margin-top: 14rpx;
   padding: 0 20rpx;
-  font-size: 24rpx;
+  font-size: 23rpx;
   line-height: 1.8;
   color: #8A9378;
   text-align: center;
@@ -507,7 +771,7 @@
   display: flex;
   gap: 20rpx;
   width: 100%;
-  margin-top: 44rpx;
+  margin-top: 46rpx;
 }
 
 .state-actions .btn {

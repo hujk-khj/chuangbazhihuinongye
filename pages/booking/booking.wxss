@@ -1,0 +1,655 @@
+/* =========================================================
+   页面：预约采摘（pages/booking/booking.wxss）
+   配色：深林绿 + 香槟金 + 暖米白，与小程序其他页面一致
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+  background: #F6F3EA;
+}
+
+/* ---------- 顶部品牌区 ---------- */
+.book-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 58rpx 44rpx 34rpx;
+  background: linear-gradient(160deg, #2A6340 0%, #1B4530 60%, #16392A 100%);
+  border-bottom-left-radius: 44rpx;
+  border-bottom-right-radius: 44rpx;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(226, 198, 138, 0.18);
+}
+
+.ring-lg {
+  top: -240rpx;
+  right: -180rpx;
+  width: 520rpx;
+  height: 520rpx;
+}
+
+.ring-sm {
+  top: -130rpx;
+  right: -80rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-color: rgba(226, 198, 138, 0.12);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -160rpx;
+  left: -120rpx;
+  width: 480rpx;
+  height: 480rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 164, 91, 0.16), transparent 68%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-en {
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: rgba(227, 200, 138, 0.82);
+}
+
+.hero-title {
+  margin-top: 14rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 62rpx;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #FFFDF8;
+  letter-spacing: 2rpx;
+}
+
+.hero-rule {
+  width: 76rpx;
+  height: 2rpx;
+  margin: 22rpx 0 18rpx;
+  background: linear-gradient(90deg, #E3C88A, rgba(227, 200, 138, 0.1));
+}
+
+.hero-sub {
+  max-width: 540rpx;
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: rgba(255, 253, 248, 0.72);
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  margin-top: 34rpx;
+  padding: 22rpx 10rpx;
+  border-top: 1rpx solid rgba(227, 200, 138, 0.18);
+}
+
+.hero-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 42rpx;
+  color: #E3C88A;
+  line-height: 1.15;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: rgba(255, 253, 248, 0.56);
+  letter-spacing: 1rpx;
+}
+
+.stat-line {
+  width: 1rpx;
+  height: 44rpx;
+  background: rgba(227, 200, 138, 0.2);
+}
+
+/* ---------- 内容区 ---------- */
+.body {
+  padding: 26rpx 28rpx 0;
+}
+
+.card {
+  margin-bottom: 22rpx;
+  padding: 28rpx 28rpx 30rpx;
+  background: #FFFDF8;
+  border: 1rpx solid #EFE9DA;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(27, 69, 48, 0.05);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+}
+
+.head-bar {
+  width: 5rpx;
+  height: 26rpx;
+  margin-right: 14rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #C9A45B, #E3C88A);
+}
+
+.head-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 31rpx;
+  font-weight: 600;
+  color: #1B4530;
+  letter-spacing: 1rpx;
+}
+
+.head-note {
+  font-size: 21rpx;
+  color: #9A9B8A;
+}
+
+/* ---------- 日期选择 ---------- */
+.date-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.date-track {
+  display: inline-flex;
+  padding: 4rpx 2rpx 8rpx;
+}
+
+.date-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 124rpx;
+  margin-right: 16rpx;
+  padding: 18rpx 0 16rpx;
+  border: 1rpx solid #EDE6D4;
+  border-radius: 20rpx;
+  background: #FBF8EF;
+  transition: all 0.18s ease;
+}
+
+.date-chip.active {
+  background: linear-gradient(160deg, #2A6340 0%, #1B4530 100%);
+  border-color: #1B4530;
+  box-shadow: 0 8rpx 20rpx rgba(27, 69, 48, 0.2);
+}
+
+.date-chip.is-closed,
+.date-chip.is-full {
+  opacity: 0.42;
+}
+
+.date-week {
+  font-size: 20rpx;
+  color: #8E927F;
+}
+
+.date-day {
+  margin: 4rpx 0 2rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 40rpx;
+  line-height: 1.1;
+  color: #1B4530;
+}
+
+.date-month {
+  font-size: 19rpx;
+  color: #9A9B8A;
+}
+
+.date-left {
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: #8A6A2B;
+}
+
+.date-chip.active .date-week,
+.date-chip.active .date-month {
+  color: rgba(255, 253, 248, 0.62);
+}
+
+.date-chip.active .date-day {
+  color: #E3C88A;
+}
+
+.date-chip.active .date-left {
+  color: rgba(255, 253, 248, 0.78);
+}
+
+/* ---------- 时段 ---------- */
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.slot-card {
+  position: relative;
+  width: calc(50% - 8rpx);
+  padding: 24rpx 22rpx;
+  border: 1rpx solid #EDE6D4;
+  border-radius: 22rpx;
+  background: #FBF8EF;
+  box-sizing: border-box;
+}
+
+.slot-card.active {
+  border-color: #C9A45B;
+  background: #FFFBF0;
+  box-shadow: 0 8rpx 22rpx rgba(201, 164, 91, 0.14);
+}
+
+.slot-card.disabled {
+  opacity: 0.45;
+}
+
+.slot-name {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: #1B4530;
+}
+
+.slot-time {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #5C6B54;
+}
+
+.slot-duration {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 21rpx;
+  color: #9A9B8A;
+}
+
+.slot-left {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: #8A6A2B;
+}
+
+.slot-check {
+  position: absolute;
+  top: 16rpx;
+  right: 18rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #C9A45B;
+  color: #FFFDF8;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+/* ---------- 表单 ---------- */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  padding-right: 20rpx;
+}
+
+.label-main {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #2C3B27;
+}
+
+.label-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9A9B8A;
+}
+
+.form-divider {
+  height: 1rpx;
+  margin: 24rpx 0;
+  background: #F0EBDD;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx;
+  border: 1rpx solid #E8E2D2;
+  border-radius: 999rpx;
+  background: #FBF8EF;
+}
+
+.step-btn {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  color: #1B4530;
+  font-size: 32rpx;
+  line-height: 50rpx;
+  text-align: center;
+}
+
+.step-btn.disabled {
+  color: #C9C6B6;
+}
+
+.step-num {
+  min-width: 46rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1B4530;
+  text-align: center;
+}
+
+.tree-picker {
+  display: flex;
+  align-items: center;
+  max-width: 330rpx;
+  padding: 12rpx 18rpx;
+  border: 1rpx solid #E8E2D2;
+  border-radius: 14rpx;
+  background: #FBF8EF;
+}
+
+.picker-text {
+  overflow: hidden;
+  font-size: 23rpx;
+  color: #3E4D38;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.picker-arrow {
+  margin-left: 10rpx;
+  color: #B7A77E;
+  font-size: 28rpx;
+}
+
+/* ---------- 预约摘要 ---------- */
+.summary {
+  margin-top: 26rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: #F7F3E7;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7rpx 0;
+}
+
+.sum-label {
+  font-size: 23rpx;
+  color: #8B8F7C;
+}
+
+.sum-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1B4530;
+}
+
+.submit-btn {
+  margin-top: 26rpx;
+  padding: 26rpx 0;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #2A6340 0%, #1B4530 100%);
+  box-shadow: 0 12rpx 28rpx rgba(27, 69, 48, 0.22);
+  color: #F6E7C4;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  text-align: center;
+}
+
+.submit-btn.disabled {
+  opacity: 0.7;
+}
+
+.submit-hover {
+  transform: translateY(1rpx);
+  opacity: 0.92;
+}
+
+.submit-tip {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: #A3A28C;
+  text-align: center;
+}
+
+/* ---------- 我的预约 ---------- */
+.section {
+  margin-bottom: 22rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10rpx 4rpx 18rpx;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.booking-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  border: 1rpx solid #EFE9DA;
+  border-radius: 22rpx;
+  background: #FFFDF8;
+}
+
+.booking-item.is-cancelled {
+  opacity: 0.55;
+}
+
+.booking-date {
+  display: flex;
+  flex-direction: column;
+  width: 190rpx;
+  flex-shrink: 0;
+}
+
+.bd-day {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1B4530;
+}
+
+.bd-week {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9A9B8A;
+}
+
+.booking-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bi-time {
+  font-size: 24rpx;
+  color: #3E4D38;
+}
+
+.bi-meta {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #9A9B8A;
+}
+
+.booking-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.bk-status {
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.bk-status.is-booked {
+  color: #1B6B45;
+}
+
+.bk-status.is-cancelled {
+  color: #8B3A3A;
+}
+
+.cancel-link {
+  font-size: 21rpx;
+  color: #8B3A3A;
+  text-decoration: underline;
+}
+
+/* ---------- 空状态 / 错误 ---------- */
+.empty-card,
+.error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52rpx 30rpx;
+  border: 1rpx solid #EFE9DA;
+  border-radius: 28rpx;
+  background: #FFFDF8;
+  text-align: center;
+}
+
+.empty-emblem {
+  width: 88rpx;
+  height: 88rpx;
+  margin-bottom: 18rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #F9ECC9 0%, #DDBF80 100%);
+  color: #1B4530;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 40rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C3B27;
+}
+
+.empty-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9A9B8A;
+}
+
+.error-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 14rpx;
+  border-radius: 50%;
+  background: #F8E7E7;
+  color: #8B3A3A;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 64rpx;
+  text-align: center;
+}
+
+.error-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #2C3B27;
+}
+
+.error-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #9A9B8A;
+}
+
+.small-btn {
+  margin-top: 22rpx;
+  padding: 14rpx 40rpx;
+  border: 1rpx solid #C9A45B;
+  border-radius: 999rpx;
+  color: #8A6A2B;
+  font-size: 24rpx;
+}
+
+.btn-hover {
+  background: #F7F0DD;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0 16rpx;
+}
+
+.footer-line {
+  width: 60rpx;
+  height: 1rpx;
+  background: #DFD8C6;
+}
+
+.footer-text {
+  margin: 0 18rpx;
+  font-size: 20rpx;
+  color: #A3A28C;
+  letter-spacing: 2rpx;
+}

@@ -5,23 +5,50 @@
 
 .page {
   min-height: 100vh;
-  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
 }
 
 /* ---------- 1. 顶部标题区 ---------- */
 .mine-hero {
   position: relative;
   overflow: hidden;
-  padding: 48rpx 40rpx 116rpx;
-  background: linear-gradient(150deg, #1B4530 0%, #2A6340 58%, #3E7D50 100%);
-  border-bottom-left-radius: 48rpx;
-  border-bottom-right-radius: 48rpx;
+  padding: 56rpx 40rpx 136rpx;
+  background: linear-gradient(160deg, #2A6340 0%, #1B4530 58%, #16392A 100%);
+  border-bottom-left-radius: 44rpx;
+  border-bottom-right-radius: 44rpx;
+}
+
+/* 右侧大字水印：填补留白，克制不抢内容 */
+.mine-hero::after {
+  content: "猕";
+  position: absolute;
+  top: 28rpx;
+  right: -18rpx;
+  z-index: 1;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 300rpx;
+  line-height: 1;
+  color: rgba(227, 200, 138, 0.07);
+  pointer-events: none;
 }
 
 .hero-ring {
   position: absolute;
+  z-index: 1;
   border-radius: 50%;
-  border: 1rpx solid rgba(226, 198, 138, 0.22);
+  border: 1rpx solid rgba(226, 198, 138, 0.2);
+}
+
+/* 头部右下角柔光 */
+.hero-glow {
+  position: absolute;
+  z-index: 1;
+  right: -160rpx;
+  bottom: -220rpx;
+  width: 460rpx;
+  height: 460rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 191, 87, 0.16) 0%, rgba(233, 191, 87, 0) 68%);
 }
 
 .ring-lg {
@@ -44,20 +71,38 @@
   z-index: 2;
 }
 
+.mine-en {
+  display: block;
+  font-size: 17rpx;
+  color: rgba(227, 200, 138, 0.68);
+  letter-spacing: 5rpx;
+}
+
 .mine-title {
   display: block;
+  margin-top: 12rpx;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 52rpx;
+  font-size: 56rpx;
   font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: 4rpx;
+  line-height: 1.3;
+  color: #FFFDF8;
+  letter-spacing: 6rpx;
+}
+
+/* 标题下金色短线 */
+.mine-rule {
+  width: 64rpx;
+  height: 2rpx;
+  margin-top: 20rpx;
+  border-radius: 2rpx;
+  background: linear-gradient(90deg, #E3C88A 0%, rgba(227, 200, 138, 0) 100%);
 }
 
 .mine-sub {
   display: block;
-  margin-top: 12rpx;
-  font-size: 22rpx;
-  color: #C9D7C7;
+  margin-top: 18rpx;
+  font-size: 21rpx;
+  color: rgba(246, 243, 234, 0.62);
   letter-spacing: 3rpx;
 }
 
@@ -70,21 +115,35 @@
 /* 账号卡片上移叠压头部 */
 .account-section {
   position: relative;
-  z-index: 2;
-  margin-top: -68rpx;
+  z-index: 3;
+  margin-top: -76rpx;
 }
 
 .card {
-  padding: 34rpx 32rpx;
+  position: relative;
+  overflow: hidden;
+  padding: 36rpx 30rpx;
   background-color: #FFFDF8;
-  border-radius: 32rpx;
-  border: 1rpx solid rgba(228, 223, 208, 0.8);
-  box-shadow: 0 10rpx 30rpx rgba(27, 69, 48, 0.06);
+  border-radius: 28rpx;
+  border: 1rpx solid #EADFC4;
+  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.08);
+}
+
+/* 卡片顶部香槟金细线 */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120rpx;
+  height: 2rpx;
+  margin-left: -60rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0) 0%, #D9C08A 50%, rgba(201, 164, 91, 0) 100%);
 }
 
 /* ---------- 账号卡片 ---------- */
 .account-card {
-  padding: 30rpx 30rpx 24rpx;
+  padding: 32rpx 30rpx 26rpx;
 }
 
 .account-main {
@@ -92,7 +151,9 @@
   align-items: center;
 }
 
+/* 首字母头像：金色渐变圆形，中心衬线大写 */
 .avatar {
+  position: relative;
   width: 96rpx;
   height: 96rpx;
   flex-shrink: 0;
@@ -100,23 +161,80 @@
   align-items: center;
   justify-content: center;
   margin-right: 24rpx;
-  border-radius: 24rpx;
-  background: linear-gradient(145deg, #2F6B44, #1B4530);
-  border: 2rpx solid rgba(201, 164, 91, 0.6);
-  color: #F0E3C2;
-  font-family: "Songti SC", "Noto Serif SC", serif;
-  font-size: 44rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #F9EFD2 0%, #E3C88A 54%, #C9A45B 100%);
+  border: 2rpx solid #FFFDF8;
+  color: #1B4530;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 42rpx;
   font-weight: 700;
-  box-shadow: 0 8rpx 20rpx rgba(27, 69, 48, 0.18), inset 0 2rpx 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6rpx 16rpx rgba(169, 131, 56, 0.24);
 }
 
-/* 账号数据：浏览 / 收藏 */
+/* 头像外圈细金环 */
+.avatar::after {
+  content: "";
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(201, 164, 91, 0.36);
+}
+
+.account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-name {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #9A9582;
+  letter-spacing: 1rpx;
+}
+
+.logout-btn {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 11rpx 26rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #EADFC4;
+  background-color: #FBF9F1;
+  color: #5C6B52;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.logout-btn.btn-hover {
+  border-color: #C9A45B;
+  color: #A98338;
+}
+
+/* 账号数据：浅金底块，浏览 / 收藏一目了然 */
 .account-stats {
   display: flex;
   align-items: center;
-  margin-top: 24rpx;
-  padding-top: 22rpx;
-  border-top: 1rpx dashed #EDE7D8;
+  margin-top: 26rpx;
+  padding: 20rpx 0;
+  border-radius: 20rpx;
+  background-color: #FBF9F1;
+  border: 1rpx solid #F1E8D4;
 }
 
 .acc-stat {
@@ -128,61 +246,30 @@
 
 .acc-num {
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 38rpx;
+  font-size: 40rpx;
   font-weight: 700;
-  color: #2F6B44;
+  color: #2A6340;
   letter-spacing: 1rpx;
 }
 
 .acc-label {
   margin-left: 10rpx;
   font-size: 21rpx;
-  color: #A3A28C;
+  color: #9A9582;
   letter-spacing: 1rpx;
 }
 
 .acc-divider {
   width: 1rpx;
-  height: 36rpx;
-  background-color: #EFE9DB;
-}
-
-.account-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.account-name {
-  display: block;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #22301F;
-  letter-spacing: 1rpx;
-}
-
-.account-desc {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 21rpx;
-  color: #A3AC9B;
-}
-
-.logout-btn {
-  flex-shrink: 0;
-  padding: 12rpx 28rpx;
-  border-radius: 999rpx;
-  border: 1rpx solid #E5D9BE;
-  background-color: #FBF6E9;
-  color: #A8863F;
-  font-size: 22rpx;
-  letter-spacing: 1rpx;
+  height: 34rpx;
+  background-color: #EADFC4;
 }
 
 /* ---------- 区块标题 ---------- */
 .sec-head {
   display: flex;
   align-items: center;
-  margin: 0 6rpx 20rpx;
+  margin: 0 4rpx 20rpx;
 }
 
 .sec-title {
@@ -195,8 +282,8 @@
 
 .sec-en {
   margin-left: 14rpx;
-  font-size: 18rpx;
-  color: #B6AD94;
+  font-size: 17rpx;
+  color: #B5AE9A;
   letter-spacing: 3rpx;
 }
 
@@ -207,17 +294,23 @@
   background-color: #E2DCCB;
 }
 
-/* ---------- 记录列表 ---------- */
+/* ---------- 记录列表：统一卡片 + 分割线 ---------- */
 .list-card {
-  padding: 8rpx 28rpx;
+  padding: 0 26rpx;
+}
+
+/* 列表容器不需要顶部金线 */
+.list-card::before {
+  display: none;
 }
 
 .browse-item {
   display: flex;
   align-items: center;
-  padding: 22rpx 0;
-  border-bottom: 1rpx dashed #EDE7D8;
-  transition: transform 0.16s ease, opacity 0.16s ease;
+  min-height: 132rpx;
+  padding: 22rpx 2rpx;
+  border-bottom: 1rpx solid #F1ECDF;
+  transition: background-color 0.16s ease;
 }
 
 .browse-item:last-child {
@@ -225,25 +318,24 @@
 }
 
 .item-hover {
-  opacity: 0.78;
-  transform: translateX(6rpx);
+  background-color: #FDFBF5;
 }
 
 .browse-cover {
-  width: 112rpx;
-  height: 112rpx;
+  width: 104rpx;
+  height: 104rpx;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 16rpx;
-  background-color: #ECE7DA;
-  box-shadow: 0 4rpx 12rpx rgba(27, 69, 48, 0.08);
+  background-color: #F2EDE0;
+  border: 1rpx solid #EADFC4;
 }
 
 .browse-cover.no-cover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #24573A, #173828);
+  background: linear-gradient(135deg, #2A6340, #1B4530);
 }
 
 .browse-img {
@@ -254,10 +346,10 @@
 
 .browse-seal {
   font-family: "Songti SC", "Noto Serif SC", serif;
-  font-size: 40rpx;
-  color: #F0E3C2;
-  border: 1rpx solid rgba(201, 164, 91, 0.6);
-  border-radius: 10rpx;
+  font-size: 38rpx;
+  color: #E3C88A;
+  border: 1rpx solid rgba(227, 200, 138, 0.5);
+  border-radius: 8rpx;
   padding: 2rpx 8rpx;
 }
 
@@ -280,7 +372,7 @@
 .browse-price {
   display: flex;
   align-items: baseline;
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   color: #A98338;
 }
 
@@ -290,15 +382,15 @@
 
 .p-num {
   margin-left: 2rpx;
+  font-family: "Songti SC", "Noto Serif SC", serif;
   font-size: 28rpx;
   font-weight: 700;
-  font-family: "Songti SC", "Noto Serif SC", serif;
 }
 
 .p-unit {
   margin-left: 4rpx;
   font-size: 19rpx;
-  color: #A3A28C;
+  color: #9A9582;
 }
 
 .item-meta {
@@ -309,12 +401,13 @@
 
 .item-time {
   font-size: 20rpx;
-  color: #B3B9AC;
+  color: #A9A691;
 }
 
 .item-arrow {
   margin-left: 10rpx;
   font-size: 30rpx;
+  line-height: 1;
   color: #C9C0A8;
 }
 
@@ -323,30 +416,56 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 46rpx 32rpx;
+  padding: 56rpx 32rpx 52rpx;
+}
+
+/* 空状态：印章式圆形标识 */
+.empty-emblem {
+  position: relative;
+  width: 108rpx;
+  height: 108rpx;
+  margin-bottom: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1rpx solid rgba(201, 164, 91, 0.42);
+  background-color: #FBF3DC;
+  box-shadow: 0 0 0 10rpx rgba(201, 164, 91, 0.06);
+}
+
+.emblem-char {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #A98338;
 }
 
 .empty-title {
   font-size: 27rpx;
   font-weight: 600;
-  color: #4F5B47;
+  color: #22301F;
   letter-spacing: 1rpx;
 }
 
 .empty-desc {
   margin-top: 12rpx;
   font-size: 22rpx;
-  color: #A3AC9B;
-  text-align: center;
   line-height: 1.7;
+  color: #9A9582;
+  text-align: center;
 }
 
+/* 空状态按钮：次级按钮，浅金底 + 金色描边 */
 .small-btn {
-  margin-top: 26rpx;
-  padding: 16rpx 44rpx;
+  height: 76rpx;
+  line-height: 74rpx;
+  margin-top: 28rpx;
+  padding: 0 46rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
-  color: #F6EFDD;
+  border: 1rpx solid #C9A45B;
+  background-color: #FBF3DC;
+  color: #8A6A2B;
   font-size: 24rpx;
   letter-spacing: 3rpx;
 }
@@ -357,7 +476,7 @@
 
 /* ---------- 加载骨架 ---------- */
 .skeleton-card {
-  padding: 34rpx 32rpx;
+  padding: 34rpx 30rpx;
 }
 
 .sk-line {
@@ -395,7 +514,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 46rpx 32rpx;
+  padding: 48rpx 32rpx;
 }
 
 .error-icon {
@@ -405,9 +524,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: #FBF6E9;
-  border: 1rpx solid #E5D6B2;
-  color: #B08A3E;
+  background-color: #FBF3DC;
+  border: 1rpx solid #EEDFBD;
+  color: #A98338;
   font-family: "Songti SC", "Noto Serif SC", serif;
   font-size: 42rpx;
   font-weight: 700;
@@ -417,7 +536,7 @@
   margin-top: 24rpx;
   font-size: 28rpx;
   font-weight: 600;
-  color: #4F5B47;
+  color: #22301F;
   letter-spacing: 1rpx;
 }
 
@@ -425,7 +544,7 @@
   margin-top: 12rpx;
   font-size: 22rpx;
   line-height: 1.7;
-  color: #A3AC9B;
+  color: #9A9582;
   text-align: center;
 }
 
@@ -446,7 +565,7 @@
 .footer-text {
   margin: 0 18rpx;
   font-size: 20rpx;
-  color: #A9A691;
+  color: #9A9582;
   letter-spacing: 3rpx;
 }
 
@@ -458,13 +577,17 @@
 .orchard-entry {
   display: flex;
   align-items: center;
-  padding: 24rpx 28rpx;
+  padding: 26rpx 28rpx;
   border-radius: 28rpx;
-  background:
-    radial-gradient(circle at 92% 10%, rgba(233, 191, 87, 0.16), transparent 54%),
-    linear-gradient(140deg, #2A6340 0%, #1B4530 100%);
-  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.16);
+  border: 1rpx solid rgba(201, 164, 91, 0.28);
+  background: linear-gradient(140deg, #2A6340 0%, #1B4530 100%);
+  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.08);
   transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* 按压反馈：绿色卡片只做轻微透明，避免闪白 */
+.orchard-entry.item-hover {
+  opacity: 0.92;
 }
 
 .oe-icon {
@@ -473,12 +596,12 @@
   line-height: 68rpx;
   flex-shrink: 0;
   text-align: center;
-  border-radius: 22rpx;
-  background-color: rgba(231, 206, 148, 0.18);
-  border: 1rpx solid rgba(231, 206, 148, 0.36);
+  border-radius: 20rpx;
+  background-color: rgba(227, 200, 138, 0.14);
+  border: 1rpx solid rgba(227, 200, 138, 0.36);
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
   font-size: 28rpx;
-  color: #E7CE94;
+  color: #E3C88A;
 }
 
 .oe-body {
@@ -493,16 +616,16 @@
   font-size: 28rpx;
   font-weight: 700;
   letter-spacing: 2rpx;
-  color: #F8F2E2;
+  color: #FFFDF8;
 }
 
 .oe-desc {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   font-size: 20rpx;
-  color: rgba(246, 239, 221, 0.56);
+  color: rgba(246, 243, 234, 0.58);
 }
 
 .orchard-entry .item-arrow {
   margin-left: 12rpx;
-  color: rgba(231, 206, 148, 0.72);
+  color: rgba(227, 200, 138, 0.72);
 }

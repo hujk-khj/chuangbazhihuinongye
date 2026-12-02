@@ -29,6 +29,9 @@ public class TraceForm {
     @Size(max = 500, message = "包装信息不能超过 500 个字符")
     private String packaging;
 
+    @Size(max = 500, message = "质检报告不能超过 500 个字符")
+    private String qualityReport;
+
     @Size(max = 500, message = "销售信息不能超过 500 个字符")
     private String sales;
 
@@ -91,6 +94,14 @@ public class TraceForm {
 
     public void setPackaging(String packaging) {
         this.packaging = packaging;
+    }
+
+    public String getQualityReport() {
+        return qualityReport;
+    }
+
+    public void setQualityReport(String qualityReport) {
+        this.qualityReport = qualityReport;
     }
 
     public String getSales() {

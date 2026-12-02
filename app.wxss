@@ -99,3 +99,52 @@ image {
 .float-y {
   animation: floatY 6s ease-in-out infinite;
 }
+
+/* 呼吸光晕：用于验真徽章、扫码按钮等需要“活起来”的节点 */
+@keyframes breatheGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* 金色光圈向外扩散，提示可点击 */
+@keyframes haloRipple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 164, 91, 0.34);
+  }
+  70% {
+    box-shadow: 0 0 0 22rpx rgba(201, 164, 91, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 164, 91, 0);
+  }
+}
+
+/* 卡片柔和上浮，供各页面 stagger 使用 */
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(26rpx) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 通用：深色图片上的白色文字阴影，保证对比度 */
+.text-on-photo {
+  text-shadow: 0 2rpx 12rpx rgba(7, 24, 15, 0.5);
+}
+
+/* 通用：金色细线分隔 */
+.gold-rule {
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0) 0%, #C9A45B 50%, rgba(201, 164, 91, 0) 100%);
+}

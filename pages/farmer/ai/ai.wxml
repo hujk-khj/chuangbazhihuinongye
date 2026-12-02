@@ -1,0 +1,110 @@
+<!-- =========================================================
+     页面：AI 农技助手「猕博士」（pages/farmer/ai/ai.wxml）
+     对话科普 + 拍照识别缺什么肥
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 顶部形象 ========== -->
+  <view class="hero">
+    <view class="hero-orbit"></view>
+    <view class="hero-copy">
+      <text class="hero-eyebrow">AI FARM DOCTOR</text>
+      <view class="hero-name-row">
+        <text class="hero-name">猕博士</text>
+        <view class="hero-pill">
+          <view class="online-dot"></view>
+          <text class="online-text">在线</text>
+        </view>
+      </view>
+      <text class="hero-desc">拍张叶片，我帮你看缺什么肥</text>
+      <view class="cam-btn" hover-class="cam-hover" bindtap="onDiagnose">
+        <text class="cam-icon">◉</text>
+        <text>拍照识缺肥</text>
+      </view>
+
+      <!-- 左下能力区：补足版面，也说明猕博士能做什么 -->
+      <view class="hero-skills">
+        <view class="skill">
+          <view class="skill-dot"></view>
+          <text>缺素诊断</text>
+        </view>
+        <view class="skill">
+          <view class="skill-dot"></view>
+          <text>水肥方案</text>
+        </view>
+        <view class="skill">
+          <view class="skill-dot"></view>
+          <text>病虫害问答</text>
+        </view>
+        <view class="skill">
+          <view class="skill-dot"></view>
+          <text>种植科普</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hero-figure">
+      <view class="figure-halo"></view>
+      <image class="hero-mascot" src="/images/ai/mi-doctor-full.png" mode="aspectFit"></image>
+      <view class="figure-shadow"></view>
+    </view>
+  </view>
+
+  <!-- ========== 快捷提问 ========== -->
+  <view class="chips">
+    <view class="chip" hover-class="chip-hover" wx:for="{{chips}}" wx:key="*this"
+          data-q="{{item}}" bindtap="onChip">{{item}}</view>
+  </view>
+
+  <!-- ========== 对话区 ========== -->
+  <scroll-view class="chat" scroll-y scroll-into-view="{{scrollInto}}" scroll-with-animation>
+    <view wx:for="{{messages}}" wx:key="id" id="{{item.id}}"
+          class="msg {{item.role === 'user' ? 'msg-user' : 'msg-ai'}}">
+      <image wx:if="{{item.role === 'ai'}}" class="msg-avatar"
+             src="/images/ai/mi-doctor.jpg" mode="aspectFill"></image>
+      <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
+        <image wx:if="{{item.image}}" class="msg-image" src="{{item.image}}" mode="aspectFill"
+               data-url="{{item.image}}" bindtap="onPreviewImage"></image>
+
+        <view wx:if="{{item.diagnosis}}" class="diag">
+          <view class="diag-head">
+            <text class="diag-title">{{item.diagnosis.diagnosis}}</text>
+            <text class="diag-score">把握 {{item.diagnosis.confidence}}%</text>
+          </view>
+          <view class="diag-row" wx:if="{{item.diagnosis.symptoms}}">
+            <text class="diag-label">判断依据</text>
+            <text class="diag-value">{{item.diagnosis.symptoms}}</text>
+          </view>
+          <view class="diag-row" wx:if="{{item.diagnosis.fertilizer}}">
+            <text class="diag-label">建议补肥</text>
+            <text class="diag-value">{{item.diagnosis.fertilizer}}</text>
+          </view>
+          <view class="diag-row" wx:if="{{item.diagnosis.usage}}">
+            <text class="diag-label">用法</text>
+            <text class="diag-value">{{item.diagnosis.usage}}</text>
+          </view>
+          <view class="diag-warn" wx:if="{{item.diagnosis.caution}}">{{item.diagnosis.caution}}</view>
+        </view>
+
+        <text wx:if="{{item.text}}" class="bubble-text {{item.loading ? 'is-loading' : ''}}">{{item.text}}</text>
+      </view>
+    </view>
+    <view class="chat-bottom"></view>
+  </scroll-view>
+
+  <!-- ========== 输入栏 ========== -->
+  <view class="input-bar">
+    <view class="cam-mini" hover-class="cam-hover" bindtap="onDiagnose">拍</view>
+    <input class="input"
+           value="{{input}}"
+           placeholder="问缺肥、施肥、修剪、病虫害…"
+           placeholder-class="input-ph"
+           confirm-type="send"
+           bindinput="onInput"
+           bindconfirm="onSend"
+           disabled="{{sending || diagnosing}}"></input>
+    <view class="send-btn {{(sending || diagnosing) ? 'is-disabled' : ''}}" bindtap="onSend">发送</view>
+  </view>
+
+</view>

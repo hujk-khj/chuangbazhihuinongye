@@ -12,6 +12,10 @@
 
   <!-- ========== 1. 顶部标题区 ========== -->
   <view class="shop-hero">
+    <!-- 果园大图：低亮度铺底，叠加渐变后仍以文字为主 -->
+    <image class="hero-bg" src="/images/index-hero.jpg" mode="aspectFill"></image>
+    <view class="hero-scrim"></view>
+
     <view class="hero-ring ring-lg"></view>
     <view class="hero-ring ring-sm"></view>
     <view class="hero-leaf leaf-a"></view>
@@ -23,6 +27,7 @@
         <text>基地直供 · 新鲜到家</text>
       </view>
       <text class="shop-title fade-up delay-1">优选商城</text>
+      <view class="hero-rule fade-up delay-1"></view>
       <text class="shop-sub fade-up delay-1">每一份鲜果，都来自认真记录的果园</text>
       <view class="hero-stats fade-up delay-2">
         <view class="hero-stat">
@@ -39,11 +44,15 @@
   </view>
 
   <!-- ========== 3. 加载中 ========== -->
-  <view class="state-box" wx:if="{{loading}}">
-    <view class="skeleton skeleton-line"></view>
-    <view class="skeleton skeleton-line short"></view>
-    <view class="skeleton skeleton-block"></view>
-    <text class="state-text">正在加载商品…</text>
+  <view class="state-box loading-box" wx:if="{{loading}}">
+    <view class="skeleton-grid">
+      <view class="skeleton-card" wx:for="{{[0, 1]}}" wx:key="*this">
+        <view class="skeleton-cover"></view>
+        <view class="skeleton-bar"></view>
+        <view class="skeleton-bar short"></view>
+      </view>
+    </view>
+    <text class="state-text">正在挑选本季鲜果…</text>
   </view>
 
   <!-- ========== 3. 加载失败 ========== -->
@@ -58,8 +67,11 @@
   </view>
 
   <!-- ========== 3. 空列表 ========== -->
-  <view class="state-box" wx:elif="{{products.length === 0}}">
-    <view class="empty-seal">猕</view>
+  <view class="state-box empty-box" wx:elif="{{products.length === 0}}">
+    <view class="empty-badge">
+      <view class="empty-ring"></view>
+      <view class="empty-seal">猕</view>
+    </view>
     <text class="error-title">暂无上架商品</text>
     <text class="error-desc">基地正在准备新一季鲜果，敬请期待</text>
     <view class="state-actions">
@@ -75,7 +87,10 @@
         <text class="goods-title">本季鲜果</text>
         <text class="goods-en">FRESH PICKS</text>
       </view>
-      <text class="goods-count">共 {{products.length}} 款</text>
+      <view class="goods-count">
+        <text class="count-num">{{products.length}}</text>
+        <text class="count-unit">款在售</text>
+      </view>
     </view>
 
     <!-- 双列商品卡片：封面 + 名称 + 简介 + 售价 -->
@@ -106,6 +121,10 @@
           <view class="cover-tag" wx:if="{{item.traceKey}}">
             <text class="tag-dot"></text>
             <text>可溯源</text>
+          </view>
+          <view class="cover-tag is-muted" wx:else>
+            <text class="tag-dot"></text>
+            <text>基地直供</text>
           </view>
         </view>
 

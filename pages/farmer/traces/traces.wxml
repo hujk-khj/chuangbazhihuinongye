@@ -1,0 +1,58 @@
+<!-- =========================================================
+     页面：溯源码列表（pages/farmer/traces/traces.wxml）
+     ========================================================= -->
+
+<view class="page">
+
+  <view class="head">
+    <view class="head-ring"></view>
+    <view class="head-top">
+      <view>
+        <text class="head-title">溯源码管理</text>
+        <text class="head-sub">手机拍照记录每一个种植环节</text>
+      </view>
+      <view class="new-btn" hover-class="new-hover" bindtap="goNew">
+        <text class="new-plus">＋</text>
+        <text>新建溯源</text>
+      </view>
+    </view>
+    <view class="head-chips">
+      <text class="chip">共 {{traces.length}} 条记录</text>
+      <text class="chip">生成后可保存二维码</text>
+    </view>
+  </view>
+
+  <view class="list-wrap">
+
+    <view class="trace-card" wx:for="{{traces}}" wx:key="traceKey"
+          hover-class="card-hover" data-key="{{item.traceKey}}" bindtap="goDetail">
+      <view class="cover-box">
+        <image wx:if="{{item.image}}" class="cover" src="{{item.image}}" mode="aspectFill"></image>
+        <view wx:else class="cover cover-empty"><text class="cover-text">猕</text></view>
+        <view wx:if="{{item.codeGenerated}}" class="cover-badge">已编码</view>
+      </view>
+
+      <view class="trace-body">
+        <text class="trace-name">{{item.productName}}</text>
+        <view class="trace-tags">
+          <text class="tag tag-audit">{{item.auditStatusText}}</text>
+          <text class="tag">{{item.imageCount}} 张照片</text>
+        </view>
+        <text class="trace-code" wx:if="{{item.code}}">{{item.code}}</text>
+        <text class="trace-code trace-code-empty" wx:else>溯源码未生成 · 点击继续完善</text>
+        <text class="trace-time">{{item.time}}</text>
+      </view>
+
+      <view class="trace-arrow">›</view>
+    </view>
+
+    <view class="empty" wx:if="{{!traces.length && !loading}}">
+      <text class="empty-icon">◈</text>
+      <text class="empty-text">{{error || '还没有溯源记录，点右上角新建一条吧'}}</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">加载中…</view>
+
+  </view>
+
+</view>

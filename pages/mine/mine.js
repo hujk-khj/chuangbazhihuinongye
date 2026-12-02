@@ -4,6 +4,7 @@
  */
 const { BASE_URL, resolveImageUrl } = require('../../utils/config')
 const { getAppUser, clearAppUser } = require('../../utils/auth')
+const { toDataUrl } = require('../../utils/image')
 
 Page({
   data: {
@@ -47,11 +48,10 @@ Page({
       timeout: 10000,
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          // 封面地址统一转换为当前环境可访问的地址
-          const list = (res.data.data || []).map((item) => Object.assign({}, item, {
-            coverImage: resolveImageUrl(item.coverImage)
-          }))
+          // 封面留空显示印章占位，随后转 base64 填充（微信不允许 http 图片链接）
+          const list = this.prepareCovers(res.data.data || [])
           this.setData({ browseList: list })
+          this.fillCovers('browseList', list)
         } else {
           this.setData({ error: (res.data && res.data.message) || '记录加载失败，请稍后重试' })
         }
@@ -70,11 +70,10 @@ Page({
       timeout: 10000,
       success: (res) => {
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          // 封面地址统一转换为当前环境可访问的地址
-          const list = (res.data.data || []).map((item) => Object.assign({}, item, {
-            coverImage: resolveImageUrl(item.coverImage)
-          }))
+          // 封面留空显示印章占位，随后转 base64 填充（微信不允许 http 图片链接）
+          const list = this.prepareCovers(res.data.data || [])
           this.setData({ favoriteList: list })
+          this.fillCovers('favoriteList', list)
         } else {
           this.setData({ error: (res.data && res.data.message) || '收藏加载失败，请稍后重试' })
         }
@@ -84,6 +83,25 @@ Page({
         this.setData({ error: '网络异常，请检查后端服务是否启动' })
       },
       complete: finishOne
+    })
+  },
+
+  /** 先记录原始封面地址，封面留空以便显示印章占位 */
+  prepareCovers(list) {
+    return list.map((item) => Object.assign({}, item, {
+      coverUrl: resolveImageUrl(item.coverImage),
+      coverImage: ''
+    }))
+  },
+
+  /** 逐张把封面转成 base64 后回填 */
+  fillCovers(key, list) {
+    list.forEach((item, index) => {
+      if (!item.coverUrl) return
+      toDataUrl(item.coverUrl).then((dataUrl) => {
+        if (!dataUrl) return
+        this.setData({ [key + '[' + index + '].coverImage']: dataUrl })
+      })
     })
   },
 
@@ -129,5 +147,10 @@ Page({
   /** 进入我的果园 */
   onOrchardTap() {
     wx.navigateTo({ url: '/pages/tree/tree' })
+  },
+
+  /** 进入预约采摘 */
+  onBookingTap() {
+    wx.navigateTo({ url: '/pages/booking/booking' })
   }
 })

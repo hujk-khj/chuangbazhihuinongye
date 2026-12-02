@@ -70,6 +70,20 @@ public class UserService {
         return userRepository.findAllByOrderByIdAsc();
     }
 
+    /** 删除后台账号：不能删除自己，且必须保留至少一个最高管理员 */
+    @Transactional
+    public void deleteUser(Long id, Long currentUserId) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("账号不存在或已被删除"));
+        if (currentUserId != null && currentUserId.equals(user.getId())) {
+            throw new IllegalArgumentException("不能删除当前登录账号");
+        }
+        if (user.isSuperAdmin() && userRepository.countByRole(Role.SUPER_ADMIN) <= 1) {
+            throw new IllegalArgumentException("至少需要保留一个最高管理员账号");
+        }
+        userRepository.delete(user);
+    }
+
     public long count() {
         return userRepository.count();
     }

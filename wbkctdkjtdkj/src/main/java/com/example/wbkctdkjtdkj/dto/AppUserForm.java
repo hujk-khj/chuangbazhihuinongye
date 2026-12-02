@@ -16,6 +16,17 @@ public class AppUserForm {
     @Size(min = 6, max = 32, message = "密码需为 6-32 位")
     private String password;
 
+    /** 注册角色：USER 普通用户 / FARMER 农户，登录时忽略 */
+    private String role;
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
     public String getUsername() {
         return username;
     }

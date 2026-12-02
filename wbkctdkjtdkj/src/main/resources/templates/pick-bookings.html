@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预约采摘 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261202c)}">
+  <style>
+    .stat-grid-4 { margin-bottom: 22px; }
+    .rec-list { margin: 0; padding: 0; list-style: none; }
+    .rec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px;
+      color: #4B5A45;
+      line-height: 1.7;
+    }
+    .rec-item:last-child { border-bottom: none; }
+    .rec-dot {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #F5EAD2;
+      color: var(--gold-deep);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pick-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pick-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: .8;
+    }
+    .pick-status.is-booked { color: #1B6B45; background: #E7F2EA; }
+    .pick-status.is-cancelled { color: #8B3A3A; background: #F8E7E7; }
+    .day-status { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .day-status.is-full { color: #8B3A3A; font-weight: 600; }
+    .day-status.is-closed { color: #8A8577; }
+    .day-status.is-tight { color: #8A6A2B; font-weight: 600; }
+    .num-strong { color: var(--green-700); font-weight: 600; }
+    .table-actions form { display: inline; margin: 0; }
+    .btn.btn-mini {
+      height: auto;
+      min-height: 0;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .btn.btn-danger { color: #8B3A3A; border-color: #E3C4C4; }
+    .btn.btn-danger:hover { background: #F8E7E7; }
+    .muted { color: var(--muted); font-size: 12px; }
+    @media (max-width: 860px) {
+      .stat-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('pick-bookings')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Orchard Visit</span>
+      <h1>预约采摘</h1>
+      <p class="page-sub">每天 10:00-20:00 开放，每 2 小时一个时段，全天总人数默认控制在 20 人</p>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <!-- 关键数据 -->
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">今日预约组数</span>
+      <strong class="stat-value" th:text="${stats.todayParties}">0</strong>
+      <span class="stat-hint">今天已提交并生效的预约</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">今日入园人数</span>
+      <strong class="stat-value" th:text="${stats.todayVisitors}">0</strong>
+      <span class="stat-hint">按预约人数统计</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">未来 7 天入园人数</span>
+      <strong class="stat-value" th:text="${stats.weekVisitors}">0</strong>
+      <span class="stat-hint">便于提前准备接待</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">待入园预约</span>
+      <strong class="stat-value" th:text="${stats.upcomingParties}">0</strong>
+      <span class="stat-hint">今天及之后的预约组数</span>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <!-- 入园人数管控 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>入园人数管控</h2>
+        <span class="count">按天设置</span>
+      </div>
+
+      <form class="form" th:action="@{/pick-bookings/capacity}" method="post">
+        <div class="field">
+          <label for="capacityDate">入园日期</label>
+          <input id="capacityDate" type="date" name="date" th:attr="min=${todayIso}" required>
+        </div>
+
+        <div class="field">
+          <label for="dailyLimit">全天入园上限（人）</label>
+          <input id="dailyLimit" type="number" name="dailyLimit" min="0" max="500" value="20" required>
+        </div>
+
+        <label class="check-line" style="display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;color:#4B5A45;">
+          <input type="checkbox" name="closed" value="true">
+          <span>当天闭园，不接受新预约</span>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">保存入园容量</button>
+        <p class="form-tip">开放时间 10:00-20:00，每 2 小时一个时段；所有时段共享当天总人数，未单独设置时默认 20 人。</p>
+      </form>
+    </section>
+
+    <!-- 错峰建议 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>智能错峰建议</h2>
+        <span class="count">近 30 天 + 未来 30 天</span>
+      </div>
+
+      <ul class="rec-list">
+        <li class="rec-item" th:each="rec, iter : ${recommendations}">
+          <span class="rec-dot" th:text="${iter.count}">1</span>
+          <span th:text="${rec}">建议内容</span>
+        </li>
+      </ul>
+
+      <p class="form-tip">系统根据实际预约人数、全天余量和 2 小时时段分布自动计算，优先推荐余量充足的日期，并提示预约最集中的时段。</p>
+    </section>
+  </div>
+
+  <!-- 未来 14 天容量表 -->
+  <section class="card" style="margin-top:22px;">
+    <div class="card-head">
+      <h2>未来 14 天余量</h2>
+      <span class="count" th:text="${#lists.size(days)} + ' 天'">14 天</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>日期</th>
+          <th>全天上限</th>
+          <th>已预约人数</th>
+          <th>剩余名额</th>
+          <th>状态</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="day : ${days}">
+          <td>
+            <span class="num-strong" th:text="${day.dateText}">12月3日</span>
+            <span class="muted" th:text="${day.weekdayText}">周三</span>
+          </td>
+          <td th:text="${day.dailyLimit} + ' 人'">20 人</td>
+          <td th:text="${day.dailyBooked} + ' 人'">0 人</td>
+          <td>
+            <span class="num-strong" th:text="${day.totalLeft}">20</span>
+            <span class="muted"> 人</span>
+          </td>
+          <td>
+            <span class="day-status"
+                  th:classappend="${day.closed} ? ' is-closed' : (${day.full} ? ' is-full' : (${day.statusText == '余量紧张'} ? ' is-tight' : ''))"
+                  th:text="${day.statusText}">可预约</span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 预约明细 -->
+  <section class="card" style="margin-top:22px;">
+    <div class="card-head">
+      <h2>预约明细</h2>
+      <span class="count" th:text="${#lists.size(bookings)} + ' 条预约'">0 条预约</span>
+    </div>
+
+    <div class="table-wrap" th:if="${not #lists.isEmpty(bookings)}">
+      <table>
+        <thead>
+        <tr>
+          <th>用户</th>
+          <th>入园日期</th>
+          <th>时段</th>
+          <th>时长</th>
+          <th>人数</th>
+          <th>预约果树</th>
+          <th>提交时间</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="booking : ${bookings}">
+          <td><span class="num-strong" th:text="${booking.username}">nonghu01</span></td>
+          <td>
+            <span th:text="${booking.dateText}">12月3日</span>
+            <span class="muted" th:text="${booking.weekdayText}">周三</span>
+          </td>
+          <td>
+            <span th:text="${booking.slotText}">10:00-12:00</span>
+          </td>
+          <td th:text="${booking.durationText}">3 小时</td>
+          <td th:text="${booking.partySize} + ' 人'">2 人</td>
+          <td th:text="${booking.treeText}">园区统一安排</td>
+          <td th:text="${booking.createdAtText}">2026-12-02 10:00</td>
+          <td>
+            <span class="pick-status"
+                  th:classappend="${booking.booked} ? ' is-booked' : ' is-cancelled'"
+                  th:text="${booking.statusText}">已预约</span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <form th:if="${booking.cancellable}"
+                    th:action="@{'/pick-bookings/' + ${booking.id} + '/cancel'}" method="post"
+                    onsubmit="return confirm('取消后该预约将释放名额，确定取消？');">
+                <button class="btn btn-ghost btn-mini btn-danger" type="submit">取消预约</button>
+              </form>
+              <span class="muted" th:unless="${booking.cancellable}">—</span>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="form-tip" th:if="${#lists.isEmpty(bookings)}">还没有预约记录，用户在小程序提交后会显示在这里。</p>
+  </section>
+</main>
+
+</body>
+</html>

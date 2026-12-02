@@ -4,6 +4,7 @@
  *       点击商品进入详情页查看完整信息。
  */
 const { BASE_URL, resolveImageUrl } = require('../../utils/config')
+const { toDataUrl } = require('../../utils/image')
 
 Page({
   data: {
@@ -32,14 +33,17 @@ Page({
       success: (res) => {
         // 接口约定：code === 0 为成功
         if (res.statusCode === 200 && res.data && res.data.code === 0) {
-          // 统一处理封面地址：后端若存了 127.0.0.1 的绝对地址，自动换成当前环境可访问的地址
+          // 封面先留空（显示印章占位），随后逐张转成 base64 再填充，
+          // 规避微信不允许 <image> 加载 http 链接的限制
           const list = (res.data.data || []).map((item) => Object.assign({}, item, {
-            coverImage: resolveImageUrl(item.coverImage)
+            coverUrl: resolveImageUrl(item.coverImage),
+            coverImage: ''
           }))
           this.setData({
             loading: false,
             products: list
           })
+          this.fillCovers(list)
         } else {
           const message = (res.data && res.data.message) || '商品加载失败，请稍后重试'
           this.setData({ loading: false, error: message })
@@ -54,6 +58,17 @@ Page({
         })
         if (typeof done === 'function') done()
       }
+    })
+  },
+
+  /** 逐张把封面转成 base64 并回填，避免一次性 setData 体积过大 */
+  fillCovers(list) {
+    list.forEach((item, index) => {
+      if (!item.coverUrl) return
+      toDataUrl(item.coverUrl).then((dataUrl) => {
+        if (!dataUrl) return
+        this.setData({ ['products[' + index + '].coverImage']: dataUrl })
+      })
     })
   },
 

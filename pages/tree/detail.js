@@ -15,6 +15,50 @@ const ACTIONS = [
   { key: 'HARVEST', name: '采摘', glyph: '收', theme: 'harvest' }
 ]
 
+/** 照料动作对应的小动画：水壶 / 肥料袋 / 镰刀 / 剪刀 / 相机 */
+const FX_MAP = {
+  WATER: 'water',
+  FERTILIZE: 'fertilize',
+  WEED: 'weed',
+  PRUNE: 'prune',
+  PHOTO: 'photo'
+}
+
+/** 各动作的打卡冷却天数：浇水、施肥、除草每周 1 次，修剪每两周 1 次，拍照不限 */
+const FX_COOLDOWN = {
+  WATER: 7,
+  FERTILIZE: 7,
+  WEED: 7,
+  PRUNE: 14
+}
+
+/** 解析记录时间（如「11月30日 08:10」），跨年时按上一年处理 */
+function parseLogTime(text) {
+  const match = /(\d{1,2})月(\d{1,2})日\s+(\d{1,2}):(\d{2})/.exec(text || '')
+  if (!match) {
+    return 0
+  }
+  const now = new Date()
+  let time = new Date(
+    now.getFullYear(),
+    Number(match[1]) - 1,
+    Number(match[2]),
+    Number(match[3]),
+    Number(match[4])
+  ).getTime()
+  // 解析结果明显晚于当前时间，说明是去年 12 月的记录
+  if (time > now.getTime() + 86400000) {
+    time = new Date(
+      now.getFullYear() - 1,
+      Number(match[1]) - 1,
+      Number(match[2]),
+      Number(match[3]),
+      Number(match[4])
+    ).getTime()
+  }
+  return time
+}
+
 Page({
   data: {
     user: null,
@@ -23,6 +67,8 @@ Page({
     logs: [],
     loading: true,
     actions: ACTIONS,
+    // 当前播放的照料小动画：water / fertilize / weed / photo
+    fx: '',
     // 记录弹层
     showLog: false,
     currentAction: null,
@@ -74,19 +120,105 @@ Page({
     })
   },
 
-  /** 点击某个照料动作，打开记录弹层 */
+  /** 点击照料动作：先播放小动画，再打开记录弹层 */
   openLog(e) {
     const key = e.currentTarget.dataset.action
     const action = ACTIONS.find((item) => item.key === key)
     if (!action) {
       return
     }
+
+    // 采摘需要成熟，其余动作按冷却天数打卡
+    if (!this.canAct(key, action.name)) {
+      return
+    }
+
+    const fx = FX_MAP[key] || ''
+    if (!fx) {
+      this.openSheet(action)
+      return
+    }
+
+    // 连续点击时清掉上一次的定时器，避免弹层重复打开
+    if (this._sheetTimer) {
+      clearTimeout(this._sheetTimer)
+    }
+    this.setData({ fx })
+    // 动画约 0.95 秒播完，再打开弹层，避免弹层把动画盖住
+    this._sheetTimer = setTimeout(() => {
+      this._sheetTimer = null
+      this.setData({ fx: '' })
+      this.openSheet(action)
+    }, 950)
+  },
+
+  /** 打开记录弹层 */
+  openSheet(action) {
     this.setData({
       showLog: true,
       currentAction: action,
-      note: '',
-      images: []
+      note: ''
     })
+  },
+
+  /**
+   * 判断本次动作能否打卡
+   * 采摘：必须到成熟阶段，且整棵树只能采一次
+   * 其他：按 FX_COOLDOWN 的天数限制，避免一天内反复操作
+   */
+  canAct(key, name) {
+    const tree = this.data.tree
+    if (!tree) {
+      return false
+    }
+
+    if (key === 'HARVEST') {
+      if ((tree.stageIndex || 0) < 4) {
+        wx.showToast({ title: '果树还没成熟，成熟后才能采摘', icon: 'none' })
+        return false
+      }
+      const picked = this.data.logs.some((log) => log.action === 'HARVEST')
+      if (picked) {
+        wx.showToast({ title: '这棵树已经采摘过了', icon: 'none' })
+        return false
+      }
+      return true
+    }
+
+    const gap = FX_COOLDOWN[key] || 0
+    if (!gap) {
+      return true
+    }
+
+    // 找出该动作最近一次打卡时间（timeText 形如 2026-11-30 08:10）
+    let last = 0
+    this.data.logs.forEach((log) => {
+      if (log.action !== key) {
+        return
+      }
+      const time = parseLogTime(log.timeText)
+      if (time > last) {
+        last = time
+      }
+    })
+    if (!last) {
+      return true
+    }
+
+    const passed = (Date.now() - last) / 86400000
+    if (passed < gap) {
+      const remain = Math.max(1, Math.ceil(gap - passed))
+      wx.showToast({ title: `每 ${gap} 天可${name}一次，还需 ${remain} 天`, icon: 'none' })
+      return false
+    }
+    return true
+  },
+
+  onUnload() {
+    if (this._sheetTimer) {
+      clearTimeout(this._sheetTimer)
+      this._sheetTimer = null
+    }
   },
 
   closeLog() {
@@ -100,31 +232,6 @@ Page({
     this.setData({ note: e.detail.value })
   },
 
-  /** 选择最多 3 张记录照片 */
-  chooseImages() {
-    const left = 3 - this.data.images.length
-    if (left <= 0) {
-      return
-    }
-    wx.chooseMedia({
-      count: left,
-      mediaType: ['image'],
-      sourceType: ['camera', 'album'],
-      sizeType: ['compressed'],
-      success: (res) => {
-        const paths = (res.tempFiles || []).map((file) => file.tempFilePath)
-        this.setData({ images: this.data.images.concat(paths) })
-      }
-    })
-  },
-
-  removeImage(e) {
-    const index = Number(e.currentTarget.dataset.index)
-    const images = this.data.images.slice()
-    images.splice(index, 1)
-    this.setData({ images })
-  },
-
   /** 预览记录图片 */
   previewLogImage(e) {
     const logIndex = Number(e.currentTarget.dataset.log)
@@ -136,64 +243,16 @@ Page({
     wx.previewImage({ current: log.images[imgIndex], urls: log.images })
   },
 
-  previewLocalImage(e) {
-    const urls = this.data.images
-    wx.previewImage({ current: e.currentTarget.dataset.src, urls })
-  },
-
-  /** 压缩图片，降低上传体积 */
-  compress(path) {
-    return new Promise((resolve) => {
-      wx.compressImage({
-        src: path,
-        quality: 80,
-        success: (res) => resolve(res.tempFilePath),
-        fail: () => resolve(path)
-      })
-    })
-  },
-
-  /** 上传单张图片，返回后端文件名 */
-  uploadOne(path) {
-    return new Promise((resolve, reject) => {
-      wx.uploadFile({
-        url: BASE_URL + '/api/tree/upload',
-        filePath: path,
-        name: 'file',
-        success: (res) => {
-          let body = {}
-          try {
-            body = JSON.parse(res.data)
-          } catch (err) {
-            body = {}
-          }
-          if (res.statusCode === 200 && body.code === 0 && body.data) {
-            resolve(body.data.fileName)
-          } else {
-            reject(body.message || '图片上传失败')
-          }
-        },
-        fail: () => reject('图片上传失败')
-      })
-    })
-  },
-
-  /** 提交本次行动记录 */
+  /** 提交本次行动记录（打卡即可，无需上传图片） */
   async submitLog() {
     if (this.data.submitting || !this.data.currentAction) {
       return
     }
-    const { user, treeKey, currentAction, note, images } = this.data
+    const { user, treeKey, currentAction, note } = this.data
     this.setData({ submitting: true })
     wx.showLoading({ title: '正在记录…', mask: true })
 
     try {
-      let fileNames = []
-      if (images.length) {
-        const compressed = await Promise.all(images.map((path) => this.compress(path)))
-        fileNames = await Promise.all(compressed.map((path) => this.uploadOne(path)))
-      }
-
       await new Promise((resolve, reject) => {
         wx.request({
           url: BASE_URL + '/api/tree/' + encodeURIComponent(treeKey) + '/log',
@@ -203,7 +262,7 @@ Page({
             userId: user.id,
             action: currentAction.key,
             content: note,
-            images: fileNames
+            images: []
           },
           success: (res) => {
             if (res.statusCode === 200 && res.data && res.data.code === 0) {

@@ -1,0 +1,133 @@
+<!-- =========================================================
+     页面：农户工作台（pages/farmer/farmer.wxml）
+     结构：
+       1. 顶部：农户身份 + 切换账号 + 样本统计
+       2. 采集卡：树苗照片 + 缺肥标签 + 备注 + 上传
+       3. 我的样本：已上传样本网格
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 1. 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
+
+    <view class="hero-top">
+      <view class="hero-brand">
+        <view class="brand-seal">猕</view>
+        <view class="brand-text">
+          <text class="brand-name">农户工作台</text>
+          <text class="brand-en">FARMER · SAMPLE LAB</text>
+        </view>
+      </view>
+      <view class="switch-btn" hover-class="switch-hover" bindtap="onBack">
+        <text>返回工作台</text>
+      </view>
+    </view>
+
+    <text class="hero-title">树苗缺肥拍照采集</text>
+    <text class="hero-sub">拍下树苗叶片，归档为缺肥识别训练样本</text>
+
+    <view class="hero-meta">
+      <text class="meta-item">农户 {{username}}</text>
+      <text class="meta-dot"></text>
+      <text class="meta-item">已采集 {{count}} 张样本</text>
+    </view>
+  </view>
+
+  <!-- ========== 2. 采集卡 ========== -->
+  <view class="panel-wrap">
+    <view class="card panel">
+      <view class="panel-head">
+        <view class="panel-title-wrap">
+          <text class="panel-bar"></text>
+          <text class="panel-title">拍照采集</text>
+        </view>
+        <text class="panel-count">{{count}} 张样本</text>
+      </view>
+
+      <text class="panel-desc">照片用于后续「缺肥识别」模型训练，识别功能训练完成后开放，当前只保存照片与标签。</text>
+
+      <!-- 照片 -->
+      <view class="field">
+        <text class="field-label">树苗照片</text>
+        <view class="photo-picker" hover-class="photo-hover" bindtap="onChoosePhoto">
+          <image wx:if="{{photoPath}}" class="photo-preview" src="{{photoPath}}" mode="aspectFill"></image>
+          <view wx:else class="photo-empty">
+            <view class="photo-plus-wrap">
+              <text class="photo-plus">＋</text>
+            </view>
+            <text class="photo-tip">点击拍照 / 从相册选择</text>
+          </view>
+          <view wx:if="{{photoPath}}" class="photo-retake">重新选择</view>
+        </view>
+      </view>
+
+      <!-- 标签 -->
+      <view class="field">
+        <text class="field-label">缺肥标签</text>
+        <picker mode="selector" range="{{labels}}" value="{{labelIndex}}" bindchange="onLabelChange">
+          <view class="field-box">
+            <text class="field-value">{{labels[labelIndex]}}</text>
+            <text class="field-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 备注 -->
+      <view class="field">
+        <text class="field-label">备注</text>
+        <view class="field-box">
+          <input class="field-input"
+                 maxlength="100"
+                 placeholder="如：三年生徐香，新叶发黄"
+                 placeholder-class="field-placeholder"
+                 value="{{note}}"
+                 bindinput="onNoteInput" />
+        </view>
+      </view>
+
+      <text class="form-error" wx:if="{{error}}">{{error}}</text>
+
+      <view class="submit-btn {{uploading ? 'is-disabled' : ''}}" hover-class="btn-hover" bindtap="onUpload">
+        <text>{{uploading ? '上传中…' : '上传样本'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 3. 我的样本 ========== -->
+  <view class="samples-wrap">
+    <view class="samples-head">
+      <text class="samples-title">我的样本</text>
+      <text class="samples-count">共 {{count}} 张</text>
+    </view>
+
+    <view class="sample-grid" wx:if="{{samples.length}}">
+      <view class="sample-item" wx:for="{{samples}}" wx:key="id">
+        <image wx:if="{{item.image}}" class="sample-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view wx:else class="sample-img sample-holder">
+          <text class="sample-holder-text">猕</text>
+        </view>
+        <view class="sample-info">
+          <text class="sample-label">{{item.label}}</text>
+          <text class="sample-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>
+      <text class="empty-icon">◈</text>
+      <text class="empty-text">还没有样本，先拍一张树苗照片上传吧</text>
+    </view>
+  </view>
+
+  <!-- 底部备注 -->
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 农户端</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

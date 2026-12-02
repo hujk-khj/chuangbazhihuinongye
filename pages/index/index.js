@@ -26,5 +26,12 @@ Page({
     wx.navigateTo({
       url: '/pages/tree/tree'
     })
+  },
+
+  /** 点击预约卡片：进入线下入园采摘预约 */
+  onBookingTap() {
+    wx.navigateTo({
+      url: '/pages/booking/booking'
+    })
   }
 })

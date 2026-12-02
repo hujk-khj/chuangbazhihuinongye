@@ -10,11 +10,15 @@
 
   <!-- ========== 1. 顶部标题区 ========== -->
   <view class="mine-hero">
+    <!-- 纯 CSS 装饰：金色细环 + 柔光 + 大字水印，延续首页品牌视觉 -->
     <view class="hero-ring ring-lg"></view>
     <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
 
     <view class="hero-content">
+      <text class="mine-en">MY ORCHARD</text>
       <text class="mine-title">我的</text>
+      <view class="mine-rule"></view>
       <text class="mine-sub">账号 · 足迹 · 收藏</text>
     </view>
   </view>
@@ -53,6 +57,18 @@
       <view class="oe-body">
         <text class="oe-title">我的果园</text>
         <text class="oe-desc">看看我领养的果树与每一次照料记录</text>
+      </view>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== 1.6 预约采摘入口 ========== -->
+  <view class="section orchard-section">
+    <view class="orchard-entry" hover-class="item-hover" bindtap="onBookingTap">
+      <view class="oe-icon">约</view>
+      <view class="oe-body">
+        <text class="oe-title">预约采摘</text>
+        <text class="oe-desc">每天 10:00-20:00，2 小时一场，错峰入园采摘</text>
       </view>
       <text class="item-arrow">›</text>
     </view>
@@ -119,6 +135,9 @@
     </view>
 
     <view class="card empty-card" wx:else>
+      <view class="empty-emblem">
+        <text class="emblem-char">猕</text>
+      </view>
       <text class="empty-title">还没有浏览记录</text>
       <text class="empty-desc">去商城看看当季鲜果吧</text>
       <view class="small-btn" hover-class="btn-hover" bindtap="onGoShop">进入商城</view>
@@ -166,6 +185,9 @@
     </view>
 
     <view class="card empty-card" wx:else>
+      <view class="empty-emblem">
+        <text class="emblem-char">藏</text>
+      </view>
       <text class="empty-title">还没有收藏商品</text>
       <text class="empty-desc">在商品详情页点击「收藏」，喜欢的鲜果就会出现在这里</text>
       <view class="small-btn" hover-class="btn-hover" bindtap="onGoShop">去逛逛</view>

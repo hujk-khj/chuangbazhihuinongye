@@ -7,6 +7,12 @@
     "pages/product/product",
     "pages/tree/tree",
     "pages/tree/detail",
+    "pages/booking/booking",
+    "pages/farmer/farmer",
+    "pages/farmer/ai/ai",
+    "pages/farmer/samples/samples",
+    "pages/farmer/traces/traces",
+    "pages/farmer/trace-form/trace-form",
     "pages/mine/mine"
   ],
   "window": {

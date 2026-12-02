@@ -1,0 +1,402 @@
+/* =========================================================
+   页面：农户工作台（pages/farmer/farmer.wxss）
+   设计：深林绿 + 香槟金 + 暖米白，与用户端保持统一
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(56rpx + env(safe-area-inset-bottom));
+  background-color: #F6F3EA;
+}
+
+/* ---------- 顶部 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 46rpx 36rpx 48rpx;
+  background:
+    radial-gradient(circle at 86% 8%, rgba(201, 164, 91, 0.22), transparent 44%),
+    linear-gradient(158deg, #173E2A 0%, #1B4530 46%, #2A6340 100%);
+  border-bottom-left-radius: 56rpx;
+  border-bottom-right-radius: 56rpx;
+  box-shadow: 0 18rpx 40rpx rgba(20, 54, 36, 0.16);
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(226, 198, 138, 0.22);
+}
+
+.ring-lg {
+  top: -240rpx;
+  right: -180rpx;
+  width: 560rpx;
+  height: 560rpx;
+}
+
+.ring-sm {
+  top: -130rpx;
+  right: -70rpx;
+  width: 360rpx;
+  height: 360rpx;
+  border-color: rgba(226, 198, 138, 0.14);
+}
+
+.hero-glow {
+  position: absolute;
+  right: -160rpx;
+  bottom: -260rpx;
+  width: 520rpx;
+  height: 520rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 191, 87, 0.18) 0%, rgba(233, 191, 87, 0) 68%);
+}
+
+.hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86rpx;
+  height: 86rpx;
+  margin-right: 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(145deg, #F7E9C6 0%, #DFC183 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  color: #1B4530;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 44rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(0, 0, 0, 0.18), inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.brand-name {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 4rpx;
+}
+
+.brand-en {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 17rpx;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 4rpx;
+}
+
+.switch-btn {
+  padding: 13rpx 26rpx;
+  border-radius: 999rpx;
+  background-color: rgba(9, 30, 19, 0.4);
+  border: 1rpx solid rgba(226, 198, 138, 0.5);
+  color: #F3E2BB;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.switch-hover {
+  background-color: rgba(9, 30, 19, 0.62);
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 46rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+  text-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.35);
+}
+
+.hero-sub {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  color: rgba(246, 239, 221, 0.78);
+  letter-spacing: 2rpx;
+}
+
+.hero-rule {
+  position: relative;
+  z-index: 2;
+  width: 56rpx;
+  height: 3rpx;
+  margin-top: 26rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(90deg, #E3C88A 0%, rgba(227, 200, 138, 0) 100%);
+}
+
+/* 统计 */
+.stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding: 28rpx 12rpx;
+  border-radius: 26rpx;
+  background-color: rgba(9, 30, 19, 0.32);
+  border: 1rpx solid rgba(226, 198, 138, 0.26);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.08);
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F3E2BB;
+}
+
+.stat-label {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: rgba(246, 239, 221, 0.62);
+  letter-spacing: 3rpx;
+}
+
+.stat-line {
+  width: 1rpx;
+  height: 54rpx;
+  background: linear-gradient(180deg, rgba(226, 198, 138, 0) 0%, rgba(226, 198, 138, 0.34) 50%, rgba(226, 198, 138, 0) 100%);
+}
+
+/* ---------- 分区标题 ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  padding: 44rpx 38rpx 18rpx;
+}
+
+.section-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 3rpx;
+}
+
+.section-en {
+  margin-left: 16rpx;
+  font-size: 16rpx;
+  color: #B3AC97;
+  letter-spacing: 4rpx;
+}
+
+/* ---------- 功能入口 ---------- */
+.entries {
+  padding: 0 32rpx;
+}
+
+.entry-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22rpx;
+  padding: 30rpx 26rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid #EADFC4;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFFCF4 100%);
+  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.08), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: cardRise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.entry-card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.entry-card:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.entry-hover {
+  transform: translateY(2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(20, 54, 36, 0.12);
+}
+
+/* AI 助手入口 */
+.entry-ai {
+  border: 1rpx solid #E2CFA0;
+  background: linear-gradient(135deg, #FFFDF8 0%, #F9F0DA 100%);
+}
+
+.entry-avatar {
+  flex-shrink: 0;
+  width: 92rpx;
+  height: 92rpx;
+  margin-right: 24rpx;
+  border-radius: 50%;
+  border: 3rpx solid #C9A45B;
+  box-shadow: 0 6rpx 16rpx rgba(20, 54, 36, 0.18);
+}
+
+.entry-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.entry-tag {
+  margin-left: 12rpx;
+  padding: 3rpx 14rpx;
+  border-radius: 999rpx;
+  background-color: #EADFC4;
+  font-size: 17rpx;
+  color: #7A5F29;
+  letter-spacing: 1rpx;
+}
+
+.entry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 92rpx;
+  height: 92rpx;
+  margin-right: 24rpx;
+  border-radius: 24rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.icon-gold {
+  background: linear-gradient(145deg, #F8ECD0 0%, #EBD7A5 100%);
+  color: #8A6A2B;
+  border: 1rpx solid rgba(201, 164, 91, 0.35);
+}
+
+.icon-leaf {
+  background: linear-gradient(145deg, #F3EFE2 0%, #E4DCC4 100%);
+  color: #7A6A45;
+  border: 1rpx solid rgba(154, 133, 86, 0.24);
+}
+
+.entry-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.entry-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.entry-desc {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: #7C8573;
+}
+
+.entry-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 14rpx;
+  border-radius: 50%;
+  border: 1rpx solid #EADFC4;
+  background-color: #FBF6E7;
+  font-size: 30rpx;
+  line-height: 1;
+  color: #B99B58;
+}
+
+/* ---------- 小贴士 ---------- */
+.tips-card {
+  margin: 22rpx 32rpx 0;
+  padding: 30rpx 28rpx 26rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EDE4D2;
+  background-color: rgba(255, 253, 248, 0.68);
+}
+
+.tips-title {
+  position: relative;
+  display: block;
+  margin-bottom: 14rpx;
+  padding-left: 20rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #8A6A2B;
+  letter-spacing: 2rpx;
+}
+
+.tips-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6rpx;
+  height: 22rpx;
+  margin-top: -11rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #E3C88A 0%, #C9A45B 100%);
+}
+
+.tips-item {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  line-height: 1.75;
+  color: #8A9078;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx 0;
+}
+
+.footer-line {
+  width: 46rpx;
+  height: 1rpx;
+  background-color: #DDD6C3;
+}
+
+.footer-text {
+  margin: 0 18rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+  letter-spacing: 3rpx;
+}

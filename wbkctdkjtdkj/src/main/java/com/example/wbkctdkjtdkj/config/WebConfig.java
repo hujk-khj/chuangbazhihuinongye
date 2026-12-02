@@ -49,9 +49,13 @@ public class WebConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/login", "/api/**", "/image/**", "/images/**",
                         "/css/**", "/js/**", "/favicon.ico", "/error", "/error/**");
 
-        // 用户管理：仅最高管理员
+        // 用户管理（后台账号 + 小程序账号审核与删除）：仅最高管理员
         registry.addInterceptor(new RoleInterceptor(Set.of(Role.SUPER_ADMIN)))
                 .addPathPatterns("/users", "/users/**");
+
+        // 预约采摘：经营商负责入园安排，最高管理员也可
+        registry.addInterceptor(new RoleInterceptor(Set.of(Role.SUPER_ADMIN, Role.OPERATOR)))
+                .addPathPatterns("/pick-bookings", "/pick-bookings/**");
 
         // 商品管理：销售端负责上架与维护，最高管理员也可
         registry.addInterceptor(new RoleInterceptor(Set.of(Role.SUPER_ADMIN, Role.OPERATOR)))

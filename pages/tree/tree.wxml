@@ -6,24 +6,51 @@
 
   <!-- 顶部头图 -->
   <view class="hero">
+    <view class="hero-frame"></view>
     <view class="hero-ring ring-lg"></view>
     <view class="hero-ring ring-sm"></view>
     <view class="hero-glow"></view>
 
     <view class="hero-top">
       <view class="hero-content">
-        <text class="hero-eyebrow">MY ORCHARD</text>
+        <view class="hero-eyebrow-row">
+          <view class="hero-eyebrow-line"></view>
+          <text class="hero-eyebrow">MY ORCHARD</text>
+        </view>
         <text class="hero-title">我的果园</text>
         <text class="hero-sub">认养一棵猕猴桃树，陪它从抽芽走到结果</text>
       </view>
 
-      <!-- 右侧果树：始终展示阶段图；有果树时取最成熟的一棵，没有时展示默认阶段图 -->
+      <!-- 右侧果树：沿用首页果园卡片的果树形象，始终展示 -->
       <view class="hero-tree">
-        <view class="ht-glow"></view>
-        <image class="ht-stage-img"
-               src="/images/kiwi-stage-{{heroStage}}.png"
-               mode="aspectFit"
-               binderror="onHeroImgError"></image>
+        <view class="orchard-art">
+          <view class="o-halo"></view>
+          <view class="o-soil"></view>
+          <view class="o-branch b1"></view>
+          <view class="o-branch b2"></view>
+          <view class="o-trunk"></view>
+          <view class="o-crown c1"></view>
+          <view class="o-crown c2"></view>
+          <view class="o-crown c3"></view>
+          <view class="o-crown c4"></view>
+          <view class="o-crown c5"></view>
+          <view class="o-leaf l1"></view>
+          <view class="o-leaf l2"></view>
+          <view class="o-leaf l3"></view>
+          <view class="o-leaf l4"></view>
+          <view class="o-leaf l5"></view>
+          <view class="o-leaf l6"></view>
+          <view class="o-leaf l7"></view>
+          <view class="o-leaf l8"></view>
+          <view class="o-leaf l9"></view>
+          <view class="o-fruit f1"></view>
+          <view class="o-fruit f2"></view>
+          <view class="o-fruit f3"></view>
+          <view class="o-fruit f4"></view>
+          <view class="o-grass g1"></view>
+          <view class="o-grass g2"></view>
+          <view class="o-grass g3"></view>
+        </view>
       </view>
     </view>
 
@@ -49,7 +76,10 @@
 
     <view class="section-head">
       <view class="section-left">
-        <text class="section-title">我的果树</text>
+        <view class="section-title-row">
+          <view class="section-bar"></view>
+          <text class="section-title">我的果树</text>
+        </view>
         <text class="section-sub">每一次行动都会被记下来</text>
       </view>
       <view class="adopt-link" hover-class="adopt-link-hover" bindtap="openAdopt">
@@ -77,27 +107,41 @@
             data-key="{{item.treeKey}}"
             bindtap="onTreeTap">
 
-        <view class="tree-art">
-          <view class="art-halo"></view>
-          <view class="art-soil"></view>
-          <image class="tree-stage-img" src="/images/kiwi-stage-{{item.stageImage}}.png" mode="aspectFit"></image>
+        <view class="tree-card-main">
+          <view class="tree-art">
+            <view class="art-halo"></view>
+            <view class="art-soil"></view>
+            <image class="tree-stage-img" src="/images/kiwi-stage-{{item.stageImage}}.png" mode="aspectFit"></image>
+          </view>
+
+          <view class="tree-info">
+            <view class="tree-title-row">
+              <text class="tree-name">{{item.name}}</text>
+              <text class="stage-badge stage-badge-{{item.stageIndex}}">{{item.stage}}</text>
+            </view>
+            <text class="tree-meta">{{item.variety}} · {{item.plotNo}}</text>
+            <view class="tree-stats">
+              <view class="tree-stat">
+                <text class="tree-stat-k">第 {{item.days}} 天</text>
+              </view>
+              <view class="tree-stat">
+                <text class="tree-stat-k">{{item.logCount}} 次照料</text>
+              </view>
+            </view>
+            <text class="tree-last">最近记录 {{item.lastAction}}</text>
+          </view>
+
+          <view class="tree-arrow">
+            <text class="tree-arrow-glyph">›</text>
+          </view>
         </view>
 
-        <view class="tree-info">
-          <view class="tree-title-row">
-            <text class="tree-name">{{item.name}}</text>
-            <text class="stage-badge stage-badge-{{item.stageIndex}}">{{item.stage}}</text>
+        <view class="tree-progress">
+          <view class="progress-track">
+            <view class="progress-fill" style="width: {{(item.stageIndex + 1) * 20}}%"></view>
           </view>
-          <text class="tree-meta">{{item.variety}} · {{item.plotNo}}</text>
-          <view class="tree-stats">
-            <text>第 {{item.days}} 天</text>
-            <text class="meta-dot">·</text>
-            <text>{{item.logCount}} 次照料</text>
-          </view>
-          <text class="tree-last">最近记录 {{item.lastAction}}</text>
+          <text class="progress-text">成长阶段 {{item.stageIndex + 1}} / 5</text>
         </view>
-
-        <text class="tree-arrow">›</text>
       </view>
 
       <view class="orchard-tip">
@@ -136,6 +180,67 @@
       <view class="empty-btn" hover-class="empty-btn-hover" bindtap="openAdopt">立即领养</view>
     </view>
 
+    <!-- 猕猴桃科普卡片：生长习性 / 种植知识 / 研学实践 -->
+    <view class="sci-card">
+      <!-- 右上角猕猴桃小装饰：一颗果实 + 一片切面 -->
+      <view class="sci-deco">
+        <view class="sci-kiwi-whole"></view>
+        <view class="sci-kiwi-slice"></view>
+      </view>
+
+      <view class="sci-head">
+        <view class="sci-head-left">
+          <view class="section-title-row">
+            <view class="section-bar gold"></view>
+            <text class="sci-title">猕猴桃科普</text>
+          </view>
+          <text class="sci-en">KIWI SCIENCE</text>
+        </view>
+      </view>
+
+      <!-- 标签切换 -->
+      <view class="sci-tabs">
+        <view wx:for="{{sciTabs}}"
+              wx:key="key"
+              class="sci-tab {{sciTab === item.key ? 'is-active' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onSciTabTap">{{item.label}}</view>
+      </view>
+
+      <!-- 生长习性 / 种植知识 -->
+      <view class="sci-list" wx:if="{{sciTab !== 'study'}}">
+        <view class="sci-item"
+              wx:for="{{sciTab === 'habit' ? sciHabits : sciPlanting}}"
+              wx:key="title">
+          <text class="sci-no">{{index + 1}}</text>
+          <view class="sci-body">
+            <text class="sci-item-title">{{item.title}}</text>
+            <text class="sci-item-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 研学实践：中小学研学 / 高校助农实践团 -->
+      <view class="sci-study" wx:else>
+        <view class="sci-aud">
+          <view class="sci-aud-head">
+            <text class="sci-aud-tag">中小学研学</text>
+            <text class="sci-aud-name">自然观察课</text>
+          </view>
+          <text class="sci-aud-desc">观察并记录萌芽、开花、结果的时间，完成自然笔记与果实测量任务。</text>
+        </view>
+        <view class="sci-aud">
+          <view class="sci-aud-head">
+            <text class="sci-aud-tag gold">高校助农实践团</text>
+            <text class="sci-aud-name">田间技术服务</text>
+          </view>
+          <text class="sci-aud-desc">参与修剪、授粉、测土施肥，开展助农调研并形成技术服务方案。</text>
+        </view>
+      </view>
+
+      <text class="sci-foot">科普内容供研学与助农实践参考，实际以基地种植记录为准</text>
+    </view>
+
   </view>
 
   <!-- 悬浮领养按钮 -->
@@ -150,7 +255,10 @@
     <view class="sheet-handle"></view>
     <view class="sheet-head">
       <view class="sheet-title-wrap">
-        <text class="sheet-title">领养一棵果树</text>
+        <view class="section-title-row">
+          <view class="section-bar gold"></view>
+          <text class="sheet-title">领养一棵果树</text>
+        </view>
         <text class="sheet-sub">给它起个名字，从今天开始记录成长</text>
       </view>
       <view class="sheet-close" bindtap="closeAdopt">×</view>

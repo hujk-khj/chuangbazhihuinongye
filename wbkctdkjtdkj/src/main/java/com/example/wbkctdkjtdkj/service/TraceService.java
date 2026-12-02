@@ -52,6 +52,7 @@ public class TraceService {
         record.setCare(trim(form.getCare()));
         record.setHarvesting(trim(form.getHarvesting()));
         record.setPackaging(trim(form.getPackaging()));
+        record.setQualityReport(trim(form.getQualityReport()));
         record.setSales(trim(form.getSales()));
         record.setCreatedBy(createdBy);
         record.setAuditStatus(AuditStatus.PENDING);
@@ -80,6 +81,24 @@ public class TraceService {
                 traceImageRepository.save(image);
             }
         });
+    }
+
+    /** 农户端整体保存：覆盖全部环节文字，并追加新上传的环节图片 */
+    @Transactional
+    public TraceRecord updateAll(String traceKey, TraceForm form, Map<String, List<String>> images) {
+        TraceRecord record = require(traceKey);
+        record.setProductName(trim(form.getProductName()));
+        record.setPlanting(trim(form.getPlanting()));
+        record.setFertilizing(trim(form.getFertilizing()));
+        record.setCare(trim(form.getCare()));
+        record.setHarvesting(trim(form.getHarvesting()));
+        record.setPackaging(trim(form.getPackaging()));
+        record.setQualityReport(trim(form.getQualityReport()));
+        record.setSales(trim(form.getSales()));
+        markPending(record);
+        traceRecordRepository.save(record);
+        attachImages(traceKey, images);
+        return record;
     }
 
     /** 农户补录田间环节：种植、施肥、管护、采摘 */

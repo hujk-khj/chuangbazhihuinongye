@@ -1,8 +1,8 @@
 <!-- =========================================================
      页面：登录（pages/login/login.wxml）
      结构：
-       1. 顶部品牌区：印章标识 + 品牌名 + 品牌主张
-       2. 登录卡片：登录 / 注册切换 + 用户名密码 + 提交按钮
+       1. 顶部品牌区：深绿底 + 金色细环 + 印章标识 + 品牌主张
+       2. 登录卡片：暖米白卡，登录 / 注册切换 + 用户名密码 + 提交按钮
        3. 底部备注
      ========================================================= -->
 
@@ -10,13 +10,10 @@
 
   <!-- ========== 1. 顶部品牌区 ========== -->
   <view class="hero">
+    <!-- 纯 CSS 装饰：金色细环 + 柔光，克制留白，不抢内容 -->
     <view class="hero-ring ring-lg"></view>
     <view class="hero-ring ring-sm"></view>
     <view class="hero-glow"></view>
-
-    <!-- 纯 CSS 叶片装饰 -->
-    <view class="leaf leaf-a"></view>
-    <view class="leaf leaf-b"></view>
 
     <view class="hero-content">
       <view class="hero-brand fade-up">
@@ -27,13 +24,30 @@
         </view>
       </view>
       <text class="hero-slogan fade-up delay-1">一果一码，寻味山野</text>
-      <text class="hero-sub fade-up delay-1">登录后开启你的鲜果之旅</text>
+      <view class="hero-rule fade-up delay-1"></view>
+      <text class="hero-sub fade-up delay-1">用户逛商城 · 农户进工作台</text>
+
+      <!-- 产地信息：强化高端农业品牌感 -->
+      <view class="hero-meta fade-up delay-2">
+        <text class="meta-item">秦岭北麓</text>
+        <text class="meta-dot"></text>
+        <text class="meta-item">800m 高山果园</text>
+        <text class="meta-dot"></text>
+        <text class="meta-item">晨露鲜采</text>
+      </view>
     </view>
   </view>
 
   <!-- ========== 2. 登录卡片 ========== -->
   <view class="login-wrap">
     <view class="card login-card fade-up delay-2">
+      <!-- 卡片顶部品牌小字 -->
+      <view class="card-mark">
+        <text class="mark-line"></text>
+        <text class="mark-text">MEMBER ACCESS</text>
+        <text class="mark-line"></text>
+      </view>
+
       <!-- 切换：登录 / 注册 -->
       <view class="tabs">
         <view class="tab {{mode === 'login' ? 'is-active' : ''}}"
@@ -45,6 +59,24 @@
               data-mode="register"
               bindtap="onSwitchMode">注册</view>
         <view class="tab-indicator {{mode === 'register' ? 'is-right' : ''}}"></view>
+      </view>
+
+      <!-- 注册时选择端口：普通用户 / 农户（登录时由账号角色自动判断） -->
+      <view class="role-picker" wx:if="{{mode === 'register'}}">
+        <view class="role-option {{role === 'USER' ? 'is-active' : ''}}"
+              hover-class="role-hover"
+              data-role="USER"
+              bindtap="onChooseRole">
+          <text class="role-name">普通用户</text>
+          <text class="role-desc">逛商城 · 查溯源</text>
+        </view>
+        <view class="role-option {{role === 'FARMER' ? 'is-active' : ''}}"
+              hover-class="role-hover"
+              data-role="FARMER"
+              bindtap="onChooseRole">
+          <text class="role-name">农户</text>
+          <text class="role-desc">申请审核 · 录溯源</text>
+        </view>
       </view>
 
       <view class="field">
@@ -83,11 +115,11 @@
       <view class="submit-btn {{submitting ? 'is-disabled' : ''}}"
             hover-class="btn-hover"
             bindtap="onSubmit">
-        <text>{{submitting ? '请稍候…' : (mode === 'register' ? '注册并登录' : '登录')}}</text>
+        <text>{{submitting ? '请稍候…' : (mode === 'register' ? (role === 'FARMER' ? '提交农户申请' : '注册并登录') : '登录')}}</text>
       </view>
 
       <text class="form-tip">
-        {{mode === 'register' ? '注册后自动登录，记录仅自己可见' : '没有账号？点击上方「注册」创建'}}
+        {{mode === 'register' ? (role === 'FARMER' ? '农户账号需最高管理员审核通过后才能登录' : '注册后自动登录 · 普通用户进入商城') : '没有账号？点击上方「注册」创建'}}
       </text>
     </view>
   </view>
@@ -98,5 +130,6 @@
     <text class="footer-text">助农溯源 · 从田间到餐桌</text>
     <view class="footer-line"></view>
   </view>
+  <text class="footer-sub">猕语智农 · 源自秦岭高山果园</text>
 
 </view>

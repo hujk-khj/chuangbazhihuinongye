@@ -1,0 +1,98 @@
+<!-- =========================================================
+     页面：农户工作台（pages/farmer/farmer.wxml）
+     农户账号登录后的总入口：溯源码录入 / 缺肥采集
+     ========================================================= -->
+
+<view class="page">
+
+  <!-- ========== 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-ring ring-sm"></view>
+    <view class="hero-glow"></view>
+
+    <view class="hero-top">
+      <view class="hero-brand">
+        <view class="brand-seal">猕</view>
+        <view class="brand-text">
+          <text class="brand-name">农户工作台</text>
+          <text class="brand-en">FARMER WORKSPACE</text>
+        </view>
+      </view>
+      <view class="switch-btn" hover-class="switch-hover" bindtap="onLogout">
+        <text>切换账号</text>
+      </view>
+    </view>
+
+    <text class="hero-title">{{username}}，欢迎回来</text>
+    <text class="hero-sub">手机拍照录溯源、问猕博士、采集样本</text>
+    <view class="hero-rule"></view>
+
+    <view class="stats">
+      <view class="stat">
+        <text class="stat-num">{{traceCount}}</text>
+        <text class="stat-label">溯源码</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="stat">
+        <text class="stat-num">{{sampleCount}}</text>
+        <text class="stat-label">缺肥样本</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 功能入口 ========== -->
+  <view class="section-head">
+    <text class="section-title">功能入口</text>
+    <text class="section-en">QUICK ACCESS</text>
+  </view>
+
+  <view class="entries">
+
+    <view class="entry-card entry-ai" hover-class="entry-hover" bindtap="goAi">
+      <image class="entry-avatar" src="/images/ai/mi-doctor.jpg" mode="aspectFill"></image>
+      <view class="entry-body">
+        <view class="entry-title-row">
+          <text class="entry-title">AI 农技助手 · 猕博士</text>
+          <text class="entry-tag">在线</text>
+        </view>
+        <text class="entry-desc">拍照看叶片，AI 判断缺什么肥；农业科普随时问</text>
+      </view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+    <view class="entry-card" hover-class="entry-hover" bindtap="goTraces">
+      <view class="entry-icon icon-gold">码</view>
+      <view class="entry-body">
+        <text class="entry-title">溯源码管理</text>
+        <text class="entry-desc">手机拍照记录种植、施肥、采摘等环节，一键生成溯源码</text>
+      </view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+    <view class="entry-card" hover-class="entry-hover" bindtap="goSamples">
+      <view class="entry-icon icon-leaf">拍</view>
+      <view class="entry-body">
+        <text class="entry-title">缺肥拍照采集</text>
+        <text class="entry-desc">拍摄树苗叶片并标注缺肥类型，积累识别训练样本</text>
+      </view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+  </view>
+
+  <!-- ========== 提示卡 ========== -->
+  <view class="tips-card">
+    <text class="tips-title">农户小贴士</text>
+    <text class="tips-item">· 溯源码需填写种植、施肥、采摘三个环节后才能生成</text>
+    <text class="tips-item">· 照片直接用手机拍摄即可，系统会自动压缩</text>
+    <text class="tips-item">· 生成溯源码后可保存二维码，贴到包装箱上</text>
+  </view>
+
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 农户端</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

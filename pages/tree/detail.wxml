@@ -15,22 +15,87 @@
 
     <!-- ========== 果树头图 ========== -->
     <view class="hero">
+      <view class="hero-frame"></view>
       <view class="hero-ring ring-lg"></view>
       <view class="hero-ring ring-sm"></view>
       <view class="hero-glow"></view>
 
       <view class="hero-top">
-        <text class="hero-key">{{tree.treeKey}}</text>
+        <view class="hero-key-pill">
+          <text class="hero-key">{{tree.treeKey}}</text>
+        </view>
         <text class="hero-stage">{{tree.stage}}</text>
       </view>
 
-      <view class="detail-tree">
+      <view class="detail-tree fx-{{fx}}">
         <view class="art-halo"></view>
         <view class="art-soil"></view>
         <image class="detail-stage-img" src="/images/kiwi-stage-{{tree.stageImage}}.png" mode="aspectFit"></image>
+
+        <!-- 浇水：小水壶倾斜洒水 -->
+        <view wx:if="{{fx === 'water'}}" class="fx-layer fx-can">
+          <view class="can-handle"></view>
+          <view class="can-body"></view>
+          <view class="can-spout"></view>
+          <view class="fx-drop d1"></view>
+          <view class="fx-drop d2"></view>
+          <view class="fx-drop d3"></view>
+          <view class="fx-drop d4"></view>
+          <view class="fx-drop d5"></view>
+        </view>
+
+        <!-- 施肥：小肥料袋倒出颗粒 -->
+        <view wx:elif="{{fx === 'fertilize'}}" class="fx-layer fx-fert">
+          <view class="fert-bag">
+            <view class="fert-tie"></view>
+            <text class="fert-label">肥</text>
+          </view>
+          <view class="fx-granule p1"></view>
+          <view class="fx-granule p2"></view>
+          <view class="fx-granule p3"></view>
+          <view class="fx-granule p4"></view>
+          <view class="fx-granule p5"></view>
+          <view class="fx-granule p6"></view>
+        </view>
+
+        <!-- 修剪：剪刀剪两下 -->
+        <view wx:elif="{{fx === 'prune'}}" class="fx-layer fx-scissors">
+          <view class="scissor-blade b1"></view>
+          <view class="scissor-blade b2"></view>
+          <view class="scissor-pivot"></view>
+          <view class="cut-twig t1"></view>
+          <view class="cut-twig t2"></view>
+        </view>
+
+        <view wx:elif="{{fx === 'weed'}}" class="fx-layer fx-sickle">
+          <view class="sickle-handle"></view>
+          <view class="sickle-blade"></view>
+          <view class="cut-grass g1"></view>
+          <view class="cut-grass g2"></view>
+        </view>
+
+        <view wx:elif="{{fx === 'photo'}}" class="fx-layer fx-camera">
+          <view class="cam-top"></view>
+          <view class="cam-body">
+            <view class="cam-lens"></view>
+          </view>
+          <view class="cam-flash"></view>
+        </view>
+
+        <!-- 树体闪光：浇水 / 施肥 / 除草后闪一下 -->
+        <view wx:if="{{fx === 'water' || fx === 'fertilize' || fx === 'weed'}}" class="fx-shine"></view>
+        <!-- 拍照快门白光 -->
+        <view wx:if="{{fx === 'photo'}}" class="fx-shutter"></view>
       </view>
 
       <text class="hero-name">{{tree.name}}</text>
+
+      <view class="hero-divider">
+        <view class="hero-divider-line"></view>
+        <view class="hero-divider-gem"></view>
+        <view class="hero-divider-line"></view>
+      </view>
+
       <text class="hero-meta">{{tree.variety}} · {{tree.plotNo}} · {{tree.adoptDateText}}领养</text>
 
       <view class="hero-chips">
@@ -47,23 +112,23 @@
 
       <!-- 成长阶段进度 -->
       <view class="stage-track">
-        <view class="stage-step {{tree.stageIndex >= 0 ? 'done' : ''}}">
+        <view class="stage-step {{tree.stageIndex >= 0 ? 'done' : ''}} {{tree.stageIndex === 0 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
           <text class="stage-text">幼苗</text>
         </view>
-        <view class="stage-step {{tree.stageIndex >= 1 ? 'done' : ''}}">
+        <view class="stage-step {{tree.stageIndex >= 1 ? 'done' : ''}} {{tree.stageIndex === 1 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
           <text class="stage-text">生长</text>
         </view>
-        <view class="stage-step {{tree.stageIndex >= 2 ? 'done' : ''}}">
+        <view class="stage-step {{tree.stageIndex >= 2 ? 'done' : ''}} {{tree.stageIndex === 2 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
           <text class="stage-text">开花</text>
         </view>
-        <view class="stage-step {{tree.stageIndex >= 3 ? 'done' : ''}}">
+        <view class="stage-step {{tree.stageIndex >= 3 ? 'done' : ''}} {{tree.stageIndex === 3 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
           <text class="stage-text">挂果</text>
         </view>
-        <view class="stage-step {{tree.stageIndex >= 4 ? 'done' : ''}}">
+        <view class="stage-step {{tree.stageIndex >= 4 ? 'done' : ''}} {{tree.stageIndex === 4 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
           <text class="stage-text">成熟</text>
         </view>
@@ -75,7 +140,10 @@
       <!-- ========== 照料动作 ========== -->
       <view class="section-head">
         <view class="section-left">
-          <text class="section-title">照料它</text>
+          <view class="section-title-row">
+            <view class="section-bar"></view>
+            <text class="section-title">照料它</text>
+          </view>
           <text class="section-sub">每一次行动，都会写进成长档案</text>
         </view>
       </view>
@@ -95,8 +163,12 @@
       <!-- ========== 成长记录 ========== -->
       <view class="section-head logs-head">
         <view class="section-left">
-          <text class="section-title">成长记录</text>
-          <text class="section-sub">共 {{tree.logCount}} 条，按时间倒序</text>
+          <view class="section-title-row">
+            <view class="section-bar"></view>
+            <text class="section-title">成长记录</text>
+            <text class="logs-count">{{tree.logCount}}</text>
+          </view>
+          <text class="section-sub">按时间倒序，记录它每一天的变化</text>
         </view>
       </view>
 
@@ -132,6 +204,7 @@
 
       <view wx:else class="logs-empty">
         <view class="logs-empty-art">
+          <view class="le-ring"></view>
           <view class="le-stem"></view>
           <view class="le-leaf l1"></view>
           <view class="le-leaf l2"></view>
@@ -166,18 +239,7 @@
               placeholder-class="note-placeholder"
               bindinput="onNoteInput"></textarea>
 
-    <view class="image-grid">
-      <view wx:for="{{images}}" wx:key="*this" class="image-tile">
-        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewLocalImage"></image>
-        <view class="image-remove" data-index="{{index}}" catchtap="removeImage">×</view>
-      </view>
-      <view wx:if="{{images.length < 3}}" class="image-add" bindtap="chooseImages">
-        <text class="image-add-plus">+</text>
-        <text class="image-add-text">添加照片</text>
-      </view>
-    </view>
-
-    <view class="sheet-tip">最多 3 张照片，图片会一起存入这条记录</view>
+    <view class="sheet-tip">浇水、施肥、除草每周 1 次，修剪每两周 1 次，拍照不限次数</view>
 
     <view class="sheet-btn {{submitting ? 'is-loading' : ''}}" bindtap="submitLog">
       <text>{{submitting ? '正在保存…' : '保存这次记录'}}</text>

@@ -1,7 +1,7 @@
 <!-- =========================================================
      页面：扫码溯源首页（pages/index/index.wxml）
      结构说明（自上而下共 5 个区域）：
-       1. 顶部品牌区：猕语智农 + 品牌主张 + 猕猴桃视觉
+       1. 顶部品牌区：猕语智农 + 品牌主张（大字号排版撑满版面）
        2. 商城核心区：居中「进入商城」按钮（扫码溯源移至商城页）
        3. 产品简介：数据卡 + 溯源流程 + 简介 / 产地 / 种植基地
        4. 底部备注：助农溯源，从田间到餐桌
@@ -11,19 +11,10 @@
 
   <!-- ========== 1. 顶部品牌区 ========== -->
   <view class="hero">
-    <!-- 背景装饰：金色细环 + 柔光，增强层次感，不干扰内容 -->
+    <!-- 背景装饰：金色细环 + 柔光 + 大字水印，纯 CSS 排版构成品牌感 -->
     <view class="hero-ring ring-lg"></view>
     <view class="hero-ring ring-sm"></view>
     <view class="hero-glow"></view>
-
-    <!-- 右侧猕猴桃视觉：纯 CSS 绘制，随页面轻微漂浮 -->
-    <view class="kiwi-visual">
-      <view class="kiwi-halo"></view>
-      <view class="kiwi">
-        <view class="kiwi-core"></view>
-      </view>
-      <view class="kiwi-shadow"></view>
-    </view>
 
     <!-- 我的入口：右上角，进入账号 / 浏览记录 / 收藏页 -->
     <view class="mine-entry" hover-class="mine-entry-hover" bindtap="onMineTap">
@@ -45,7 +36,15 @@
       <!-- 品牌主张 -->
       <view class="hero-slogan fade-up delay-1">
         <text class="slogan-main">一果一码，寻味山野</text>
+        <view class="slogan-rule"></view>
         <text class="slogan-sub">从枝头到餐桌，每一步都有迹可循</text>
+      </view>
+
+      <!-- 产地标签：强化高端农业品牌感 -->
+      <view class="hero-tags fade-up delay-2">
+        <text class="hero-tag">高山果园</text>
+        <text class="hero-tag">晨露鲜采</text>
+        <text class="hero-tag">全程可溯</text>
       </view>
     </view>
   </view>
@@ -53,40 +52,47 @@
   <!-- ========== 2. 商城核心区（先逛商城，再扫码溯源） ========== -->
   <view class="shop-wrap">
     <view class="shop-card fade-up delay-2">
-      <!-- 角标：强调“买得放心、全程可溯” -->
-      <view class="shop-badge">
-        <text class="badge-dot"></text>
-        <text>买得放心 · 全程可溯</text>
+      <!-- 商城卡头部：深绿底 + 香槟金排版，不用图片也撑得起版面 -->
+      <view class="shop-banner">
+        <!-- 角标：强调“买得放心、全程可溯” -->
+        <view class="shop-badge">
+          <text class="badge-dot"></text>
+          <text>买得放心 · 全程可溯</text>
+        </view>
+        <text class="shop-en">SEASONAL FRESH</text>
+        <text class="shop-title">优选商城</text>
+        <text class="shop-banner-note">当季鲜果 · 从枝头到餐桌</text>
       </view>
 
-      <text class="shop-title">优选商城</text>
-      <text class="shop-desc">先挑一份当季鲜果，收到后再扫码查看它的完整生长档案</text>
+      <view class="shop-body">
+        <text class="shop-desc">先挑一份当季鲜果，收到后再扫码查看它的完整生长档案</text>
 
-      <!-- 商城卖点：三个等宽小标签 -->
-      <view class="shop-points">
-        <view class="point">
-          <text class="point-icon">码</text>
-          <text class="point-text">一果一码</text>
+        <!-- 商城卖点：三个等宽小标签 -->
+        <view class="shop-points">
+          <view class="point">
+            <text class="point-icon">码</text>
+            <text class="point-text">一果一码</text>
+          </view>
+          <view class="point-divider"></view>
+          <view class="point">
+            <text class="point-icon">鲜</text>
+            <text class="point-text">产地直供</text>
+          </view>
+          <view class="point-divider"></view>
+          <view class="point">
+            <text class="point-icon">运</text>
+            <text class="point-text">冷链到家</text>
+          </view>
         </view>
-        <view class="point-divider"></view>
-        <view class="point">
-          <text class="point-icon">鲜</text>
-          <text class="point-text">产地直供</text>
+
+        <!-- 进入商城：扫码溯源入口已内置在商城页右下角 -->
+        <view class="shop-cta" hover-class="shop-cta-hover" bindtap="onShopTap">
+          <text class="shop-cta-text">进入商城</text>
+          <text class="shop-cta-arrow">›</text>
         </view>
-        <view class="point-divider"></view>
-        <view class="point">
-          <text class="point-icon">运</text>
-          <text class="point-text">冷链到家</text>
-        </view>
+
+        <text class="shop-tip">商城页右下角可随时扫码溯源</text>
       </view>
-
-      <!-- 进入商城：扫码溯源入口已内置在商城页右下角 -->
-      <view class="shop-cta" hover-class="shop-cta-hover" bindtap="onShopTap">
-        <text class="shop-cta-text">进入商城</text>
-        <text class="shop-cta-arrow">›</text>
-      </view>
-
-      <text class="shop-tip">商城页右下角可随时扫码溯源</text>
     </view>
   </view>
 
@@ -130,6 +136,22 @@
           <text>去我的果园</text>
           <text class="orchard-arrow">›</text>
         </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 2.6 预约采摘入口 ========== -->
+  <view class="booking-wrap">
+    <view class="booking-card fade-up delay-2" hover-class="booking-card-hover" bindtap="onBookingTap">
+      <view class="booking-seal">约</view>
+      <view class="booking-info">
+        <text class="booking-en">ORCHARD VISIT</text>
+        <text class="booking-title">预约入园采摘</text>
+        <text class="booking-desc">每天 10:00-20:00，2 小时一场，全天限 20 人</text>
+      </view>
+      <view class="booking-go">
+        <text>去预约</text>
+        <text class="booking-arrow">›</text>
       </view>
     </view>
   </view>

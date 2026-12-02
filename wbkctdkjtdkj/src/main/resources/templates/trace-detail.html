@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${record.productName} + ' · 溯源详情'">溯源详情</title>
-  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261130g)}">
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261201b)}">
 </head>
 <body>
 
@@ -13,6 +13,7 @@
 <main class="container">
   <header class="page-head">
     <div>
+      <span class="page-kicker">Trace Detail</span>
       <h1 th:text="${record.productName}">猕猴桃</h1>
       <p class="meta">
         <span th:if="${record.codeGenerated}">溯源码：<code class="key" th:text="${record.codeValue}">WBKC-XXXXXXXXXXXX</code></span>
