@@ -301,6 +301,23 @@
   border: 1rpx solid rgba(154, 133, 86, 0.24);
 }
 
+.icon-care {
+  background: linear-gradient(145deg, #EAF2E6 0%, #D8E6D0 100%);
+  color: #2A6340;
+  border: 1rpx solid rgba(42, 99, 64, 0.24);
+}
+
+.icon-fert {
+  background: linear-gradient(145deg, #FBF0D6 0%, #EDD9A9 100%);
+  color: #8A6A2B;
+  border: 1rpx solid rgba(201, 164, 91, 0.4);
+}
+
+.care-tag {
+  background-color: #C9A45B;
+  color: #FFFDF8;
+}
+
 .entry-body {
   flex: 1;
   display: flex;
@@ -337,6 +354,110 @@
   font-size: 30rpx;
   line-height: 1;
   color: #B99B58;
+}
+
+/* ---------- 硬件设备 ---------- */
+.hardware-head {
+  margin-top: 10rpx;
+}
+
+.hardware-grid {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 32rpx;
+}
+
+.hardware-card {
+  flex: 1;
+  min-width: 0;
+  padding: 24rpx 22rpx 18rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid #EADFC4;
+  background: linear-gradient(160deg, #FFFDF8 0%, #FBF6E8 100%);
+  box-shadow: 0 12rpx 26rpx rgba(20, 54, 36, 0.07), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hardware-hover {
+  transform: translateY(2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(20, 54, 36, 0.1);
+}
+
+.hardware-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hardware-icon {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.icon-camera {
+  background: linear-gradient(145deg, #EAF2E6 0%, #D8E6D0 100%);
+  color: #2A6340;
+  border: 1rpx solid rgba(42, 99, 64, 0.22);
+}
+
+.icon-soil {
+  background: linear-gradient(145deg, #F8ECD0 0%, #EBD7A5 100%);
+  color: #8A6A2B;
+  border: 1rpx solid rgba(201, 164, 91, 0.35);
+}
+
+.hardware-badge {
+  padding: 3rpx 12rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #E2CFA0;
+  background-color: #FBF3DC;
+  font-size: 16rpx;
+  color: #9A7A33;
+}
+
+.hardware-title {
+  display: block;
+  margin-top: 18rpx;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.hardware-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  line-height: 1.5;
+  color: #8A9478;
+}
+
+.hardware-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #F0E7D2;
+}
+
+.hardware-meta {
+  font-size: 17rpx;
+  color: #A9A691;
+}
+
+.hardware-arrow {
+  font-size: 26rpx;
+  line-height: 1;
+  color: #C9A45B;
 }
 
 /* ---------- 小贴士 ---------- */

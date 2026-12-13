@@ -1,0 +1,172 @@
+<!-- =========================================================
+     页面：土壤监测（pages/farmer/soil/soil.wxml）
+     硬件演示界面：土壤湿度、温度、24 小时趋势与灌溉建议
+     ========================================================= -->
+<view class="page">
+
+  <!-- ========== 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-glow"></view>
+    <view class="hero-top">
+      <view class="hero-heading">
+        <text class="hero-kicker">SOIL SENSOR</text>
+        <text class="hero-title">土壤监测</text>
+      </view>
+      <view class="hero-actions">
+        <view class="refresh-btn" hover-class="refresh-hover" bindtap="onRefresh">刷新</view>
+        <view class="demo-pill">演示模式</view>
+      </view>
+    </view>
+    <text class="hero-sub">土壤干湿度与地温，一屏掌握</text>
+
+    <view class="hero-device">
+      <view class="pulse-dot"></view>
+      <text class="device-online">传感器在线 · {{plot.name}}</text>
+      <text class="device-time">{{updatedAt}} 更新</text>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- ========== 地块切换 ========== -->
+    <scroll-view class="plot-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="plot-row">
+        <view wx:for="{{plots}}"
+              wx:key="id"
+              class="plot-chip {{activePlotId === item.id ? 'active' : ''}}"
+              hover-class="plot-chip-hover"
+              data-id="{{item.id}}"
+              bindtap="onPlotTap">
+          <text class="plot-name">{{item.name}}</text>
+          <text class="plot-moisture">{{item.moisture}}%</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ========== 实时读数 ========== -->
+    <view class="metric-grid">
+      <view class="metric-card metric-moisture">
+        <view class="metric-head">
+          <text class="metric-label">土壤湿度</text>
+          <text class="metric-state state-{{moistureState}}">{{moistureStateText}}</text>
+        </view>
+        <view class="metric-value">
+          <text class="metric-num">{{plot.moisture}}</text>
+          <text class="metric-unit">%</text>
+        </view>
+        <view class="metric-track">
+          <view class="metric-fill fill-moisture" style="width: {{plot.moisture}}%"></view>
+        </view>
+        <text class="metric-hint">适宜 {{moistureMin}}% - {{moistureMax}}%</text>
+      </view>
+
+      <view class="metric-card metric-temp">
+        <view class="metric-head">
+          <text class="metric-label">土壤温度</text>
+          <text class="metric-state state-{{tempState}}">{{tempStateText}}</text>
+        </view>
+        <view class="metric-value">
+          <text class="metric-num">{{plot.temp}}</text>
+          <text class="metric-unit">°C</text>
+        </view>
+        <view class="metric-track">
+          <view class="metric-fill fill-temp" style="width: {{tempPercent}}%"></view>
+        </view>
+        <text class="metric-hint">适宜 {{tempMin}}°C - {{tempMax}}°C</text>
+      </view>
+    </view>
+
+    <!-- ========== 24 小时趋势 ========== -->
+    <view class="section-head">
+      <text class="section-title">24 小时趋势</text>
+      <text class="section-en">TREND</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="trend-card">
+      <view class="trend-tabs">
+        <view class="trend-tab {{metric === 'moisture' ? 'active' : ''}}"
+              data-metric="moisture"
+              bindtap="onMetricTap">湿度</view>
+        <view class="trend-tab {{metric === 'temp' ? 'active' : ''}}"
+              data-metric="temp"
+              bindtap="onMetricTap">温度</view>
+        <text class="trend-unit">{{metric === 'moisture' ? '%' : '°C'}}</text>
+      </view>
+
+      <canvas canvas-id="trend" class="trend-canvas"></canvas>
+
+      <view class="trend-stats">
+        <view class="trend-stat">
+          <text class="trend-stat-num">{{stats.max}}{{stats.unit}}</text>
+          <text class="trend-stat-label">最高</text>
+        </view>
+        <view class="trend-stat-line"></view>
+        <view class="trend-stat">
+          <text class="trend-stat-num">{{stats.avg}}{{stats.unit}}</text>
+          <text class="trend-stat-label">平均</text>
+        </view>
+        <view class="trend-stat-line"></view>
+        <view class="trend-stat">
+          <text class="trend-stat-num">{{stats.min}}{{stats.unit}}</text>
+          <text class="trend-stat-label">最低</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 设备状态 ========== -->
+    <view class="section-head">
+      <text class="section-title">设备状态</text>
+      <text class="section-en">DEVICE</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="device-card">
+      <view class="device-head">
+        <view class="device-icon">土</view>
+        <view class="device-info">
+          <text class="device-name">{{plot.name}} · 土壤传感器</text>
+          <text class="device-id">{{plot.deviceId}}</text>
+        </view>
+        <view class="device-online-pill">在线</view>
+      </view>
+
+      <view class="device-rows">
+        <view class="device-row">
+          <text class="device-key">电量</text>
+          <view class="device-bar">
+            <view class="device-bar-fill" style="width: {{plot.battery}}%"></view>
+          </view>
+          <text class="device-val">{{plot.battery}}%</text>
+        </view>
+        <view class="device-row">
+          <text class="device-key">信号</text>
+          <text class="device-val">{{plot.signal}}</text>
+        </view>
+        <view class="device-row">
+          <text class="device-key">采集间隔</text>
+          <text class="device-val">{{plot.sampling}}</text>
+        </view>
+      </view>
+
+      <view class="bind-btn" hover-class="bind-hover" bindtap="onBindDevice">绑定新传感器</view>
+    </view>
+
+    <!-- ========== 智能建议 ========== -->
+    <view class="advice-card">
+      <view class="advice-head">
+        <text class="advice-kicker">智能建议</text>
+        <text class="advice-tag">演示</text>
+      </view>
+      <text class="advice-text">{{advice}}</text>
+    </view>
+
+  </view>
+
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 土壤监测</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

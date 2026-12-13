@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>土壤监测 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261204f)}">
+  <style>
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FBF1D9;
+      color: #8A6A2B;
+      font-size: 12px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .plot-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .plot-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFDF8;
+      color: #4B5A45;
+      font-size: 13px;
+      cursor: default;
+    }
+    .plot-tab.is-active {
+      background: linear-gradient(135deg, #1A4230 0%, #2A6340 100%);
+      border-color: #1A4230;
+      color: #F6F3EA;
+      box-shadow: 0 6px 16px rgba(27, 69, 48, .2);
+    }
+    .reading-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .reading-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 20px 22px;
+      background: linear-gradient(150deg, #1A4230 0%, #2A6340 100%);
+      color: #F6F3EA;
+      overflow: hidden;
+    }
+    .reading-card.warm { background: linear-gradient(150deg, #8A6A2B 0%, #C9A45B 100%); }
+    .reading-card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+    }
+    .reading-label { font-size: 12px; opacity: .85; letter-spacing: 1px; }
+    .reading-value { display: flex; align-items: baseline; gap: 6px; margin: 10px 0 4px; }
+    .reading-value b { font-size: 40px; line-height: 1; font-family: var(--serif); }
+    .reading-value span { font-size: 15px; opacity: .85; }
+    .reading-hint { font-size: 12px; opacity: .8; }
+    .chart-card { margin-top: 22px; }
+    .trend {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 200px;
+      padding: 10px 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .trend-bar {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #6FAE7F 0%, #2A6340 100%);
+      transition: opacity .2s;
+    }
+    .trend-bar:hover { opacity: .82; }
+    .trend-value { font-size: 11px; color: var(--green-700); font-weight: 600; }
+    .trend-label { display: flex; gap: 10px; margin-top: 8px; }
+    .trend-label span { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
+    .chart-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #4B5A45;
+    }
+    .chart-summary b { color: var(--green-700); }
+    .soil-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 22px; margin-top: 22px; }
+    .advice-list { margin: 0; padding: 0; list-style: none; }
+    .advice-item {
+      display: flex;
+      gap: 11px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px;
+      color: #4B5A45;
+      line-height: 1.7;
+    }
+    .advice-item:last-child { border-bottom: none; }
+    .advice-dot {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #EAF2E8;
+      color: var(--green-700);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .device-list { display: flex; flex-direction: column; gap: 10px; }
+    .device-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FFFDF8;
+    }
+    .device-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EAF2E8;
+      color: var(--green-700);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .device-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .device-info strong { font-size: 13px; color: var(--green-800); }
+    .device-info small { font-size: 12px; color: var(--muted); }
+    .device-status {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1B6B45;
+      white-space: nowrap;
+    }
+    .device-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    @media (max-width: 900px) {
+      .soil-grid { grid-template-columns: 1fr; }
+      .reading-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('soil')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Soil Monitor</span>
+      <h1>土壤监测<span class="demo-badge">演示模式</span></h1>
+      <p class="page-sub">实时查看地块土壤湿度与温度，辅助判断灌溉与施肥时机</p>
+    </div>
+  </header>
+
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">平均湿度</span>
+      <strong class="stat-value">62%</strong>
+      <span class="stat-hint">三块监测地块均值</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">平均温度</span>
+      <strong class="stat-value">21.4℃</strong>
+      <span class="stat-hint">土壤表层 10cm 温度</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">监测地块</span>
+      <strong class="stat-value">3</strong>
+      <span class="stat-hint">A / B / C 三块果园</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">设备在线</span>
+      <strong class="stat-value">3 / 3</strong>
+      <span class="stat-hint">传感器运行正常</span>
+    </div>
+  </section>
+
+  <div class="plot-tabs">
+    <span class="plot-tab is-active">A 区 · 东坡地</span>
+    <span class="plot-tab">B 区 · 西坡地</span>
+    <span class="plot-tab">C 区 · 平地</span>
+  </div>
+
+  <div class="reading-grid">
+    <div class="reading-card">
+      <span class="reading-label">土壤湿度</span>
+      <div class="reading-value"><b>62</b><span>%</span></div>
+      <span class="reading-hint">适宜 · 无需立即灌溉</span>
+    </div>
+    <div class="reading-card warm">
+      <span class="reading-label">土壤温度</span>
+      <div class="reading-value"><b>21.4</b><span>℃</span></div>
+      <span class="reading-hint">正常 · 适合根系生长</span>
+    </div>
+  </div>
+
+  <section class="card chart-card">
+    <div class="card-head">
+      <h2>24 小时湿度趋势</h2>
+      <span class="count">每小时采集</span>
+    </div>
+
+    <div class="trend">
+      <div class="trend-col"><span class="trend-value">66</span><span class="trend-bar" style="height:66%"></span></div>
+      <div class="trend-col"><span class="trend-value">65</span><span class="trend-bar" style="height:65%"></span></div>
+      <div class="trend-col"><span class="trend-value">63</span><span class="trend-bar" style="height:63%"></span></div>
+      <div class="trend-col"><span class="trend-value">61</span><span class="trend-bar" style="height:61%"></span></div>
+      <div class="trend-col"><span class="trend-value">60</span><span class="trend-bar" style="height:60%"></span></div>
+      <div class="trend-col"><span class="trend-value">58</span><span class="trend-bar" style="height:58%"></span></div>
+      <div class="trend-col"><span class="trend-value">57</span><span class="trend-bar" style="height:57%"></span></div>
+      <div class="trend-col"><span class="trend-value">59</span><span class="trend-bar" style="height:59%"></span></div>
+      <div class="trend-col"><span class="trend-value">62</span><span class="trend-bar" style="height:62%"></span></div>
+      <div class="trend-col"><span class="trend-value">64</span><span class="trend-bar" style="height:64%"></span></div>
+      <div class="trend-col"><span class="trend-value">63</span><span class="trend-bar" style="height:63%"></span></div>
+      <div class="trend-col"><span class="trend-value">62</span><span class="trend-bar" style="height:62%"></span></div>
+    </div>
+    <div class="trend-label">
+      <span>00</span><span>02</span><span>04</span><span>06</span><span>08</span><span>10</span>
+      <span>12</span><span>14</span><span>16</span><span>18</span><span>20</span><span>22</span>
+    </div>
+
+    <div class="chart-summary">
+      <span>最高湿度 <b>66%</b></span>
+      <span>平均湿度 <b>62%</b></span>
+      <span>最低湿度 <b>57%</b></span>
+      <span>温度区间 <b>19.8℃ - 23.1℃</b></span>
+    </div>
+  </section>
+
+  <div class="soil-grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>智能灌溉建议</h2>
+        <span class="count">基于当前读数</span>
+      </div>
+
+      <ul class="advice-list">
+        <li class="advice-item">
+          <span class="advice-dot">1</span>
+          <span>当前土壤湿度 62%，处于适宜区间，暂不需要灌溉，建议 12 小时后再次查看。</span>
+        </li>
+        <li class="advice-item">
+          <span class="advice-dot">2</span>
+          <span>湿度低于 45% 时建议启动滴灌，单次灌溉约 25 分钟，避免积水烂根。</span>
+        </li>
+        <li class="advice-item">
+          <span class="advice-dot">3</span>
+          <span>土壤温度 21.4℃，适合根系活动；午后高温时段避免施肥，建议清晨或傍晚进行。</span>
+        </li>
+        <li class="advice-item">
+          <span class="advice-dot">4</span>
+          <span>近期昼夜温差较大，可结合覆盖保墒减少水分蒸发。</span>
+        </li>
+      </ul>
+      <p class="form-tip">演示数据：接入真实土壤传感器后，系统会根据实时读数自动生成灌溉与施肥建议。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>设备状态</h2>
+        <span class="count">3 台在线</span>
+      </div>
+
+      <div class="device-list">
+        <div class="device-row">
+          <span class="device-icon">A</span>
+          <span class="device-info">
+            <strong>A 区土壤传感器</strong>
+            <small>电量 86% · 信号强</small>
+          </span>
+          <span class="device-status">在线</span>
+        </div>
+        <div class="device-row">
+          <span class="device-icon">B</span>
+          <span class="device-info">
+            <strong>B 区土壤传感器</strong>
+            <small>电量 74% · 信号强</small>
+          </span>
+          <span class="device-status">在线</span>
+        </div>
+        <div class="device-row">
+          <span class="device-icon">C</span>
+          <span class="device-info">
+            <strong>C 区土壤传感器</strong>
+            <small>电量 91% · 信号强</small>
+          </span>
+          <span class="device-status">在线</span>
+        </div>
+      </div>
+
+      <p class="form-tip">采集间隔 5 分钟，数据通过物联网网关回传。</p>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

@@ -223,6 +223,38 @@
   letter-spacing: 2rpx;
 }
 
+/* 名称下的口碑概览 */
+.info-rating {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14rpx;
+  padding: 7rpx 16rpx;
+  border-radius: 999rpx;
+  background-color: #FBF5E7;
+  border: 1rpx solid #EFE1C1;
+}
+
+.info-rating-star {
+  margin-right: 5rpx;
+  font-size: 20rpx;
+  line-height: 1;
+  color: #C9A45B;
+}
+
+.info-rating-score {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #A98338;
+}
+
+.info-rating-count {
+  margin-left: 6rpx;
+  font-size: 18rpx;
+  color: #B0A37F;
+  letter-spacing: 1rpx;
+}
+
 /* 价格区：价格为主，右侧印章为辅 */
 .price-row {
   display: flex;
@@ -669,6 +701,423 @@
   font-size: 20rpx;
   color: #A9A691;
   letter-spacing: 3rpx;
+}
+
+/* ---------- 商品评价 ---------- */
+.review-card {
+  padding-top: 26rpx;
+}
+
+.review-overview {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 24rpx;
+  border-radius: 22rpx;
+  border: 1rpx solid #EFE1C1;
+  background: linear-gradient(140deg, #FBF6E8 0%, #FFFDF8 62%, #F5EFE0 100%);
+}
+
+.overview-score {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 170rpx;
+  padding-right: 26rpx;
+  border-right: 1rpx solid #EADFC4;
+}
+
+.review-score {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 64rpx;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #A98338;
+}
+
+.star-line {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.star {
+  margin-right: 4rpx;
+  font-size: 28rpx;
+  line-height: 1;
+  color: #E2DCCB;
+}
+
+.star.on {
+  color: #C9A45B;
+}
+
+.star-line.small .star {
+  font-size: 22rpx;
+}
+
+.review-count {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: #9A9582;
+  letter-spacing: 1rpx;
+}
+
+.overview-bars {
+  flex: 1;
+  min-width: 0;
+  margin-left: 26rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+}
+
+.bar-label {
+  width: 24rpx;
+  text-align: right;
+  font-size: 18rpx;
+  color: #8A9378;
+}
+
+.bar-star {
+  margin: 0 8rpx 0 4rpx;
+  font-size: 16rpx;
+  line-height: 1;
+  color: #D9B96F;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background-color: #EFE8D6;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #E3C88A 0%, #C9A45B 100%);
+  transition: width 0.35s ease;
+}
+
+.bar-count {
+  width: 40rpx;
+  text-align: right;
+  font-size: 17rpx;
+  color: #A9A691;
+}
+
+.review-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx dashed #EDE4D2;
+}
+
+.review-toolbar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.review-list-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.review-list-sub {
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: #A9A691;
+  letter-spacing: 1rpx;
+}
+
+.review-write {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #D8C79B;
+  background-color: #FBF5E7;
+  color: #A98338;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.review-list {
+  border-top: none;
+}
+
+.review-item {
+  padding: 26rpx 0 8rpx;
+  border-bottom: 1rpx solid #F0EADA;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4rpx;
+}
+
+.review-item-head {
+  display: flex;
+  align-items: center;
+}
+
+.review-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #2A6340 0%, #1B4530 100%);
+  color: #F3E2BB;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.review-user {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.review-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.review-name {
+  max-width: 260rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #22301F;
+}
+
+.review-mine {
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  background-color: #EFF5EA;
+  border: 1rpx solid #DCE7D4;
+  color: #2A6340;
+  font-size: 17rpx;
+}
+
+.review-date {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: #B0AC9E;
+}
+
+.review-content {
+  display: block;
+  margin-top: 16rpx;
+  padding-left: 80rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #4F5B47;
+  letter-spacing: 1rpx;
+  word-break: break-all;
+}
+
+.review-content.placeholder {
+  color: #B3B9AC;
+}
+
+.review-more {
+  margin-top: 18rpx;
+  padding: 18rpx 0 6rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #A98338;
+  letter-spacing: 2rpx;
+}
+
+.review-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 38rpx 0 14rpx;
+  margin-top: 0;
+  border-top: none;
+}
+
+.review-empty-text {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 27rpx;
+  color: #6C7862;
+  letter-spacing: 1rpx;
+}
+
+.review-empty-sub {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+  letter-spacing: 1rpx;
+}
+
+/* 评价弹层 */
+.review-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(15, 38, 26, 0.55);
+}
+
+.review-panel {
+  width: 100%;
+  padding: 34rpx 34rpx calc(30rpx + env(safe-area-inset-bottom));
+  border-top-left-radius: 34rpx;
+  border-top-right-radius: 34rpx;
+  background-color: #FFFDF8;
+  box-shadow: 0 -16rpx 44rpx rgba(15, 38, 26, 0.22);
+  animation: sheetUp 0.26s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.panel-close {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 50rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #F5F0E3;
+  color: #8A9378;
+  font-size: 36rpx;
+}
+
+.panel-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+  letter-spacing: 1rpx;
+}
+
+.rating-picker {
+  display: flex;
+  justify-content: center;
+  margin-top: 34rpx;
+}
+
+.pick-star {
+  margin: 0 12rpx;
+  font-size: 66rpx;
+  line-height: 1;
+  color: #E2DCCB;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.pick-star.on {
+  color: #C9A45B;
+  transform: scale(1.04);
+}
+
+.rating-hint {
+  display: block;
+  margin-top: 12rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #A98338;
+  letter-spacing: 2rpx;
+}
+
+.review-input {
+  width: 100%;
+  height: 190rpx;
+  margin-top: 28rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  border: 1rpx solid #EADFC4;
+  background-color: #FBF8EF;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #22301F;
+}
+
+.input-count {
+  display: block;
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: 18rpx;
+  color: #B0AC9E;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.panel-btn {
+  flex: 1;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.panel-btn.ghost {
+  background-color: #FFFDF8;
+  border: 1rpx solid #EADFC4;
+  color: #5C6B52;
+}
+
+.panel-btn.primary {
+  background: linear-gradient(135deg, #2A6340 0%, #1B4530 100%);
+  color: #FBF3DC;
+  box-shadow: 0 10rpx 24rpx rgba(27, 69, 48, 0.24);
 }
 
 /* ---------- 加载 / 错误状态 ---------- */

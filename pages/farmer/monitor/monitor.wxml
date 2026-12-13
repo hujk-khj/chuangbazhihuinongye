@@ -1,0 +1,191 @@
+<!-- =========================================================
+     页面：果园监控（pages/farmer/monitor/monitor.wxml）
+     硬件演示界面：实时画面、抓拍、虫情巡检、告警与抓拍记录
+     ========================================================= -->
+<view class="page">
+
+  <!-- ========== 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-glow"></view>
+    <view class="hero-top">
+      <view class="hero-heading">
+        <text class="hero-kicker">ORCHARD CAMERA</text>
+        <text class="hero-title">果园监控</text>
+      </view>
+      <view class="demo-pill">演示模式</view>
+    </view>
+    <text class="hero-sub">选一块地，实时查看果树长势与虫情</text>
+
+    <view class="hero-device">
+      <view class="pulse-dot"></view>
+      <text class="device-online">{{activeCamera.online ? '设备在线' : '设备离线'}} · {{activeCamera.name}}</text>
+      <text class="device-time">{{clock}}</text>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- ========== 摄像头切换 ========== -->
+    <scroll-view class="camera-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="camera-row">
+        <view wx:for="{{cameras}}"
+              wx:key="id"
+              class="camera-chip {{activeCameraId === item.id ? 'active' : ''}} {{item.online ? '' : 'offline'}}"
+              hover-class="camera-chip-hover"
+              data-id="{{item.id}}"
+              bindtap="onCameraTap">
+          <view class="chip-dot"></view>
+          <text class="chip-name">{{item.name}}</text>
+          <text class="chip-state">{{item.online ? '在线' : '离线'}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ========== 实时画面 ========== -->
+    <view class="live-card">
+      <view class="live-stage">
+        <view class="stage-sky"></view>
+        <view class="stage-sun"></view>
+        <view class="hill hill-1"></view>
+        <view class="hill hill-2"></view>
+        <view class="ground"></view>
+
+        <!-- 两排果树 -->
+        <view class="tree-row tree-back">
+          <view wx:for="{{trees}}" wx:key="*this" class="tree tree-sm"></view>
+        </view>
+        <view class="tree-row tree-front">
+          <view wx:for="{{trees}}" wx:key="*this" class="tree"></view>
+        </view>
+
+        <view class="stage-grid"></view>
+        <view class="scan-line"></view>
+
+        <view class="live-badge">
+          <view class="live-dot"></view>
+          <text>LIVE</text>
+        </view>
+        <view class="stage-clock">{{clock}}</view>
+        <view class="stage-name">{{activeCamera.name}}</view>
+
+        <view wx:if="{{!activeCamera.online}}" class="stage-offline">
+          <view class="offline-icon">!</view>
+          <text class="offline-title">设备离线</text>
+          <text class="offline-sub">检查电源与网络后重试</text>
+        </view>
+      </view>
+
+      <view class="live-tools">
+        <view class="tool" hover-class="tool-hover" bindtap="onSnapshot">
+          <view class="tool-icon">截</view>
+          <text class="tool-label">抓拍</text>
+        </view>
+        <view class="tool {{recording ? 'tool-recording' : ''}}" hover-class="tool-hover" bindtap="onRecord">
+          <view class="tool-icon">{{recording ? '停' : '录'}}</view>
+          <text class="tool-label">{{recording ? '录制中' : '录像'}}</text>
+        </view>
+        <view class="tool" hover-class="tool-hover" bindtap="onPtz">
+          <view class="tool-icon">转</view>
+          <text class="tool-label">云台</text>
+        </view>
+        <view class="tool" hover-class="tool-hover" bindtap="onAddDevice">
+          <view class="tool-icon">+</view>
+          <text class="tool-label">设备</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 虫情巡检 ========== -->
+    <view class="section-head">
+      <text class="section-title">虫情巡检</text>
+      <text class="section-en">PEST SCAN</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="scan-card {{scanResult.hasPest ? 'has-pest' : ''}}">
+      <view class="scan-main">
+        <view class="scan-emblem">{{scanResult.hasPest ? '警' : '安'}}</view>
+        <view class="scan-text">
+          <text class="scan-title">{{scanResult.title}}</text>
+          <text class="scan-sub">{{scanResult.sub}}</text>
+        </view>
+      </view>
+      <view class="scan-btn {{scanning ? 'is-scanning' : ''}}" hover-class="scan-btn-hover" bindtap="onScan">
+        {{scanning ? '识别中…' : '重新识别'}}
+      </view>
+    </view>
+
+    <!-- ========== 告警 ========== -->
+    <view class="section-head">
+      <text class="section-title">今日告警</text>
+      <text class="section-en">ALERTS</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="alert-list">
+      <view wx:for="{{alerts}}"
+            wx:key="id"
+            class="alert-item alert-{{item.level}}"
+            hover-class="alert-hover"
+            data-camera="{{item.cameraId}}"
+            bindtap="onAlertTap">
+        <view class="alert-mark"></view>
+        <view class="alert-body">
+          <view class="alert-title-row">
+            <text class="alert-title">{{item.title}}</text>
+            <text class="alert-time">{{item.time}}</text>
+          </view>
+          <text class="alert-desc">{{item.desc}}</text>
+        </view>
+        <view class="alert-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- ========== 今日抓拍 ========== -->
+    <view class="section-head">
+      <text class="section-title">今日抓拍</text>
+      <text class="section-en">SNAPSHOTS</text>
+      <view class="section-line"></view>
+    </view>
+
+    <scroll-view class="snap-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="snap-row">
+        <view wx:for="{{snapshots}}"
+              wx:key="id"
+              class="snap-tile snap-{{index % 4}}"
+              hover-class="snap-hover"
+              bindtap="onSnapshotTap">
+          <view class="snap-scene">
+            <view class="snap-sun"></view>
+            <view class="snap-hill"></view>
+            <view class="snap-tree"></view>
+          </view>
+          <view class="snap-info">
+            <text class="snap-label">{{item.label}}</text>
+            <text class="snap-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ========== 设备接入 ========== -->
+    <view class="device-card">
+      <view class="device-left">
+        <view class="device-icon">视</view>
+        <view class="device-text">
+          <text class="device-title">监控设备</text>
+          <text class="device-desc">3 台设备 · 2 台在线 · 演示数据</text>
+        </view>
+      </view>
+      <view class="device-add" hover-class="device-add-hover" bindtap="onAddDevice">接入设备</view>
+    </view>
+
+  </view>
+
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 果园监控</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

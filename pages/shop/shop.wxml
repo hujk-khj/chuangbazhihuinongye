@@ -5,7 +5,6 @@
        2. 商品列表（封面 + 名称 + 售价 + 简介）
        3. 加载中 / 加载失败 / 空列表 状态
        4. 底部备注
-       5. 右下角扫码溯源悬浮入口（看完商品后可扫码查溯源）
      ========================================================= -->
 
 <view class="page">
@@ -134,6 +133,12 @@
           <text class="product-summary" wx:if="{{item.summary}}">{{item.summary}}</text>
           <text class="product-summary placeholder" wx:else>点击查看商品详情</text>
 
+          <view class="product-rating" wx:if="{{item.reviewCount > 0}}">
+            <text class="rating-star">★</text>
+            <text class="rating-score">{{item.reviewAverage}}</text>
+            <text class="rating-count">{{item.reviewCount}} 条评价</text>
+          </view>
+
           <view class="product-bottom">
             <view class="product-price">
               <text class="price-symbol">¥</text>
@@ -156,20 +161,7 @@
     <view class="footer-line"></view>
   </view>
 
-  <!-- ========== 5. 扫码溯源悬浮入口 ========== -->
-  <view class="scan-fab" hover-class="scan-fab-hover" bindtap="onScanTap">
-    <!-- 纯 CSS 扫码框图标（四角 + 扫描线） -->
-    <view class="scan-fab-icon">
-      <view class="fab-corner tl"></view>
-      <view class="fab-corner tr"></view>
-      <view class="fab-corner bl"></view>
-      <view class="fab-corner br"></view>
-      <view class="fab-scan-line"></view>
-    </view>
-    <text class="scan-fab-text">扫码溯源</text>
-  </view>
-
-  <!-- ========== 6. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
+  <!-- ========== 5. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
   <ai-assistant />
 
 </view>

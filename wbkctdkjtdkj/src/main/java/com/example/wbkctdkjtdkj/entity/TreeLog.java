@@ -43,6 +43,10 @@ public class TreeLog {
     @Column(columnDefinition = "TEXT")
     private String images;
 
+    /** 现场视频文件名，委托照料完成后写入 */
+    @Column(length = 120)
+    private String video;
+
     /** 记录时间 */
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -85,6 +89,14 @@ public class TreeLog {
 
     public void setImages(String images) {
         this.images = images;
+    }
+
+    public String getVideo() {
+        return video;
+    }
+
+    public void setVideo(String video) {
+        this.video = video;
     }
 
     public LocalDateTime getCreatedAt() {

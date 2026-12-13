@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品评价 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261204f)}">
+  <style>
+    .star-line { display: inline-flex; gap: 2px; color: #D8D2C2; font-size: 14px; line-height: 1; }
+    .star-line .star.is-on { color: var(--gold); }
+    .review-content {
+      max-width: 420px;
+      color: #4B5A45;
+      font-size: 13px;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+    .review-content.is-empty { color: var(--muted); }
+    .rating-number { font-size: 12px; color: var(--muted); margin-left: 6px; }
+    .table-actions form { display: inline; margin: 0; }
+    .btn.btn-mini {
+      height: auto;
+      min-height: 0;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .btn.btn-danger { color: #8B3A3A; border-color: #E3C4C4; }
+    .btn.btn-danger:hover { background: #F8E7E7; }
+    .num-gold { color: var(--gold-deep); }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('reviews')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Product Reviews</span>
+      <h1>商品评价</h1>
+      <p class="page-sub">汇总小程序用户的真实购买评价，可查看星级分布并清理违规内容</p>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">累计评价</span>
+      <strong class="stat-value" th:text="${total}">0</strong>
+      <span class="stat-hint">全部商品评价总数</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">平均评分</span>
+      <strong class="stat-value num-gold" th:text="${average}">0.0</strong>
+      <span class="stat-hint">全部评价星级均值</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">好评数</span>
+      <strong class="stat-value" th:text="${goodCount}">0</strong>
+      <span class="stat-hint">4 星及以上的评价</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">差评数</span>
+      <strong class="stat-value" th:text="${lowCount}">0</strong>
+      <span class="stat-hint">2 星及以下的评价</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>全部评价</h2>
+      <span class="count" th:text="${total} + ' 条评价'">0 条评价</span>
+    </div>
+
+    <div class="table-wrap" th:if="${not #lists.isEmpty(reviews)}">
+      <table>
+        <thead>
+        <tr>
+          <th>用户</th>
+          <th>商品</th>
+          <th>星级</th>
+          <th>评价内容</th>
+          <th>评价时间</th>
+          <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="review : ${reviews}">
+          <td><span class="account-name" th:text="${review.userName}">用户</span></td>
+          <td th:text="${productNames.containsKey(review.productId) ? productNames.get(review.productId) : '商品 #' + review.productId}">猕猴桃</td>
+          <td>
+            <span class="star-line">
+              <span class="star"
+                    th:each="i : ${#numbers.sequence(1, 5)}"
+                    th:classappend="${i <= review.rating} ? ' is-on' : ''">★</span>
+            </span>
+            <span class="rating-number" th:text="${review.rating} + ' 星'">5 星</span>
+          </td>
+          <td>
+            <div class="review-content"
+                 th:classappend="${#strings.isEmpty(review.content)} ? ' is-empty' : ''"
+                 th:text="${#strings.isEmpty(review.content) ? '用户未填写文字评价' : review.content}">
+              评价内容
+            </div>
+          </td>
+          <td th:text="${review.createdAtText}">2026-12-04</td>
+          <td>
+            <div class="table-actions">
+              <form th:action="@{'/reviews/' + ${review.id} + '/delete'}" method="post"
+                    onsubmit="return confirm('确定删除这条评价？删除后不可恢复。');">
+                <button class="btn btn-ghost btn-mini btn-danger" type="submit">删除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="form-tip" th:if="${#lists.isEmpty(reviews)}">还没有用户评价，用户在小程序购买商品后即可提交评价。</p>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+/* =========================================================
+   照料委托（pages/farmer/requests/requests.wxss）
+   深林绿 + 香槟金 + 暖米白，与农户端整体风格一致
+   ========================================================= */
+page {
+  background-color: #F6F3EA;
+}
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 720rpx 420rpx at 100% -60rpx, rgba(201, 164, 91, 0.08), transparent),
+    #F6F3EA;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 顶部 ---------- */
+.hero {
+  position: relative;
+  padding: 56rpx 40rpx 46rpx;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  left: -50rpx;
+  right: -50rpx;
+  top: -140rpx;
+  height: 340rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201, 164, 91, 0.16), transparent 70%);
+}
+
+.hero-ring {
+  position: absolute;
+  right: -30rpx;
+  top: -30rpx;
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(201, 164, 91, 0.25);
+}
+
+.hero-glow {
+  position: absolute;
+  right: 40rpx;
+  top: 60rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 164, 91, 0.2), transparent 70%);
+}
+
+.hero-title {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1B4530;
+  letter-spacing: 6rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8A9478;
+  letter-spacing: 1rpx;
+}
+
+.hero-rule {
+  width: 64rpx;
+  height: 2rpx;
+  margin-top: 22rpx;
+  background: linear-gradient(90deg, #C9A45B, rgba(201, 164, 91, 0.15));
+}
+
+.hero-count {
+  display: flex;
+  align-items: baseline;
+  margin-top: 20rpx;
+}
+
+.hero-count-num {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #C9A45B;
+}
+
+.hero-count-label {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #8A9478;
+}
+
+/* ---------- 主体 ---------- */
+.body {
+  padding: 0 30rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  margin: 26rpx 4rpx 22rpx;
+}
+
+.done-head {
+  margin-top: 46rpx;
+}
+
+.section-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.section-en {
+  margin-left: 14rpx;
+  font-size: 18rpx;
+  color: #C9A45B;
+  letter-spacing: 2rpx;
+}
+
+.section-line {
+  flex: 1;
+  height: 1rpx;
+  margin-left: 18rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0.45), transparent);
+}
+
+/* ---------- 委托卡 ---------- */
+.request-card {
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EFE8D6;
+  background-color: #FFFDF8;
+  box-shadow: 0 8rpx 22rpx rgba(27, 69, 48, 0.05);
+}
+
+.request-top {
+  display: flex;
+  align-items: center;
+}
+
+.request-badge {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.request-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.request-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.request-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+}
+
+/* 24 小时回传倒计时 */
+.deadline-pill {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 7rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  color: #A98338;
+  background-color: #FBF3DC;
+  border: 1rpx solid #EAD9A8;
+}
+
+.deadline-pill.is-overdue {
+  color: #B4543C;
+  background-color: #FCEDE8;
+  border-color: #ECC7BA;
+}
+
+.request-card.is-overdue {
+  border-color: #ECC7BA;
+  background-color: #FFFCF8;
+}
+
+.request-deadline {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  color: #B08A4E;
+}
+
+.done-pill {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #CBE0C9;
+  background-color: #EFF5EA;
+  color: #2A6340;
+  font-size: 20rpx;
+}
+
+.request-note {
+  display: block;
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background-color: #F8F4E9;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #5C6B52;
+}
+
+.request-btn {
+  margin-top: 20rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #2A6340 0%, #1B4530 100%);
+  color: #FBF3DC;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.request-btn.is-loading {
+  opacity: 0.7;
+}
+
+.request-btn-hover {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.request-video {
+  width: 100%;
+  height: 360rpx;
+  margin-top: 18rpx;
+  border-radius: 18rpx;
+}
+
+/* 动作主题色（与果树档案页一致） */
+.theme-water {
+  color: #3E739A;
+  background-color: #E9F1F7;
+}
+
+.theme-fertilize {
+  color: #9A7A33;
+  background-color: #F8EFD8;
+}
+
+.theme-weed {
+  color: #4F8A3F;
+  background-color: #E9F3E3;
+}
+
+.theme-prune {
+  color: #6B7D57;
+  background-color: #EEF1E7;
+}
+
+.theme-photo {
+  color: #7A659C;
+  background-color: #F0EBF6;
+}
+
+.theme-harvest {
+  color: #B4653F;
+  background-color: #FBE9D7;
+}
+
+/* ---------- 空状态 / 加载 ---------- */
+.loading-tip {
+  padding: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #A9A691;
+}
+
+.empty-card {
+  padding: 44rpx 30rpx;
+  border-radius: 24rpx;
+  border: 1rpx dashed #D9D0B8;
+  background-color: #FBF8EF;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  font-size: 24rpx;
+  color: #5C6B52;
+  font-weight: 600;
+}
+
+.empty-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 56rpx;
+  padding: 0 40rpx;
+}
+
+.footer-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 91, 0.4));
+}
+
+.footer-text {
+  margin: 0 20rpx;
+  font-size: 20rpx;
+  color: #B0AC9E;
+  letter-spacing: 3rpx;
+}
+
+.footer-line:last-child {
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0.4), transparent);
+}

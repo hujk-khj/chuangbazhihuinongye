@@ -37,6 +37,33 @@ image {
   box-sizing: border-box;
 }
 
+/* 页面容器：暖米白底 + 极淡的金绿光晕，让所有页面共用同一层质感 */
+.page {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 100% 0, rgba(201, 164, 91, 0.1), transparent 38%),
+    radial-gradient(circle at 0 100%, rgba(27, 69, 48, 0.05), transparent 42%);
+  background-repeat: no-repeat;
+}
+
+/* 每页顶部一条极细鎏金线，统一品牌收口 */
+.page::before {
+  content: "";
+  display: block;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 164, 91, 0.55) 50%, transparent 100%);
+}
+
+/* 图片默认块级，避免行内空隙导致卡片高度不一致 */
+image {
+  display: block;
+}
+
+/* 统一按钮按压反馈，去掉原生边框 */
+button::after {
+  border: none;
+}
+
 /* =========================================================
    公共动效
    说明：页面元素加对应 class 即可获得入场 / 悬浮动画

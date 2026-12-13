@@ -9,7 +9,9 @@ Page({
   data: {
     username: '',
     traceCount: 0,
-    sampleCount: 0
+    sampleCount: 0,
+    careCount: 0,
+    fertPendingCount: 0
   },
 
   onShow() {
@@ -48,9 +50,21 @@ Page({
 
     Promise.all([
       fetchCount('/api/farmer/traces'),
-      fetchCount('/api/farmer/samples')
-    ]).then(([traces, samples]) => {
-      this.setData({ traceCount: traces, sampleCount: samples })
+      fetchCount('/api/farmer/samples'),
+      fetchCount('/api/tree/care/pending')
+    ]).then(([traces, samples, care]) => {
+      this.setData({ traceCount: traces, sampleCount: samples, careCount: care })
+    })
+
+    // 缺肥求助：读取待用户购买的条数，用于入口角标
+    wx.request({
+      url: BASE_URL + '/api/tree/fertilizer/list',
+      timeout: 8000,
+      success: (res) => {
+        if (res.statusCode === 200 && res.data && res.data.code === 0) {
+          this.setData({ fertPendingCount: (res.data.data || {}).pendingCount || 0 })
+        }
+      }
     })
   },
 
@@ -64,6 +78,22 @@ Page({
 
   goSamples() {
     wx.navigateTo({ url: '/pages/farmer/samples/samples' })
+  },
+
+  goRequests() {
+    wx.navigateTo({ url: '/pages/farmer/requests/requests' })
+  },
+
+  goFertilizer() {
+    wx.navigateTo({ url: '/pages/farmer/fertilizer/fertilizer' })
+  },
+
+  goMonitor() {
+    wx.navigateTo({ url: '/pages/farmer/monitor/monitor' })
+  },
+
+  goSoil() {
+    wx.navigateTo({ url: '/pages/farmer/soil/soil' })
   },
 
   /** 切换账号 */

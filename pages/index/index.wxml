@@ -65,7 +65,49 @@
       </view>
 
       <view class="shop-body">
-        <text class="shop-desc">先挑一份当季鲜果，收到后再扫码查看它的完整生长档案</text>
+        <!-- 首页直接露出当季商品，第一眼就能看到真实好物 -->
+        <view class="fresh-head">
+          <view class="fresh-head-left">
+            <text class="fresh-title">本季鲜选</text>
+            <text class="fresh-sub">{{reviewTotal > 0 ? reviewTotal + ' 条真实评价 · 每一颗都可溯源' : '现摘现发 · 每一颗都可溯源'}}</text>
+          </view>
+          <view class="fresh-more" bindtap="onShopTap">全部好物 ›</view>
+        </view>
+
+        <view class="fresh-loading" wx:if="{{productsLoading}}">
+          <view class="fresh-skeleton" wx:for="{{[0, 1, 2]}}" wx:key="*this"></view>
+        </view>
+
+        <scroll-view class="fresh-scroll"
+                     wx:elif="{{products.length}}"
+                     scroll-x="{{true}}"
+                     enhanced="{{true}}"
+                     show-scrollbar="{{false}}">
+          <view class="fresh-track">
+            <view class="fresh-card fade-up"
+                  wx:for="{{products}}"
+                  wx:key="id"
+                  style="animation-delay: {{0.18 + index * 0.06}}s"
+                  hover-class="fresh-card-hover"
+                  data-id="{{item.id}}"
+                  bindtap="onProductTap">
+              <view class="fresh-cover">
+                <image class="fresh-img" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill"></image>
+                <view class="fresh-fallback" wx:else>{{item.initial}}</view>
+                <view class="fresh-tag">可溯源</view>
+              </view>
+              <text class="fresh-name">{{item.name}}</text>
+              <view class="fresh-meta">
+                <text class="fresh-price">¥{{item.priceText}}</text>
+                <text class="fresh-rating" wx:if="{{item.reviewCount > 0}}">★ {{item.reviewAverage}}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view class="fresh-empty" wx:else bindtap="loadFeaturedProducts">
+          {{productsError ? '加载失败，点此重试' : '新一季鲜果正在上架'}}
+        </view>
 
         <!-- 商城卖点：三个等宽小标签 -->
         <view class="shop-points">
@@ -85,13 +127,13 @@
           </view>
         </view>
 
-        <!-- 进入商城：扫码溯源入口已内置在商城页右下角 -->
+        <!-- 进入商城 --> 
         <view class="shop-cta" hover-class="shop-cta-hover" bindtap="onShopTap">
           <text class="shop-cta-text">进入商城</text>
           <text class="shop-cta-arrow">›</text>
         </view>
 
-        <text class="shop-tip">商城页右下角可随时扫码溯源</text>
+        <text class="shop-tip">首页右下角可随时扫码查看鲜果溯源</text>
       </view>
     </view>
   </view>
@@ -140,18 +182,24 @@
     </view>
   </view>
 
-  <!-- ========== 2.6 预约采摘入口 ========== -->
+  <!-- ========== 2.6 预约采摘入口（展示今日真实余位） ========== -->
   <view class="booking-wrap">
-    <view class="booking-card fade-up delay-2" hover-class="booking-card-hover" bindtap="onBookingTap">
+    <view class="booking-card fade-up delay-3" hover-class="booking-card-hover" bindtap="onBookingTap">
       <view class="booking-seal">约</view>
       <view class="booking-info">
         <text class="booking-en">ORCHARD VISIT</text>
         <text class="booking-title">预约入园采摘</text>
         <text class="booking-desc">每天 10:00-20:00，2 小时一场，全天限 20 人</text>
       </view>
-      <view class="booking-go">
-        <text>去预约</text>
-        <text class="booking-arrow">›</text>
+      <view class="booking-side">
+        <view class="booking-status {{bookingLeft < 0 ? 'loading' : (bookingFull ? 'full' : 'open')}}"
+              wx:if="{{bookingStatusText}}">
+          {{bookingStatusText}}
+        </view>
+        <view class="booking-go">
+          <text>去预约</text>
+          <text class="booking-arrow">›</text>
+        </view>
       </view>
     </view>
   </view>
@@ -228,11 +276,24 @@
   <!-- ========== 4. 底部备注 ========== -->
   <view class="footer">
     <view class="footer-line"></view>
-    <text class="footer-text">助农溯源 · 从田间到餐桌</text>
+    <text class="footer-text">猕语智农 · 助农溯源，从田间到餐桌</text>
     <view class="footer-line"></view>
   </view>
 
-  <!-- ========== 5. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
+  <!-- ========== 5. 扫码溯源悬浮入口：首页常驻 ========== -->
+  <view class="scan-fab" hover-class="scan-fab-hover" bindtap="onScanTap">
+    <!-- 纯 CSS 扫码框图标（四角 + 扫描线） -->
+    <view class="scan-fab-icon">
+      <view class="fab-corner tl"></view>
+      <view class="fab-corner tr"></view>
+      <view class="fab-corner bl"></view>
+      <view class="fab-corner br"></view>
+      <view class="fab-scan-line"></view>
+    </view>
+    <text class="scan-fab-text">扫码溯源</text>
+  </view>
+
+  <!-- ========== 6. AI 智能助手：左下角小人，点击识别果子成熟度 ========== -->
   <ai-assistant />
 
 </view>

@@ -135,12 +135,22 @@ a {
 
 .nav-links {
   flex: 1;
+  min-width: 0;
   display: flex;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 隐藏导航横向滚动条，避免顶部栏出现一条突兀的灰条 */
+.nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-links a {
   position: relative;
+  flex-shrink: 0;
   padding: 8px 16px;
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.72);
@@ -166,6 +176,7 @@ a {
   align-items: center;
   gap: 12px;
   margin-left: auto;
+  flex-shrink: 0;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.82);
   white-space: nowrap;
@@ -4556,3 +4567,31 @@ tbody tr:hover td {
     letter-spacing: 3px;
   }
 }
+
+/* =========================================================
+   登录页窄屏兜底（放在文件末尾，避免被前面的重复定义覆盖）
+   ========================================================= */
+@media (max-width: 900px) {
+  .login-page {
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+
+  .login-shell {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 26px;
+  }
+
+  /* 窄屏隐藏左侧品牌展示区，只保留登录卡片 */
+  .login-visual {
+    display: none;
+  }
+
+  .login-card {
+    padding: 36px 26px 30px;
+    border-left: 0;
+  }
+}
+

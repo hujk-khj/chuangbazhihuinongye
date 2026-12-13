@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "农户协同任务",
+  "navigationBarBackgroundColor": "#1B4530",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light"
+}

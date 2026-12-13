@@ -76,6 +76,14 @@
 
         <text class="product-name">{{product.name}}</text>
 
+        <!-- 口碑概览：其他用户的星级与评价数 -->
+        <view class="info-rating">
+          <text class="info-rating-star">★</text>
+          <text class="info-rating-score">{{reviewCount > 0 ? reviewAverageText : '暂无评分'}}</text>
+          <text class="info-rating-count" wx:if="{{reviewCount > 0}}">· {{reviewCount}} 条用户评价</text>
+          <text class="info-rating-count" wx:else>· 购买后可评价</text>
+        </view>
+
         <view class="price-row">
           <view class="price-block">
             <text class="price-label">基地直供价</text>
@@ -115,7 +123,81 @@
       </view>
     </view>
 
-    <!-- 4. 关联溯源 -->
+    <!-- 4. 商品评价 -->
+    <view class="section">
+      <view class="sec-head">
+        <text class="sec-title">商品评价</text>
+        <text class="sec-en">REVIEWS</text>
+        <view class="sec-line"></view>
+      </view>
+
+      <view class="card review-card">
+        <!-- 评分总览：平均分 + 五星分布，一眼看到其他用户的反馈 -->
+        <view class="review-overview" wx:if="{{reviewCount > 0}}">
+          <view class="overview-score">
+            <text class="review-score">{{reviewAverageText}}</text>
+            <view class="star-line">
+              <text class="star {{item.on ? 'on' : ''}}" wx:for="{{averageStars}}" wx:key="key">★</text>
+            </view>
+            <text class="review-count">{{reviewCount}} 条评价</text>
+          </view>
+          <view class="overview-bars">
+            <view class="bar-row" wx:for="{{reviewDistribution}}" wx:key="star">
+              <text class="bar-label">{{item.star}}</text>
+              <text class="bar-star">★</text>
+              <view class="bar-track">
+                <view class="bar-fill" style="width: {{item.percent}}%"></view>
+              </view>
+              <text class="bar-count">{{item.count}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="review-toolbar">
+          <view class="review-toolbar-text">
+            <text class="review-list-title">大家的评价</text>
+            <text class="review-list-sub">{{reviewCount > 0 ? '来自真实购买用户' : '还没有人评价，来做第一个'}}</text>
+          </view>
+          <view class="review-write" hover-class="btn-hover" bindtap="onWriteReviewTap">
+            {{reviewActionText}}
+          </view>
+        </view>
+
+        <view class="review-list" wx:if="{{reviews.length}}">
+          <view class="review-item" wx:for="{{displayReviews}}" wx:key="id">
+            <view class="review-item-head">
+              <view class="review-avatar">{{item.initial}}</view>
+              <view class="review-user">
+                <view class="review-name-row">
+                  <text class="review-name">{{item.userName}}</text>
+                  <text class="review-mine" wx:if="{{item.mine}}">我的</text>
+                </view>
+                <text class="review-date">{{item.createdAt}}</text>
+              </view>
+              <view class="star-line small">
+                <text class="star {{star.on ? 'on' : ''}}"
+                      wx:for="{{item.stars}}"
+                      wx:for-item="star"
+                      wx:key="key">★</text>
+              </view>
+            </view>
+            <text class="review-content" wx:if="{{item.content}}">{{item.content}}</text>
+            <text class="review-content placeholder" wx:else>用户只留下了星级评价</text>
+          </view>
+
+          <view class="review-more" wx:if="{{reviews.length > 3 && !reviewExpanded}}" bindtap="expandReviews">
+            查看全部 {{reviews.length}} 条评价
+          </view>
+        </view>
+
+        <view class="review-empty" wx:else>
+          <text class="review-empty-text">暂无评价</text>
+          <text class="review-empty-sub">购买后即可为这件商品打分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 5. 关联溯源 -->
     <view class="section" wx:if="{{product.traceKey}}">
       <view class="sec-head">
         <text class="sec-title">商品溯源</text>
@@ -174,5 +256,40 @@
     </view>
 
   </block>
+
+  <!-- 评价弹层：仅购买过该商品的用户可以提交 -->
+  <view class="review-mask" wx:if="{{reviewOpen}}" bindtap="closeReview">
+    <view class="review-panel" catchtap="noop">
+      <view class="panel-head">
+        <text class="panel-title">{{reviewed ? '修改评价' : '写评价'}}</text>
+        <text class="panel-close" bindtap="closeReview">×</text>
+      </view>
+      <text class="panel-sub">真实购买评价 · 提交后仍可修改</text>
+
+      <view class="rating-picker">
+        <text class="pick-star {{item <= formRating ? 'on' : ''}}"
+              wx:for="{{scoreOptions}}"
+              wx:key="*this"
+              data-score="{{item}}"
+              bindtap="onRatingTap">★</text>
+      </view>
+      <text class="rating-hint">{{ratingHint}}</text>
+
+      <textarea class="review-input"
+                value="{{formContent}}"
+                maxlength="200"
+                cursor-spacing="24"
+                placeholder="说说口感、包装或物流体验（选填）"
+                bindinput="onReviewInput"></textarea>
+      <text class="input-count">{{formContent.length}}/200</text>
+
+      <view class="panel-actions">
+        <view class="panel-btn ghost" hover-class="btn-hover" bindtap="closeReview">取消</view>
+        <view class="panel-btn primary" hover-class="btn-hover" bindtap="submitReview">
+          {{submitting ? '提交中…' : '提交评价'}}
+        </view>
+      </view>
+    </view>
+  </view>
 
 </view>

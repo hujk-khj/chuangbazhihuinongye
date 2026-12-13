@@ -1,0 +1,100 @@
+<!-- =========================================================
+     页面：农户协同任务（pages/farmer/requests/requests.wxml）
+     农户端：接收用户每次照料后自动同步的任务，24 小时内上传现场视频回传
+     ========================================================= -->
+<view class="page">
+
+  <!-- ========== 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-ring ring-lg"></view>
+    <view class="hero-glow"></view>
+    <text class="hero-title">农户协同任务</text>
+    <text class="hero-sub">用户每次照料都会同步到这里，请在 24 小时内回传现场视频</text>
+    <view class="hero-rule"></view>
+    <view class="hero-count">
+      <text class="hero-count-num">{{pending.length}}</text>
+      <text class="hero-count-label">笔待回传</text>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- ========== 待处理 ========== -->
+    <view class="section-head">
+      <text class="section-title">待回传</text>
+      <text class="section-en">PENDING</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-tip">正在加载…</view>
+
+    <block wx:elif="{{pending.length}}">
+      <view wx:for="{{pending}}" wx:key="id" class="request-card {{item.expired ? 'is-overdue' : ''}}">
+        <view class="request-top">
+          <view class="request-badge theme-{{item.theme}}">{{item.glyph}}</view>
+          <view class="request-info">
+            <text class="request-title">用户已完成{{item.actionName}} · {{item.treeName}}</text>
+            <text class="request-meta">{{item.userName}} · {{item.timeText}} 提交</text>
+          </view>
+          <view class="deadline-pill {{item.expired ? 'is-overdue' : ''}}">
+            {{item.expired ? '已超时' : item.remainText}}
+          </view>
+        </view>
+        <text class="request-note" wx:if="{{item.note}}">用户留言：{{item.note}}</text>
+        <text class="request-deadline">请最晚在 {{item.deadlineText}} 前回传现场视频</text>
+        <view class="request-btn {{uploadingId === item.id ? 'is-loading' : ''}}"
+              hover-class="request-btn-hover"
+              data-id="{{item.id}}"
+              bindtap="uploadVideo">
+          {{uploadingId === item.id ? '视频上传中…' : '拍摄 / 选择视频，完成回传'}}
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-card">
+      <text class="empty-title">暂时没有待回传任务</text>
+      <text class="empty-sub">用户在果树档案里浇水、施肥、除草、修剪或拍照后，任务会实时出现在这里</text>
+    </view>
+
+    <!-- ========== 最近已完成 ========== -->
+    <view class="section-head done-head">
+      <text class="section-title">最近已回传</text>
+      <text class="section-en">DONE</text>
+      <view class="section-line"></view>
+    </view>
+
+    <block wx:if="{{done.length}}">
+      <view wx:for="{{done}}" wx:key="id" class="request-card done">
+        <view class="request-top">
+          <view class="request-badge theme-{{item.theme}}">{{item.glyph}}</view>
+          <view class="request-info">
+            <text class="request-title">已回传{{item.actionName}} · {{item.treeName}}</text>
+            <text class="request-meta">{{item.userName}} · 完成于 {{item.doneTimeText}}</text>
+          </view>
+          <view class="done-pill" data-id="{{item.id}}" bindtap="toggleVideo">
+            {{playingId === item.id ? '收起视频' : '看视频'}}
+          </view>
+        </view>
+        <text class="request-note" wx:if="{{item.replyNote}}">处理说明：{{item.replyNote}}</text>
+        <video wx:if="{{playingId === item.id}}"
+               class="request-video"
+               src="{{item.videoUrl}}"
+               controls
+               object-fit="cover"></video>
+      </view>
+    </block>
+
+    <view wx:else class="empty-card">
+      <text class="empty-title">还没有回传记录</text>
+      <text class="empty-sub">完成第一笔协同任务后，视频会保存在这里</text>
+    </view>
+
+  </view>
+
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 农户端</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

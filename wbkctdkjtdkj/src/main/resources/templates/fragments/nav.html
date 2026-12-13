@@ -24,6 +24,16 @@
          th:classappend="${active == 'pick-bookings'} ? 'is-active' : ''">预约采摘</a>
       <a th:href="@{/products}" th:if="${session.loginUser.canManageProducts}"
          th:classappend="${active == 'products'} ? 'is-active' : ''">商品管理</a>
+      <a th:href="@{/reviews}" th:if="${session.loginUser.superAdmin}"
+         th:classappend="${active == 'reviews'} ? 'is-active' : ''">评价管理</a>
+      <a th:href="@{/care-requests}" th:if="${session.loginUser.superAdmin}"
+         th:classappend="${active == 'care-requests'} ? 'is-active' : ''">照料委托</a>
+      <a th:href="@{/samples}" th:if="${session.loginUser.superAdmin}"
+         th:classappend="${active == 'samples'} ? 'is-active' : ''">缺肥样本</a>
+      <a th:href="@{/monitor}" th:if="${session.loginUser.superAdmin}"
+         th:classappend="${active == 'monitor'} ? 'is-active' : ''">果园监控</a>
+      <a th:href="@{/soil}" th:if="${session.loginUser.superAdmin}"
+         th:classappend="${active == 'soil'} ? 'is-active' : ''">土壤监测</a>
       <a th:href="@{/analytics}" th:if="${session.loginUser.canViewAnalytics}"
          th:classappend="${active == 'analytics'} ? 'is-active' : ''">数据分析</a>
       <a th:href="@{/users}" th:if="${session.loginUser.canManageUsers}"

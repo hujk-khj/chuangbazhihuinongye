@@ -1,0 +1,587 @@
+/* =========================================================
+   土壤监测（pages/farmer/soil/soil.wxss）
+   深林绿 + 香槟金 + 暖米白，硬件演示界面
+   ========================================================= */
+page {
+  background-color: #F6F3EA;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 760rpx 440rpx at 0% -80rpx, rgba(62, 115, 154, 0.07), transparent),
+    #F6F3EA;
+}
+
+/* ---------- 顶部 ---------- */
+.hero {
+  position: relative;
+  padding: 44rpx 36rpx 34rpx;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  right: -80rpx;
+  top: -100rpx;
+  width: 380rpx;
+  height: 380rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 164, 91, 0.16), transparent 68%);
+}
+
+.hero-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-kicker {
+  font-size: 18rpx;
+  color: #B08A45;
+  letter-spacing: 4rpx;
+}
+
+.hero-title {
+  margin-top: 8rpx;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #1B4530;
+  letter-spacing: 6rpx;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.refresh-btn {
+  margin-right: 12rpx;
+  padding: 7rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #C9A45B;
+  background-color: #FFFDF8;
+  font-size: 18rpx;
+  color: #8A6A2B;
+  letter-spacing: 1rpx;
+  transition: transform 0.15s ease;
+}
+
+.refresh-hover {
+  transform: scale(0.95);
+}
+
+.demo-pill {
+  padding: 7rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #E2CFA0;
+  background-color: #FBF3DC;
+  font-size: 18rpx;
+  color: #9A7A33;
+  letter-spacing: 1rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8A9478;
+  letter-spacing: 1rpx;
+}
+
+.hero-device {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.pulse-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #4F8A5F;
+  box-shadow: 0 0 0 6rpx rgba(79, 138, 95, 0.14);
+}
+
+.device-online {
+  margin-left: 14rpx;
+  font-size: 20rpx;
+  color: #5C6B52;
+}
+
+.device-time {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: #A9A691;
+}
+
+/* ---------- 地块切换 ---------- */
+.plot-scroll {
+  width: 100%;
+  margin-top: 8rpx;
+  white-space: nowrap;
+}
+
+.plot-row {
+  display: inline-flex;
+  padding: 0 30rpx 6rpx;
+}
+
+.plot-chip {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #E7DFCB;
+  background-color: #FFFDF8;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.plot-chip-hover {
+  transform: scale(0.97);
+}
+
+.plot-chip.active {
+  border-color: #2A6340;
+  background-color: #1B4530;
+}
+
+.plot-name {
+  font-size: 22rpx;
+  color: #3A4736;
+  letter-spacing: 1rpx;
+}
+
+.plot-chip.active .plot-name {
+  color: #FBF3DC;
+}
+
+.plot-moisture {
+  margin-top: 4rpx;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #8A9478;
+}
+
+.plot-chip.active .plot-moisture {
+  color: #C9A45B;
+}
+
+/* ---------- 实时读数 ---------- */
+.metric-grid {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx 0;
+}
+
+.metric-card {
+  flex: 1;
+  min-width: 0;
+  padding: 24rpx 22rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EFE8D6;
+  background-color: #FFFDF8;
+  box-shadow: 0 10rpx 24rpx rgba(20, 54, 36, 0.05);
+}
+
+.metric-moisture {
+  background: linear-gradient(160deg, #F7FAF6 0%, #FFFDF8 70%);
+}
+
+.metric-temp {
+  background: linear-gradient(160deg, #FDF8EE 0%, #FFFDF8 70%);
+}
+
+.metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: 21rpx;
+  color: #5C6B52;
+  letter-spacing: 1rpx;
+}
+
+.metric-state {
+  padding: 3rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 17rpx;
+}
+
+.state-normal {
+  background-color: #EDF4E8;
+  color: #2A6340;
+}
+
+.state-dry {
+  background-color: #FBF3DC;
+  color: #9A7A33;
+}
+
+.state-wet {
+  background-color: #E9F1F7;
+  color: #3E739A;
+}
+
+.state-low {
+  background-color: #E9F1F7;
+  color: #3E739A;
+}
+
+.state-high {
+  background-color: #FBEDE9;
+  color: #B4653F;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  margin-top: 14rpx;
+}
+
+.metric-num {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 58rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: #1B4530;
+}
+
+.metric-unit {
+  margin-left: 4rpx;
+  font-size: 22rpx;
+  color: #8A9478;
+}
+
+.metric-track {
+  height: 10rpx;
+  margin-top: 18rpx;
+  border-radius: 999rpx;
+  background-color: #F0EBDD;
+  overflow: hidden;
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  transition: width 0.4s ease;
+}
+
+.fill-moisture {
+  background: linear-gradient(90deg, #7FA98F 0%, #3E739A 100%);
+}
+
+.fill-temp {
+  background: linear-gradient(90deg, #E3C88A 0%, #C0803F 100%);
+}
+
+.metric-hint {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 18rpx;
+  color: #A9A691;
+}
+
+/* ---------- 区块标题 ---------- */
+.section-head {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 34rpx 20rpx;
+}
+
+.section-title {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.section-en {
+  margin-left: 14rpx;
+  font-size: 17rpx;
+  color: #C9A45B;
+  letter-spacing: 2rpx;
+}
+
+.section-line {
+  flex: 1;
+  height: 1rpx;
+  margin-left: 18rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0.45), transparent);
+}
+
+/* ---------- 趋势 ---------- */
+.trend-card {
+  margin: 0 30rpx;
+  padding: 24rpx 28rpx 20rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EFE8D6;
+  background-color: #FFFDF8;
+  box-shadow: 0 10rpx 24rpx rgba(20, 54, 36, 0.05);
+}
+
+.trend-tabs {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.trend-tab {
+  margin-right: 12rpx;
+  padding: 9rpx 24rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #E7DFCB;
+  background-color: #FBF8EF;
+  font-size: 20rpx;
+  color: #5C6B52;
+  letter-spacing: 1rpx;
+  transition: all 0.15s ease;
+}
+
+.trend-tab.active {
+  border-color: #1B4530;
+  background-color: #1B4530;
+  color: #FBF3DC;
+}
+
+.trend-unit {
+  margin-left: auto;
+  font-size: 18rpx;
+  color: #B0AC9E;
+}
+
+.trend-canvas {
+  width: 100%;
+  height: 280rpx;
+}
+
+.trend-stats {
+  display: flex;
+  align-items: center;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #F1ECDD;
+}
+
+.trend-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trend-stat-num {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #22301F;
+}
+
+.trend-stat-label {
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  color: #A9A691;
+  letter-spacing: 1rpx;
+}
+
+.trend-stat-line {
+  width: 1rpx;
+  height: 34rpx;
+  background-color: #F0EBDD;
+}
+
+/* ---------- 设备状态 ---------- */
+.device-card {
+  margin: 0 30rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EADFC4;
+  background: linear-gradient(140deg, #FBF6E8 0%, #FFFDF8 72%);
+}
+
+.device-head {
+  display: flex;
+  align-items: center;
+}
+
+.device-icon {
+  flex-shrink: 0;
+  width: 68rpx;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #F8EFD8;
+  color: #9A7A33;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.device-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.device-name {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #22301F;
+}
+
+.device-id {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: #A9A691;
+  letter-spacing: 1rpx;
+}
+
+.device-online-pill {
+  flex-shrink: 0;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #CBE0C9;
+  background-color: #EFF5EA;
+  color: #2A6340;
+  font-size: 17rpx;
+}
+
+.device-rows {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0E7D2;
+}
+
+.device-row {
+  display: flex;
+  align-items: center;
+  min-height: 46rpx;
+}
+
+.device-key {
+  width: 130rpx;
+  font-size: 20rpx;
+  color: #8A9478;
+}
+
+.device-bar {
+  flex: 1;
+  height: 8rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background-color: #F0EBDD;
+  overflow: hidden;
+}
+
+.device-bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #8FAE7E, #2A6340);
+}
+
+.device-val {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: #3A4736;
+}
+
+.bind-btn {
+  margin-top: 20rpx;
+  height: 66rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  border: 1rpx solid #C9A45B;
+  background-color: #FFFDF8;
+  color: #8A6A2B;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  transition: transform 0.15s ease;
+}
+
+.bind-hover {
+  transform: scale(0.98);
+}
+
+/* ---------- 智能建议 ---------- */
+.advice-card {
+  margin: 28rpx 30rpx 0;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #E2CFA0;
+  background: linear-gradient(135deg, #FBF3DC 0%, #FFFDF8 78%);
+}
+
+.advice-head {
+  display: flex;
+  align-items: center;
+}
+
+.advice-kicker {
+  font-size: 19rpx;
+  color: #9A7A33;
+  letter-spacing: 3rpx;
+}
+
+.advice-tag {
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background-color: #EADFC4;
+  font-size: 16rpx;
+  color: #8A6A2B;
+}
+
+.advice-text {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #4C5A44;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 52rpx;
+  padding: 0 40rpx;
+}
+
+.footer-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 91, 0.4));
+}
+
+.footer-text {
+  margin: 0 20rpx;
+  font-size: 19rpx;
+  color: #B0AC9E;
+  letter-spacing: 3rpx;
+}
+
+.footer-line:last-child {
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0.4), transparent);
+}

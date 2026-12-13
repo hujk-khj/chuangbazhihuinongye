@@ -12,6 +12,10 @@
     "pages/farmer/ai/ai",
     "pages/farmer/samples/samples",
     "pages/farmer/traces/traces",
+    "pages/farmer/requests/requests",
+    "pages/farmer/fertilizer/fertilizer",
+    "pages/farmer/monitor/monitor",
+    "pages/farmer/soil/soil",
     "pages/farmer/trace-form/trace-form",
     "pages/mine/mine"
   ],

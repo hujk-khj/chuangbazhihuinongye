@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * 树苗缺肥识别训练样本
@@ -18,6 +19,8 @@ import java.time.LocalDateTime;
 @Table(name = "tree_sample")
 public class TreeSample {
 
+    private static final DateTimeFormatter DATE_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -88,5 +91,10 @@ public class TreeSample {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    /** 页面展示用的上传时间 */
+    public String getCreatedAtText() {
+        return createdAt == null ? "" : createdAt.format(DATE_TIME_FORMATTER);
     }
 }

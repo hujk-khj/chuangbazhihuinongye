@@ -1,0 +1,74 @@
+Starting a Gradle Daemon, 4 busy and 3 incompatible and 4 stopped Daemons could not be reused, use --status for details
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-04T17:33:12.070+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] c.e.w.WbkctdkjtdkjApplication            : Starting WbkctdkjtdkjApplication using Java 17.0.21 with PID 1588 (D:\chuangbazhihuinongye\chuangbazhihuinongye\wbkctdkjtdkj\build\classes\java\main started by 24233 in D:\chuangbazhihuinongye\chuangbazhihuinongye\wbkctdkjtdkj)
+2026-12-04T17:33:12.072+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] c.e.w.WbkctdkjtdkjApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T17:33:12.598+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-04T17:33:12.667+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 62 ms. Found 15 JPA repository interfaces.
+2026-12-04T17:33:13.162+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-04T17:33:13.178+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T17:33:13.178+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-04T17:33:13.243+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1122 ms
+2026-12-04T17:33:13.379+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-04T17:33:13.445+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-04T17:33:13.866+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-04T17:33:13.900+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-04T17:33:14.038+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@22361e23
+2026-12-04T17:33:14.040+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-04T17:33:14.123+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://127.0.0.1:3306/wbkc?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: wbkc/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-04T17:33:15.100+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-04T17:33:15.344+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-04T17:33:15.394+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-04T17:33:16.497+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-04T17:33:16.500+08:00  INFO 1588 --- [wbkctdkjtdkj] [           main] c.e.w.WbkctdkjtdkjApplication            : Started WbkctdkjtdkjApplication in 4.763 seconds (process running for 5.111)
+2026-12-04T17:33:53.505+08:00  INFO 1588 --- [wbkctdkjtdkj] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T17:33:53.505+08:00  INFO 1588 --- [wbkctdkjtdkj] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T17:33:53.506+08:00  INFO 1588 --- [wbkctdkjtdkj] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-04T18:33:16.633+08:00  WARN 1588 --- [wbkctdkjtdkj] [nio-8080-exec-7] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.multipart.MaxUploadSizeExceededException: Maximum upload size exceeded]
+2026-12-04T18:33:16.651+08:00  WARN 1588 --- [wbkctdkjtdkj] [nio-8080-exec-7] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.multipart.MaxUploadSizeExceededException: Maximum upload size exceeded]
+2026-12-04T19:40:09.355+08:00  WARN 1588 --- [wbkctdkjtdkj] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m53s438ms908?s800ns).
+
+Failed connection handshake with /127.0.0.1:46694: Did not receive connection preamble
+Failed connection handshake with /127.0.0.1:2258: Did not receive connection preamble
+
+> Task :bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':bootRun' (registered by plugin 'org.springframework.boot').
+> Process 'command 'D:\java\jdk-17.0.21+9\bin\java.exe'' finished with non-zero exit value -1 (NTSTATUS 0xFFFFFFFF)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2h 23m 17s
+4 actionable tasks: 2 executed, 2 up-to-date

@@ -25,7 +25,7 @@
     </view>
 
     <text class="hero-title">{{username}}，欢迎回来</text>
-    <text class="hero-sub">手机拍照录溯源、问猕博士、采集样本</text>
+    <text class="hero-sub">手机拍照录溯源、问猕博士、看监控与土壤数据</text>
     <view class="hero-rule"></view>
 
     <view class="stats">
@@ -79,6 +79,64 @@
       <view class="entry-arrow">›</view>
     </view>
 
+    <view class="entry-card" hover-class="entry-hover" bindtap="goRequests">
+      <view class="entry-icon icon-care">托</view>
+      <view class="entry-body">
+        <view class="entry-title-row">
+          <text class="entry-title">农户协同任务</text>
+          <text class="entry-tag care-tag" wx:if="{{careCount > 0}}">{{careCount}} 笔待回传</text>
+        </view>
+        <text class="entry-desc">用户每次照料自动同步到这里，24 小时内回传现场视频</text>
+      </view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+    <view class="entry-card" hover-class="entry-hover" bindtap="goFertilizer">
+      <view class="entry-icon icon-fert">肥</view>
+      <view class="entry-body">
+        <view class="entry-title-row">
+          <text class="entry-title">缺肥求助</text>
+          <text class="entry-tag care-tag" wx:if="{{fertPendingCount > 0}}">{{fertPendingCount}} 条待购买</text>
+        </view>
+        <text class="entry-desc">巡园判断果树缺什么肥，通知用户购买对应肥料</text>
+      </view>
+      <view class="entry-arrow">›</view>
+    </view>
+
+  </view>
+
+  <!-- ========== 硬件设备 ========== -->
+  <view class="section-head hardware-head">
+    <text class="section-title">硬件设备</text>
+    <text class="section-en">DEVICES</text>
+  </view>
+
+  <view class="hardware-grid">
+    <view class="hardware-card" hover-class="hardware-hover" bindtap="goMonitor">
+      <view class="hardware-top">
+        <view class="hardware-icon icon-camera">视</view>
+        <text class="hardware-badge">演示</text>
+      </view>
+      <text class="hardware-title">果园监控</text>
+      <text class="hardware-desc">实时看果树，识别虫情</text>
+      <view class="hardware-foot">
+        <text class="hardware-meta">2 台在线</text>
+        <text class="hardware-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="hardware-card" hover-class="hardware-hover" bindtap="goSoil">
+      <view class="hardware-top">
+        <view class="hardware-icon icon-soil">土</view>
+        <text class="hardware-badge">演示</text>
+      </view>
+      <text class="hardware-title">土壤监测</text>
+      <text class="hardware-desc">干湿度、温度一屏掌握</text>
+      <view class="hardware-foot">
+        <text class="hardware-meta">3 块地</text>
+        <text class="hardware-arrow">›</text>
+      </view>
+    </view>
   </view>
 
   <!-- ========== 提示卡 ========== -->
@@ -87,6 +145,7 @@
     <text class="tips-item">· 溯源码需填写种植、施肥、采摘三个环节后才能生成</text>
     <text class="tips-item">· 照片直接用手机拍摄即可，系统会自动压缩</text>
     <text class="tips-item">· 生成溯源码后可保存二维码，贴到包装箱上</text>
+    <text class="tips-item">· 监控与土壤数据当前为演示界面，接入设备后自动同步</text>
   </view>
 
   <view class="footer">

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>照料委托 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261204f)}">
+  <style>
+    .care-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .care-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: .8;
+    }
+    .care-status.is-pending { color: #8A6A2B; background: #FBF1D9; }
+    .care-status.is-done { color: #1B6B45; background: #E7F2EA; }
+    .care-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--green-700);
+      white-space: nowrap;
+    }
+    .care-glyph {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: #F5EAD2;
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .care-note { max-width: 220px; color: #4B5A45; font-size: 13px; line-height: 1.6; word-break: break-word; }
+    .care-note.is-empty { color: var(--muted); }
+    .care-form { display: flex; flex-direction: column; gap: 8px; min-width: 210px; }
+    .care-form input[type="file"] {
+      font-size: 12px;
+      color: #4B5A45;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #FFFDF8;
+      width: 100%;
+    }
+    .care-form input[type="text"] {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12px;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .care-form input[type="text"]:focus { border-color: var(--gold); }
+    .btn.btn-mini {
+      height: auto;
+      min-height: 0;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .care-video { width: 200px; max-width: 100%; border-radius: 10px; background: #0F2B1E; }
+    .care-reply { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('care-requests')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Tree Care</span>
+      <h1>照料委托</h1>
+      <p class="page-sub">用户发起的浇水、施肥、除草、修剪、拍照委托，可在此代替农户上传现场视频并完成</p>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">全部委托</span>
+      <strong class="stat-value" th:text="${total}">0</strong>
+      <span class="stat-hint">用户提交的照料委托总数</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">待处理</span>
+      <strong class="stat-value" th:text="${pendingCount}">0</strong>
+      <span class="stat-hint">等待上传现场视频</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">已完成</span>
+      <strong class="stat-value" th:text="${doneCount}">0</strong>
+      <span class="stat-hint">已回传视频的委托</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">完成率</span>
+      <strong class="stat-value"
+              th:text="${total == 0 ? '0%' : (doneCount * 100 / total) + '%'}">0%</strong>
+      <span class="stat-hint">已完成占全部委托比例</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>委托明细</h2>
+      <span class="count" th:text="${total} + ' 条委托'">0 条委托</span>
+    </div>
+
+    <div class="table-wrap" th:if="${not #lists.isEmpty(requests)}">
+      <table>
+        <thead>
+        <tr>
+          <th>用户 / 果树</th>
+          <th>委托事项</th>
+          <th>备注</th>
+          <th>提交时间</th>
+          <th>状态</th>
+          <th>现场视频 / 处理</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${requests}">
+          <td>
+            <span class="account-name" th:text="${request.userName}">用户</span>
+            <div class="muted" th:text="${request.treeName}">果树</div>
+          </td>
+          <td>
+            <span class="care-action">
+              <span class="care-glyph" th:text="${request.glyph}">水</span>
+              <span th:text="${request.actionName}">浇水</span>
+            </span>
+          </td>
+          <td>
+            <div class="care-note"
+                 th:classappend="${#strings.isEmpty(request.note)} ? ' is-empty' : ''"
+                 th:text="${#strings.isEmpty(request.note) ? '无备注' : request.note}">备注</div>
+          </td>
+          <td th:text="${request.timeText}">12月4日 10:00</td>
+          <td>
+            <span class="care-status"
+                  th:classappend="${request.done} ? ' is-done' : ' is-pending'"
+                  th:text="${request.done} ? '已完成' : '待处理'">待处理</span>
+          </td>
+          <td>
+            <!-- 已完成：展示视频与处理说明 -->
+            <th:block th:if="${request.done}">
+              <video class="care-video" th:if="${request.videoUrl != ''}"
+                     th:src="${request.videoUrl}" controls preload="metadata"></video>
+              <p class="care-reply"
+                 th:text="${#strings.isEmpty(request.replyNote) ? '农户已处理完成' : '处理说明：' + request.replyNote}">处理说明</p>
+              <span class="muted" th:text="${'完成时间 ' + request.doneTimeText}">完成时间</span>
+            </th:block>
+
+            <!-- 待处理：管理员可代上传视频完成 -->
+            <form class="care-form" th:unless="${request.done}"
+                  th:action="@{'/care-requests/' + ${request.id} + '/video'}"
+                  method="post" enctype="multipart/form-data">
+              <input type="file" name="file" accept="video/*" required>
+              <input type="text" name="note" maxlength="200" placeholder="处理说明（选填）">
+              <button class="btn btn-primary btn-mini" type="submit">上传视频并完成</button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="form-tip" th:if="${#lists.isEmpty(requests)}">还没有照料委托，用户在小程序果树档案页发起后会显示在这里。</p>
+  </section>
+</main>
+
+</body>
+</html>

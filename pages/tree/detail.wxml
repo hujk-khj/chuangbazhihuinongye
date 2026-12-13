@@ -27,10 +27,13 @@
         <text class="hero-stage">{{tree.stage}}</text>
       </view>
 
-      <view class="detail-tree fx-{{fx}}">
+      <view class="detail-tree fx-{{fx}}" style="transform: scale({{growth.scale}});">
         <view class="art-halo"></view>
         <view class="art-soil"></view>
-        <image class="detail-stage-img" src="/images/kiwi-stage-{{tree.stageImage}}.png" mode="aspectFit"></image>
+        <image class="detail-stage-img"
+               src="/images/kiwi-stage-{{tree.stageImage}}.png"
+               mode="aspectFit"
+               style="filter: saturate({{growth.saturate}}) brightness({{growth.brightness}});"></image>
 
         <!-- 浇水：小水壶倾斜洒水 -->
         <view wx:if="{{fx === 'water'}}" class="fx-layer fx-can">
@@ -108,17 +111,22 @@
           <text class="chip-num">{{tree.logCount}}</text>
           <text class="chip-label">次照料</text>
         </view>
+        <view class="chip-line"></view>
+        <view class="chip">
+          <text class="chip-num">{{growth.vitality}}</text>
+          <text class="chip-label">活力值</text>
+        </view>
       </view>
 
       <!-- 成长阶段进度 -->
       <view class="stage-track">
         <view class="stage-step {{tree.stageIndex >= 0 ? 'done' : ''}} {{tree.stageIndex === 0 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
-          <text class="stage-text">幼苗</text>
+          <text class="stage-text">落叶</text>
         </view>
         <view class="stage-step {{tree.stageIndex >= 1 ? 'done' : ''}} {{tree.stageIndex === 1 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
-          <text class="stage-text">生长</text>
+          <text class="stage-text">长叶</text>
         </view>
         <view class="stage-step {{tree.stageIndex >= 2 ? 'done' : ''}} {{tree.stageIndex === 2 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
@@ -126,7 +134,7 @@
         </view>
         <view class="stage-step {{tree.stageIndex >= 3 ? 'done' : ''}} {{tree.stageIndex === 3 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
-          <text class="stage-text">挂果</text>
+          <text class="stage-text">结果</text>
         </view>
         <view class="stage-step {{tree.stageIndex >= 4 ? 'done' : ''}} {{tree.stageIndex === 4 ? 'is-current' : ''}}">
           <view class="stage-dot"></view>
@@ -138,14 +146,28 @@
     <view class="body">
 
       <!-- ========== 照料动作 ========== -->
-      <view class="section-head">
+      <view class="section-head care-head">
         <view class="section-left">
           <view class="section-title-row">
             <view class="section-bar"></view>
             <text class="section-title">照料它</text>
+            <view class="sync-pill">24H 回传</view>
           </view>
-          <text class="section-sub">每一次行动，都会写进成长档案</text>
+          <text class="section-sub">每一次照料，都会自动同步给农户</text>
         </view>
+      </view>
+
+      <!-- ========== 农户协同：每次照料自动下发任务 ========== -->
+      <view class="sync-bar" hover-class="sync-bar-hover" bindtap="showSyncTip">
+        <view class="sync-bar-icon">农</view>
+        <view class="sync-bar-body">
+          <view class="sync-bar-title-row">
+            <text class="sync-bar-title">农户协同照看中</text>
+            <text class="sync-bar-badge" wx:if="{{pendingCareCount > 0}}">{{pendingCareCount}} 条待回传</text>
+          </view>
+          <text class="sync-bar-desc">每次照料自动通知农户，农户 24 小时内回传现场视频</text>
+        </view>
+        <view class="sync-bar-arrow">›</view>
       </view>
 
       <view class="action-card">
@@ -157,6 +179,91 @@
               bindtap="openLog">
           <view class="action-icon theme-{{item.theme}}">{{item.glyph}}</view>
           <text class="action-name">{{item.name}}</text>
+          <text wx:if="{{item.key !== 'HARVEST'}}" class="action-sync">同步农户</text>
+          <text wx:else class="action-sync action-sync-self">仅自己</text>
+        </view>
+      </view>
+
+      <!-- ========== 真实养护节奏 ========== -->
+      <view class="rhythm-card">
+        <view class="rhythm-head">
+          <view class="rhythm-title-row">
+            <text class="rhythm-title">真实养护节奏</text>
+            <text class="rhythm-tag">猕猴桃习性</text>
+          </view>
+          <text class="rhythm-sub">树高约 {{growth.height}} cm · 每次照料都在悄悄生长</text>
+        </view>
+
+        <view class="rhythm-list">
+          <view wx:for="{{careSchedule}}" wx:key="key" class="rhythm-row">
+            <view class="rhythm-badge theme-{{item.theme}}">{{item.glyph}}</view>
+            <view class="rhythm-body">
+              <view class="rhythm-line">
+                <text class="rhythm-name">{{item.name}}</text>
+                <text class="rhythm-status status-{{item.status}}">{{item.statusText}}</text>
+              </view>
+              <text class="rhythm-rule">{{item.rule}}</text>
+              <text class="rhythm-last">上次{{item.name}}：{{item.lastText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="calendar">
+          <view wx:for="{{growCalendar}}" wx:key="month" class="calendar-item">
+            <text class="calendar-month">{{item.month}}</text>
+            <text class="calendar-text">{{item.text}}</text>
+          </view>
+        </view>
+        <text class="calendar-tip">成龄猕猴桃每年一个循环：落叶休眠 → 萌芽长叶 → 开花 → 结果 → 成熟</text>
+      </view>
+
+      <!-- ========== 农户缺肥提醒 ========== -->
+      <view wx:if="{{fertilizerRequests.length}}" class="fert-alerts">
+        <view wx:for="{{fertilizerRequests}}" wx:key="id" class="fert-card {{item.purchased ? 'is-done' : ''}}">
+          <view class="fert-top">
+            <view class="fert-seal">肥</view>
+            <view class="fert-info">
+              <text class="fert-title">农户巡园反馈：这棵树{{item.deficitType}}</text>
+              <text class="fert-sub">{{item.farmerName}} 上报 · {{item.timeText}}</text>
+            </view>
+            <view class="fert-status {{item.purchased ? 'done' : 'pending'}}">{{item.statusText}}</view>
+          </view>
+
+          <view class="fert-body">
+            <text class="fert-label">建议肥料</text>
+            <text class="fert-name">{{item.fertilizerName}}</text>
+          </view>
+          <text wx:if="{{item.note}}" class="fert-note">农户留言：{{item.note}}</text>
+
+          <view wx:if="{{!item.purchased}}"
+                class="fert-btn {{buyingId === item.id ? 'is-loading' : ''}}"
+                hover-class="fert-btn-hover"
+                data-id="{{item.id}}"
+                bindtap="buyFertilizer">
+            {{buyingId === item.id ? '下单中…' : '去购买这袋肥'}}
+          </view>
+          <text wx:else class="fert-done-text">已于 {{item.purchasedText}} 下单，农户将尽快施肥</text>
+        </view>
+      </view>
+
+      <!-- 协同任务列表：农户回传的视频会出现在这里 -->
+      <view wx:if="{{careRequests.length}}" class="care-list">
+        <view wx:for="{{careRequests}}" wx:key="id" class="care-item {{item.expired ? 'is-overdue' : ''}}">
+          <view class="care-item-top">
+            <view class="care-badge theme-{{item.theme}}">{{item.glyph}}</view>
+            <text class="care-action">{{item.actionName}} · 农户协同</text>
+            <view class="care-status {{item.done ? 'done' : (item.expired ? 'expired' : 'pending')}}">
+              {{item.done ? '视频已回传' : (item.expired ? '超时未回传' : item.remainText)}}
+            </view>
+          </view>
+          <text class="care-note" wx:if="{{item.note}}">我的备注：{{item.note}}</text>
+          <text class="care-note" wx:if="{{item.replyNote}}">农户留言：{{item.replyNote}}</text>
+          <text class="care-time">{{item.done ? '完成于 ' + item.doneTimeText : '提交于 ' + item.timeText + ' · 最晚 ' + item.deadlineText}}</text>
+          <video wx:if="{{item.videoUrl}}"
+                 class="care-video"
+                 src="{{item.videoUrl}}"
+                 controls
+                 object-fit="cover"></video>
         </view>
       </view>
 
@@ -198,6 +305,13 @@
                      data-img="{{imgIndex}}"
                      bindtap="previewLogImage"></image>
             </view>
+
+            <!-- 农户完成委托后回传的现场视频 -->
+            <video wx:if="{{item.videoUrl}}"
+                   class="log-video"
+                   src="{{item.videoUrl}}"
+                   controls
+                   object-fit="cover"></video>
           </view>
         </view>
       </view>
@@ -239,7 +353,9 @@
               placeholder-class="note-placeholder"
               bindinput="onNoteInput"></textarea>
 
-    <view class="sheet-tip">浇水、施肥、除草每周 1 次，修剪每两周 1 次，拍照不限次数</view>
+    <view class="sheet-tip">
+      {{currentAction.key === 'HARVEST' ? '这棵树只有你能采摘，采摘不会同步农户' : '保存后自动同步农户，农户 24 小时内回传现场视频'}}
+    </view>
 
     <view class="sheet-btn {{submitting ? 'is-loading' : ''}}" bindtap="submitLog">
       <text>{{submitting ? '正在保存…' : '保存这次记录'}}</text>

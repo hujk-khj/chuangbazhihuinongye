@@ -31,7 +31,7 @@ public class WebConfig implements WebMvcConfigurer {
         return new BCryptPasswordEncoder();
     }
 
-    /** 把 /image/** 映射到本地 image 目录，扫码用户无需登录即可查看 */
+    /** 把 /image/** 与 /video/** 映射到本地 image 目录，扫码用户无需登录即可查看 */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String location = Paths.get(uploadDir).toAbsolutePath().normalize().toUri().toString();
@@ -39,6 +39,7 @@ public class WebConfig implements WebMvcConfigurer {
             location = location + "/";
         }
         registry.addResourceHandler("/image/**").addResourceLocations(location);
+        registry.addResourceHandler("/video/**").addResourceLocations(location);
     }
 
     @Override
@@ -46,7 +47,7 @@ public class WebConfig implements WebMvcConfigurer {
         // 未登录访问后台页面时跳转登录页；对外接口与图片目录公开访问
         registry.addInterceptor(new LoginInterceptor())
                 .addPathPatterns("/**")
-                .excludePathPatterns("/login", "/api/**", "/image/**", "/images/**",
+                .excludePathPatterns("/login", "/api/**", "/image/**", "/video/**", "/images/**",
                         "/css/**", "/js/**", "/favicon.ico", "/error", "/error/**");
 
         // 用户管理（后台账号 + 小程序账号审核与删除）：仅最高管理员
@@ -88,5 +89,13 @@ public class WebConfig implements WebMvcConfigurer {
         // 数据分析：销售端查看购买倾向，最高管理员也可
         registry.addInterceptor(new RoleInterceptor(Set.of(Role.SUPER_ADMIN, Role.OPERATOR)))
                 .addPathPatterns("/analytics", "/analytics/**");
+
+        // 最高管理员专属：商品评价、照料委托、缺肥样本、果园监控、土壤监测
+        registry.addInterceptor(new RoleInterceptor(Set.of(Role.SUPER_ADMIN)))
+                .addPathPatterns("/reviews", "/reviews/**",
+                        "/care-requests", "/care-requests/**",
+                        "/samples", "/samples/**",
+                        "/monitor", "/monitor/**",
+                        "/soil", "/soil/**");
     }
 }

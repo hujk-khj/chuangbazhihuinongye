@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺肥样本 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261204f)}">
+  <style>
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .sample-card {
+      background: #FFFDF8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .sample-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #EFE9DA;
+    }
+    .sample-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .sample-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sample-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F5EAD2;
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sample-label.is-pending { background: #EEF1EA; color: #6B7466; }
+    .sample-uploader { font-size: 12px; color: var(--muted); }
+    .sample-note {
+      font-size: 12px;
+      color: #4B5A45;
+      line-height: 1.6;
+      word-break: break-word;
+      min-height: 20px;
+    }
+    .sample-note.is-empty { color: var(--muted); }
+    .sample-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+    .sample-time { font-size: 12px; color: var(--muted); }
+    .btn.btn-mini {
+      height: auto;
+      min-height: 0;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .btn.btn-danger { color: #8B3A3A; border-color: #E3C4C4; }
+    .btn.btn-danger:hover { background: #F8E7E7; }
+    .upload-tip-list { margin: 0; padding: 0; list-style: none; }
+    .upload-tip-list li {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px;
+      color: #4B5A45;
+      line-height: 1.7;
+    }
+    .upload-tip-list li:last-child { border-bottom: none; }
+    .tip-dot {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #F5EAD2;
+      color: var(--gold-deep);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-card { margin-top: 22px; }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('samples')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Leaf Samples</span>
+      <h1>缺肥样本</h1>
+      <p class="page-sub">汇总农户拍照上传的缺肥叶片样本，可作为后续识别模型训练与校验数据</p>
+    </div>
+  </header>
+
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <div class="grid-2">
+    <!-- 后台上传 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>补充上传样本</h2>
+        <span class="count" th:text="${total} + ' 张样本'">0 张样本</span>
+      </div>
+
+      <form class="form" th:action="@{/samples/upload}" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label for="sampleFile">叶片照片</label>
+          <input id="sampleFile" type="file" name="file" accept="image/*" required>
+        </div>
+
+        <div class="field">
+          <label for="sampleLabel">缺肥标签</label>
+          <select id="sampleLabel" name="label">
+            <option value="待标注" selected>待标注</option>
+            <option value="缺氮">缺氮</option>
+            <option value="缺磷">缺磷</option>
+            <option value="缺钾">缺钾</option>
+            <option value="缺铁">缺铁</option>
+            <option value="缺钙">缺钙</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sampleNote">备注</label>
+          <textarea id="sampleNote" name="note" rows="3" maxlength="200"
+                    placeholder="树龄、品种、叶片症状等，便于后续标注训练"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">上传样本</button>
+        <p class="form-tip">支持 jpg / png / gif / webp，单张不超过 20MB；超过 1600 像素会自动压缩。</p>
+      </form>
+    </section>
+
+    <!-- 采集说明 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>样本采集说明</h2>
+        <span class="count">农户端同步</span>
+      </div>
+
+      <ul class="upload-tip-list">
+        <li>
+          <span class="tip-dot">1</span>
+          <span>农户在小程序「农户工作台 - 缺肥拍照采集」上传的照片会自动汇总到这里。</span>
+        </li>
+        <li>
+          <span class="tip-dot">2</span>
+          <span>建议在自然光下拍摄单张叶片，画面清晰、叶片占主体，便于后续标注与训练。</span>
+        </li>
+        <li>
+          <span class="tip-dot">3</span>
+          <span>标签可在采集时选择，也可先上传为「待标注」，后续统一整理。</span>
+        </li>
+        <li>
+          <span class="tip-dot">4</span>
+          <span>删除样本会同时清理本地图片文件，请确认后再操作。</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 样本画廊 -->
+  <section class="card gallery-card">
+    <div class="card-head">
+      <h2>样本画廊</h2>
+      <span class="count" th:text="${total} + ' 张样本'">0 张样本</span>
+    </div>
+
+    <div class="sample-grid" th:if="${not #lists.isEmpty(samples)}">
+      <article class="sample-card" th:each="sample : ${samples}">
+        <a th:href="@{'/image/' + ${sample.fileName}}" target="_blank">
+          <img class="sample-thumb" th:src="@{'/image/' + ${sample.fileName}}"
+               th:alt="${sample.label} + ' 样本'" loading="lazy">
+        </a>
+        <div class="sample-body">
+          <div class="sample-top">
+            <span class="sample-label"
+                  th:classappend="${sample.label == '待标注'} ? ' is-pending' : ''"
+                  th:text="${sample.label}">待标注</span>
+            <span class="sample-uploader"
+                  th:text="${#strings.isEmpty(sample.uploader) ? '后台管理员' : sample.uploader}">后台管理员</span>
+          </div>
+          <div class="sample-note"
+               th:classappend="${#strings.isEmpty(sample.note)} ? ' is-empty' : ''"
+               th:text="${#strings.isEmpty(sample.note) ? '无备注' : sample.note}">无备注</div>
+          <div class="sample-foot">
+            <span class="sample-time" th:text="${sample.createdAtText}">2026-12-04 10:00</span>
+            <form th:action="@{'/samples/' + ${sample.id} + '/delete'}" method="post"
+                  onsubmit="return confirm('确定删除这张样本？图片文件也会一并删除。');">
+              <button class="btn btn-ghost btn-mini btn-danger" type="submit">删除</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="form-tip" th:if="${#lists.isEmpty(samples)}">还没有缺肥样本，农户在小程序采集或在此上传后会显示在这里。</p>
+  </section>
+</main>
+
+</body>
+</html>

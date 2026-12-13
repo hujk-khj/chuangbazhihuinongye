@@ -80,7 +80,7 @@
           <view class="head-bar"></view>
           <text class="head-title">选择入园时段</text>
         </view>
-        <text class="head-note">每场 3 小时</text>
+        <text class="head-note">每场 2 小时</text>
       </view>
 
       <view class="slot-grid">

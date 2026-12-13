@@ -133,6 +133,8 @@
   height: 224rpx;
   margin: 6rpx auto 0;
   z-index: 2;
+  /* 每次照料后，树体会平滑长大一点 */
+  transition: transform 0.9s ease;
 }
 
 /* 五阶段果树图片：轻微摆动，保持 2D */
@@ -404,13 +406,28 @@
 
 /* 动作区 */
 .action-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
-  padding: 22rpx 10rpx 12rpx;
+  padding: 26rpx 12rpx 16rpx;
   border-radius: 28rpx;
   background-color: #FFFDF8;
   border: 1rpx solid #EADFC4;
-  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.08);
+  box-shadow: 0 14rpx 30rpx rgba(20, 54, 36, 0.09);
+}
+
+/* 动作卡顶部香槟金细线，呼应登录卡与品牌色 */
+.action-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120rpx;
+  height: 2rpx;
+  margin-left: -60rpx;
+  border-radius: 2rpx;
+  background: linear-gradient(90deg, rgba(201, 164, 91, 0) 0%, #C9A45B 50%, rgba(201, 164, 91, 0) 100%);
 }
 
 .action-item {
@@ -426,26 +443,127 @@
 }
 
 .action-icon {
-  width: 94rpx;
-  height: 94rpx;
-  line-height: 94rpx;
+  width: 100rpx;
+  height: 100rpx;
+  line-height: 100rpx;
   text-align: center;
-  border-radius: 30rpx;
+  border-radius: 32rpx;
   font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
-  font-size: 34rpx;
+  font-size: 36rpx;
   font-weight: 700;
   border: 1rpx solid rgba(255, 253, 248, 0.7);
   box-shadow:
-    inset 0 0 0 1rpx rgba(201, 164, 91, 0.12),
-    0 6rpx 14rpx rgba(20, 54, 36, 0.06);
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1rpx rgba(201, 164, 91, 0.14),
+    0 8rpx 18rpx rgba(20, 54, 36, 0.07);
   transition: transform 0.15s ease;
 }
 
 .action-name {
-  margin-top: 14rpx;
-  font-size: 22rpx;
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  font-weight: 500;
   letter-spacing: 1rpx;
-  color: #5C6B52;
+  color: #2C3A26;
+}
+
+/* 动作下方的「同步农户」小字，提示该动作会自动下发农户任务 */
+.action-sync {
+  margin-top: 6rpx;
+  font-size: 17rpx;
+  letter-spacing: 1rpx;
+  color: #7B9A6B;
+}
+
+.action-sync-self {
+  color: #B49A63;
+}
+
+/* 动作区标题右侧的 24H 回传标识 */
+.sync-pill {
+  margin-left: 14rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  letter-spacing: 1rpx;
+  color: #8A6B2A;
+  background: linear-gradient(135deg, #F6E9C8 0%, #EBD7A6 100%);
+  border: 1rpx solid rgba(201, 164, 91, 0.35);
+}
+
+/* 农户协同提示条 */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #F6FAF3 0%, #EAF2E4 100%);
+  border: 1rpx solid #D9E6D1;
+  box-shadow: 0 8rpx 18rpx rgba(27, 69, 48, 0.05);
+  transition: transform 0.15s ease;
+}
+
+.sync-bar-hover {
+  transform: scale(0.99);
+}
+
+.sync-bar-icon {
+  flex-shrink: 0;
+  width: 58rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #F3E3BC;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+}
+
+.sync-bar-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.sync-bar-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.sync-bar-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.sync-bar-badge {
+  margin-left: 12rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 17rpx;
+  color: #8A5A1F;
+  background-color: #F6E3B8;
+  border: 1rpx solid #E7CE96;
+}
+
+.sync-bar-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  line-height: 1.5;
+  color: #7B8A6E;
+}
+
+.sync-bar-arrow {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 30rpx;
+  line-height: 1;
+  color: #A8B79B;
 }
 
 /* 动作主题色 */
@@ -477,6 +595,203 @@
 .theme-harvest {
   color: #B4653F;
   background-color: #FBE9D7;
+}
+
+/* ---------- 委托农户照料 ---------- */
+.care-entry {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EADFC4;
+  background: linear-gradient(140deg, #FBF6E8 0%, #FFFDF8 70%);
+  transition: transform 0.15s ease;
+}
+
+.care-entry-hover {
+  transform: scale(0.985);
+}
+
+.care-entry-icon {
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #F8EFD8;
+  color: #9A7A33;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.care-entry-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.care-entry-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #22301F;
+  letter-spacing: 1rpx;
+}
+
+.care-entry-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #A9A691;
+}
+
+.care-entry-arrow {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 32rpx;
+  line-height: 1;
+  color: #C9A45B;
+}
+
+.care-list {
+  margin-top: 20rpx;
+}
+
+.care-item {
+  margin-bottom: 20rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EFE8D6;
+  background-color: #FFFDF8;
+}
+
+.care-item-top {
+  display: flex;
+  align-items: center;
+}
+
+.care-badge {
+  flex-shrink: 0;
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.care-action {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #22301F;
+}
+
+.care-status {
+  flex-shrink: 0;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+}
+
+.care-status.pending {
+  border: 1rpx solid #EAD9A8;
+  background-color: #FBF3DC;
+  color: #A98338;
+}
+
+.care-status.done {
+  border: 1rpx solid #CBE0C9;
+  background-color: #EFF5EA;
+  color: #2A6340;
+}
+
+.care-status.expired {
+  border: 1rpx solid #ECC7BA;
+  background-color: #FCEDE8;
+  color: #B4543C;
+}
+
+.care-item.is-overdue {
+  border-color: #ECC7BA;
+  background-color: #FFFBF7;
+}
+
+.care-note {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #5C6B52;
+}
+
+.care-time {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: #B0AC9E;
+}
+
+.care-video {
+  width: 100%;
+  height: 340rpx;
+  margin-top: 16rpx;
+  border-radius: 18rpx;
+}
+
+/* 委托弹层里的动作选择 */
+.care-choose {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 26rpx;
+}
+
+.care-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 18rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #EFE8D6;
+  background-color: #FBF8EF;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.care-option-hover {
+  transform: scale(0.97);
+}
+
+.care-option.active {
+  border-color: #C9A45B;
+  background-color: #FBF3DC;
+}
+
+.care-option-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.care-option-name {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #22301F;
+  letter-spacing: 1rpx;
 }
 
 /* ---------- 时间线 ---------- */
@@ -568,6 +883,15 @@
   display: flex;
   flex-wrap: wrap;
   margin-top: 18rpx;
+}
+
+/* 农户回传的现场视频 */
+.log-video {
+  width: 100%;
+  height: 340rpx;
+  margin-top: 18rpx;
+  border-radius: 16rpx;
+  background-color: #F1EDDF;
 }
 
 .log-image {
@@ -1502,4 +1826,305 @@
   100% {
     opacity: 0;
   }
+}
+
+/* =========================================================
+   真实养护节奏
+   ========================================================= */
+.rhythm-card {
+  margin-top: 24rpx;
+  padding: 28rpx 28rpx 22rpx;
+  border-radius: 28rpx;
+  background-color: #FFFDF8;
+  border: 1rpx solid #EADFC4;
+  box-shadow: 0 12rpx 28rpx rgba(20, 54, 36, 0.07);
+}
+
+.rhythm-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.rhythm-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.rhythm-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #22301F;
+  letter-spacing: 2rpx;
+}
+
+.rhythm-tag {
+  margin-left: 14rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  color: #8A6B2A;
+  background-color: rgba(201, 164, 91, 0.16);
+}
+
+.rhythm-sub {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #A9A691;
+}
+
+.rhythm-list {
+  margin-top: 18rpx;
+}
+
+.rhythm-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  border-bottom: 1rpx dashed #EFE8D6;
+}
+
+.rhythm-row:last-child {
+  border-bottom: none;
+}
+
+.rhythm-badge {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.rhythm-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.rhythm-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rhythm-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #22301F;
+}
+
+.rhythm-status {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+}
+
+.status-due {
+  color: #B4653F;
+  background-color: #FBE9D7;
+}
+
+.status-soon {
+  color: #A98338;
+  background-color: #FBF3DC;
+}
+
+.status-ok {
+  color: #2A6340;
+  background-color: #EFF5EA;
+}
+
+.rhythm-rule {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #8A9478;
+}
+
+.rhythm-last {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #B0AC9E;
+}
+
+.calendar {
+  display: flex;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F1EAD9;
+}
+
+.calendar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calendar-month {
+  font-size: 19rpx;
+  font-weight: 600;
+  color: #8A6B2A;
+}
+
+.calendar-text {
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: #A9A691;
+}
+
+.calendar-tip {
+  display: block;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed #F1EAD9;
+  font-size: 19rpx;
+  line-height: 1.6;
+  color: #B0AC9E;
+}
+
+/* =========================================================
+   农户缺肥提醒
+   ========================================================= */
+.fert-alerts {
+  margin-top: 24rpx;
+}
+
+.fert-card {
+  margin-bottom: 20rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(145deg, #FFF8E6 0%, #FFFDF8 62%);
+  border: 1rpx solid #E7D3A6;
+  box-shadow: 0 12rpx 26rpx rgba(20, 54, 36, 0.08);
+}
+
+.fert-card.is-done {
+  background: #FFFDF8;
+  border-color: #EADFC4;
+  opacity: 0.86;
+}
+
+.fert-top {
+  display: flex;
+  align-items: center;
+}
+
+.fert-seal {
+  flex-shrink: 0;
+  width: 58rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #F3E3BC 0%, #D8B778 100%);
+  color: #7A5A24;
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.fert-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.fert-title {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #22301F;
+}
+
+.fert-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #A9A691;
+}
+
+.fert-status {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+}
+
+.fert-status.pending {
+  color: #A98338;
+  background-color: #FBF3DC;
+  border: 1rpx solid #EAD9A8;
+}
+
+.fert-status.done {
+  color: #2A6340;
+  background-color: #EFF5EA;
+  border: 1rpx solid #CBE0C9;
+}
+
+.fert-body {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background-color: rgba(201, 164, 91, 0.1);
+}
+
+.fert-label {
+  font-size: 20rpx;
+  color: #8A6B2A;
+}
+
+.fert-name {
+  margin-left: 14rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #5E4517;
+  letter-spacing: 1rpx;
+}
+
+.fert-note {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: #8A9478;
+}
+
+.fert-btn {
+  height: 74rpx;
+  line-height: 74rpx;
+  margin-top: 20rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  letter-spacing: 3rpx;
+  color: #FBF3DC;
+  background: linear-gradient(135deg, #2F6B44 0%, #1B4530 100%);
+  box-shadow: 0 12rpx 26rpx rgba(27, 69, 48, 0.2);
+}
+
+.fert-btn-hover {
+  transform: scale(0.985);
+}
+
+.fert-btn.is-loading {
+  opacity: 0.7;
+}
+
+.fert-done-text {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: #7B9A6B;
 }

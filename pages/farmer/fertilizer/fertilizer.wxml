@@ -1,0 +1,131 @@
+<!-- =========================================================
+     页面：缺肥求助（pages/farmer/fertilizer/fertilizer.wxml）
+     农户巡园判断果树缺什么肥 -> 上报 -> 用户端购买对应肥料
+     ========================================================= -->
+<view class="page">
+
+  <!-- ========== 顶部 ========== -->
+  <view class="hero">
+    <view class="hero-ring"></view>
+    <view class="hero-glow"></view>
+    <text class="hero-title">缺肥求助</text>
+    <text class="hero-sub">巡园时判断果树缺什么肥，通知用户购买对应肥料</text>
+    <view class="hero-rule"></view>
+    <view class="hero-count">
+      <text class="hero-count-num">{{pendingCount}}</text>
+      <text class="hero-count-label">条待用户购买</text>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- ========== 上报表单 ========== -->
+    <view class="section-head">
+      <text class="section-title">上报缺肥</text>
+      <text class="section-en">REPORT</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <text class="field-label">选择果树</text>
+        <picker wx:if="{{treeLabels.length}}"
+                mode="selector"
+                range="{{treeLabels}}"
+                value="{{treeIndex === -1 ? 0 : treeIndex}}"
+                bindchange="onTreeChange">
+          <view class="picker-box">
+            <text class="picker-text {{treeIndex === -1 ? 'placeholder' : ''}}">
+              {{treeIndex === -1 ? '请选择要上报的果树' : treeLabels[treeIndex]}}
+            </text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+        <view wx:else class="picker-box empty">
+          <text class="picker-text placeholder">还没有用户领养果树</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">缺肥类型</text>
+        <picker mode="selector"
+                range="{{deficitLabels}}"
+                value="{{deficitIndex}}"
+                bindchange="onDeficitChange">
+          <view class="picker-box">
+            <text class="picker-text">{{deficitLabels[deficitIndex]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+        <text class="field-hint">典型症状：{{deficitHint}}</text>
+      </view>
+
+      <view class="field">
+        <text class="field-label">建议购买肥料</text>
+        <input class="field-input"
+               value="{{fertilizerName}}"
+               placeholder="如 硫酸钾"
+               placeholder-class="input-placeholder"
+               bindinput="onFertilizerInput" />
+        <text class="field-hint">选好缺肥类型后会自动带出推荐肥料，可手动修改</text>
+      </view>
+
+      <view class="field">
+        <text class="field-label">补充说明（选填）</text>
+        <textarea class="field-textarea"
+                  value="{{note}}"
+                  maxlength="200"
+                  placeholder="例如：东侧第三棵，叶缘已发黄，建议本周内补肥"
+                  placeholder-class="input-placeholder"
+                  bindinput="onNoteInput"></textarea>
+      </view>
+
+      <view class="submit-btn {{submitting ? 'is-loading' : ''}}"
+            hover-class="submit-btn-hover"
+            bindtap="submit">
+        {{submitting ? '上报中…' : '通知用户购买'}}
+      </view>
+    </view>
+
+    <!-- ========== 上报记录 ========== -->
+    <view class="section-head list-head">
+      <text class="section-title">上报记录</text>
+      <text class="section-en">HISTORY</text>
+      <view class="section-line"></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-tip">正在加载…</view>
+
+    <block wx:elif="{{requests.length}}">
+      <view wx:for="{{requests}}" wx:key="id" class="record-card {{item.purchased ? 'is-done' : ''}}">
+        <view class="record-top">
+          <view class="record-seal">肥</view>
+          <view class="record-info">
+            <text class="record-title">{{item.treeName}} · {{item.deficitType}}</text>
+            <text class="record-meta">{{item.userName}} · {{item.farmerName}} 上报 · {{item.timeText}}</text>
+          </view>
+          <view class="record-status {{item.purchased ? 'done' : 'pending'}}">{{item.statusText}}</view>
+        </view>
+        <view class="record-body">
+          <text class="record-label">建议肥料</text>
+          <text class="record-name">{{item.fertilizerName}}</text>
+        </view>
+        <text wx:if="{{item.note}}" class="record-note">说明：{{item.note}}</text>
+        <text wx:if="{{item.purchased}}" class="record-done">用户已于 {{item.purchasedText}} 购买</text>
+      </view>
+    </block>
+
+    <view wx:else class="empty-card">
+      <text class="empty-title">还没有上报记录</text>
+      <text class="empty-sub">巡园发现果树缺肥时，在上方选择果树并提交</text>
+    </view>
+
+  </view>
+
+  <view class="footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">猕语智农 · 农户端</text>
+    <view class="footer-line"></view>
+  </view>
+
+</view>

@@ -66,13 +66,16 @@ public class AdoptedTreeService {
     private final AdoptedTreeRepository treeRepository;
     private final TreeLogRepository logRepository;
     private final AppUserRepository appUserRepository;
+    private final TreeCareRequestService careRequestService;
 
     public AdoptedTreeService(AdoptedTreeRepository treeRepository,
                               TreeLogRepository logRepository,
-                              AppUserRepository appUserRepository) {
+                              AppUserRepository appUserRepository,
+                              TreeCareRequestService careRequestService) {
         this.treeRepository = treeRepository;
         this.logRepository = logRepository;
         this.appUserRepository = appUserRepository;
+        this.careRequestService = careRequestService;
     }
 
     /** 领养一棵果树 */
@@ -113,6 +116,23 @@ public class AdoptedTreeService {
         requireUser(userId);
         return treeRepository.findByUserIdOrderByAdoptDateDesc(userId).stream()
                 .map(this::treeView)
+                .toList();
+    }
+
+    /** 农户端：全部果树基础信息，用于上岗巡园时选择果树上报缺肥 */
+    public List<Map<String, Object>> listAllForFarmer() {
+        return treeRepository.findAll().stream()
+                .sorted((a, b) -> b.getAdoptDate().compareTo(a.getAdoptDate()))
+                .map(tree -> {
+                    Map<String, Object> view = new LinkedHashMap<>();
+                    view.put("treeKey", tree.getTreeKey());
+                    view.put("name", tree.getName());
+                    view.put("variety", tree.getVariety());
+                    view.put("plotNo", tree.getPlotNo());
+                    view.put("ownerName", tree.getOwnerName());
+                    view.put("label", tree.getName() + " · " + tree.getPlotNo() + " · " + tree.getOwnerName());
+                    return view;
+                })
                 .toList();
     }
 
@@ -160,10 +180,16 @@ public class AdoptedTreeService {
         log.setCreatedAt(LocalDateTime.now());
         logRepository.save(log);
 
+        // 用户每完成一次照料，自动把任务同步给农户端；农户 24 小时内补拍现场视频回传
+        Map<String, Object> careTask = careRequestService.createAfterUserAction(
+                treeKey, form.getUserId(), action, log.getContent());
+
         Map<String, Object> view = logView(tree, log);
         Map<String, Object> stage = stageOf(tree);
         view.put("stage", stage.get("name"));
         view.put("stageIndex", stage.get("index"));
+        view.put("careTaskCreated", careTask != null);
+        view.put("careTask", careTask);
         return view;
     }
 
@@ -185,7 +211,7 @@ public class AdoptedTreeService {
         view.put("days", daysOf(tree));
         view.put("stage", stage.get("name"));
         view.put("stageIndex", stage.get("index"));
-        view.put("stageImage", Math.min(((Integer) stage.get("index")) + 1, 5));
+        view.put("stageImage", stage.get("image"));
         view.put("status", stage.get("status"));
         view.put("logCount", logCount);
         view.put("lastAction", lastTime.format(LOG_TIME_FORMAT));
@@ -202,6 +228,12 @@ public class AdoptedTreeService {
         view.put("actionTheme", ACTION_THEMES.getOrDefault(log.getAction(), "water"));
         view.put("content", log.getContent());
         view.put("images", splitImages(log.getImages()));
+        view.put("videoUrl", StringUtils.hasText(log.getVideo())
+                ? ServletUriComponentsBuilder.fromCurrentContextPath()
+                        .path("/video/")
+                        .path(log.getVideo())
+                        .toUriString()
+                : "");
         view.put("timeText", log.getCreatedAt().format(LOG_TIME_FORMAT));
         view.put("dayText", "第 " + daysBetween(tree.getAdoptDate(), log.getCreatedAt()) + " 天");
         return view;
@@ -226,8 +258,9 @@ public class AdoptedTreeService {
     }
 
     /**
-     * 按累计照料次数推进成长阶段：
-     * 0-2 幼苗期，3-5 生长期，6-8 开花期，9-11 挂果期，12 次以上成熟期；采摘后为已收获
+     * 按累计照料次数推进成龄果树的物候阶段：
+     * 0-2 落叶期，3-5 长叶期，6-8 开花期，9-11 结果期，12 次以上成熟期；采摘后为已收获
+     * 果树从成龄树开始，不再经历幼苗阶段
      */
     private Map<String, Object> stageOf(AdoptedTree tree) {
         boolean harvested = logRepository.existsByTreeKeyAndAction(tree.getTreeKey(), "HARVEST");
@@ -237,26 +270,32 @@ public class AdoptedTreeService {
         if (harvested) {
             stage.put("name", "已收获");
             stage.put("index", 5);
+            stage.put("image", 5);
             stage.put("status", "HARVESTED");
         } else if (count >= 12) {
             stage.put("name", "成熟期");
             stage.put("index", 4);
+            stage.put("image", 5);
             stage.put("status", "GROWING");
         } else if (count >= 9) {
-            stage.put("name", "挂果期");
+            stage.put("name", "结果期");
             stage.put("index", 3);
+            stage.put("image", 4);
             stage.put("status", "GROWING");
         } else if (count >= 6) {
             stage.put("name", "开花期");
             stage.put("index", 2);
+            stage.put("image", 3);
             stage.put("status", "GROWING");
         } else if (count >= 3) {
-            stage.put("name", "生长期");
+            stage.put("name", "长叶期");
             stage.put("index", 1);
+            stage.put("image", 2);
             stage.put("status", "GROWING");
         } else {
-            stage.put("name", "幼苗期");
+            stage.put("name", "落叶期");
             stage.put("index", 0);
+            stage.put("image", 6);
             stage.put("status", "GROWING");
         }
         return stage;

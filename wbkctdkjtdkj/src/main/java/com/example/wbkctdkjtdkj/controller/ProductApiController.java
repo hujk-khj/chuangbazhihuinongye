@@ -3,6 +3,7 @@ package com.example.wbkctdkjtdkj.controller;
 import com.example.wbkctdkjtdkj.dto.ApiResult;
 import com.example.wbkctdkjtdkj.entity.Product;
 import com.example.wbkctdkjtdkj.service.ProductService;
+import com.example.wbkctdkjtdkj.service.ReviewService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
@@ -26,9 +27,11 @@ import java.util.Map;
 public class ProductApiController {
 
     private final ProductService productService;
+    private final ReviewService reviewService;
 
-    public ProductApiController(ProductService productService) {
+    public ProductApiController(ProductService productService, ReviewService reviewService) {
         this.productService = productService;
+        this.reviewService = reviewService;
     }
 
     @GetMapping
@@ -58,6 +61,7 @@ public class ProductApiController {
         view.put("summary", product.getSummary());
         view.put("coverImage", imageUrl(product.getCoverImage()));
         view.put("traceKey", product.getTraceKey());
+        view.putAll(reviewService.stats(product.getId()));
         return view;
     }
 

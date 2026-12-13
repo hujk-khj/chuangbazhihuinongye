@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>果园监控 · 猕语智农溯源管理后台</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css(v=20261204f)}">
+  <style>
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FBF1D9;
+      color: #8A6A2B;
+      font-size: 12px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .monitor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+    .live-scene {
+      position: relative;
+      height: 340px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #BFD9C6 0%, #E8EEDC 46%, #CFD9B4 100%);
+    }
+    .live-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, .6) 0, transparent 32%),
+        radial-gradient(circle at 78% 18%, rgba(255, 255, 255, .45) 0, transparent 30%);
+    }
+    .scene-sun {
+      position: absolute;
+      top: 26px;
+      right: 46px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFE9B0 0%, #F2C96B 70%);
+      box-shadow: 0 0 34px rgba(242, 201, 107, .6);
+      z-index: 1;
+    }
+    .scene-hill {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(180deg, #6E9E63 0%, #4C7A45 100%);
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      z-index: 1;
+    }
+    .scene-hill.back { bottom: 44px; height: 130px; background: linear-gradient(180deg, #8FB47C 0%, #6E9E63 100%); opacity: .8; }
+    .tree-row { position: absolute; bottom: 54px; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 2; padding: 0 30px; }
+    .tree {
+      width: 8px;
+      height: 54px;
+      background: #6B4A2B;
+      border-radius: 4px;
+      position: relative;
+    }
+    .tree::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -34px;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 58px;
+      border-radius: 50% 50% 46% 46%;
+      background: radial-gradient(circle at 34% 30%, #7DB363 0%, #4C7A45 78%);
+      box-shadow: 0 6px 14px rgba(27, 69, 48, .18);
+    }
+    .live-meta {
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 46, 32, .72);
+      color: #F6F3EA;
+      font-size: 12px;
+      letter-spacing: .5px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7CE0A0;
+      box-shadow: 0 0 0 0 rgba(124, 224, 160, .7);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(124, 224, 160, .7); }
+      70% { box-shadow: 0 0 0 8px rgba(124, 224, 160, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(124, 224, 160, 0); }
+    }
+    .live-tag {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(16, 46, 32, .72);
+      color: #F6F3EA;
+      font-size: 12px;
+    }
+    .cam-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .cam-tab {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFDF8;
+      color: #4B5A45;
+      font-size: 13px;
+      cursor: default;
+    }
+    .cam-tab.is-active {
+      background: linear-gradient(135deg, #1A4230 0%, #2A6340 100%);
+      border-color: #1A4230;
+      color: #F6F3EA;
+      box-shadow: 0 6px 16px rgba(27, 69, 48, .2);
+    }
+    .device-list { display: flex; flex-direction: column; gap: 10px; }
+    .device-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FFFDF8;
+    }
+    .device-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EAF2E8;
+      color: var(--green-700);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .device-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .device-info strong { font-size: 13px; color: var(--green-800); }
+    .device-info small { font-size: 12px; color: var(--muted); }
+    .device-status {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .device-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .device-status.online { color: #1B6B45; }
+    .device-status.offline { color: #8B3A3A; }
+    .alarm-list { margin: 0; padding: 0; list-style: none; }
+    .alarm-item {
+      display: flex;
+      gap: 11px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .alarm-item:last-child { border-bottom: none; }
+    .alarm-dot {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #FBF1D9;
+      color: #8A6A2B;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .alarm-dot.is-danger { background: #F8E7E7; color: #8B3A3A; }
+    .alarm-body { display: flex; flex-direction: column; gap: 3px; }
+    .alarm-body strong { font-size: 13px; color: var(--green-800); }
+    .alarm-body small { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .snapshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .snapshot {
+      height: 88px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #DCE7C9 0%, #B9CDA2 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      color: #3B5533;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .monitor-grid { grid-template-columns: 1fr; }
+      .snapshot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: nav('monitor')}"></nav>
+
+<main class="container">
+  <header class="page-head">
+    <div>
+      <span class="page-kicker">Orchard Monitor</span>
+      <h1>果园监控<span class="demo-badge">演示模式</span></h1>
+      <p class="page-sub">查看果园摄像头画面与虫情告警，后续接入真实摄像头后即可实时巡检</p>
+    </div>
+  </header>
+
+  <section class="stat-grid stat-grid-4">
+    <div class="stat-card stat-card-gold">
+      <span class="stat-label">在线摄像头</span>
+      <strong class="stat-value">3 / 3</strong>
+      <span class="stat-hint">当前接入的监控设备</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">今日抓拍</span>
+      <strong class="stat-value">128</strong>
+      <span class="stat-hint">自动巡检留存画面</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">虫情告警</span>
+      <strong class="stat-value">2</strong>
+      <span class="stat-hint">待人工确认的告警</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">设备在线率</span>
+      <strong class="stat-value">100%</strong>
+      <span class="stat-hint">近 24 小时运行状态</span>
+    </div>
+  </section>
+
+  <div class="monitor-grid">
+    <!-- 实时画面 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>实时画面</h2>
+        <span class="count">A 区 · 主摄像头</span>
+      </div>
+
+      <div class="live-scene">
+        <span class="scene-sun"></span>
+        <span class="scene-hill back"></span>
+        <span class="scene-hill"></span>
+        <div class="tree-row">
+          <span class="tree"></span>
+          <span class="tree"></span>
+          <span class="tree"></span>
+          <span class="tree"></span>
+          <span class="tree"></span>
+        </div>
+        <span class="live-meta"><i class="live-dot"></i>LIVE · 猕猴桃园 A 区</span>
+        <span class="live-tag">画面为演示示意，接入摄像头后替换为实时视频流</span>
+      </div>
+
+      <div class="cam-tabs">
+        <span class="cam-tab is-active">A 区 · 主摄像头</span>
+        <span class="cam-tab">B 区 · 东侧</span>
+        <span class="cam-tab">C 区 · 仓储入口</span>
+      </div>
+    </section>
+
+    <!-- 设备与告警 -->
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <section class="card">
+        <div class="card-head">
+          <h2>设备状态</h2>
+          <span class="count">3 台在线</span>
+        </div>
+
+        <div class="device-list">
+          <div class="device-row">
+            <span class="device-icon">A</span>
+            <span class="device-info">
+              <strong>A 区主摄像头</strong>
+              <small>1080P · 云台可控</small>
+            </span>
+            <span class="device-status online">在线</span>
+          </div>
+          <div class="device-row">
+            <span class="device-icon">B</span>
+            <span class="device-info">
+              <strong>B 区东侧摄像头</strong>
+              <small>1080P · 固定视角</small>
+            </span>
+            <span class="device-status online">在线</span>
+          </div>
+          <div class="device-row">
+            <span class="device-icon">C</span>
+            <span class="device-info">
+              <strong>C 区仓储入口</strong>
+              <small>720P · 夜视开启</small>
+            </span>
+            <span class="device-status online">在线</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>虫情告警</h2>
+          <span class="count">2 条待确认</span>
+        </div>
+
+        <ul class="alarm-list">
+          <li class="alarm-item">
+            <span class="alarm-dot is-danger">!</span>
+            <span class="alarm-body">
+              <strong>A 区 3 号树叶片异常</strong>
+              <small>识别到疑似叶斑，建议现场复核 · 今日 09:42</small>
+            </span>
+          </li>
+          <li class="alarm-item">
+            <span class="alarm-dot">·</span>
+            <span class="alarm-body">
+              <strong>B 区东侧发现虫害迹象</strong>
+              <small>画面密集小点，疑似蚜虫 · 昨日 17:20</small>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:22px;">
+    <div class="card-head">
+      <h2>今日抓拍</h2>
+      <span class="count">最近 6 张</span>
+    </div>
+    <div class="snapshot-grid">
+      <div class="snapshot">08:00 · A 区</div>
+      <div class="snapshot">09:42 · A 区告警</div>
+      <div class="snapshot">10:30 · B 区</div>
+      <div class="snapshot">12:00 · C 区</div>
+      <div class="snapshot">14:15 · A 区</div>
+      <div class="snapshot">16:00 · B 区</div>
+    </div>
+    <p class="form-tip">演示数据：接入真实摄像头后，这里展示自动巡检抓拍与告警画面。</p>
+  </section>
+</main>
+
+</body>
+</html>
